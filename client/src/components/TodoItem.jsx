@@ -6,18 +6,21 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit, dragHandler
   return (
     <div
       className={`${styles.item} ${todo.completed ? styles.completed : ''}`}
+      data-testid="todo-item"
+      data-todo-id={todo.id}
       draggable
       {...dragHandlers}
     >
-      <div className={styles.dragHandle}>&#x2630;</div>
+      <div className={styles.dragHandle} aria-hidden="true">&#x2630;</div>
       <input
         className={styles.checkbox}
         type="checkbox"
+        aria-label={`Complete ${todo.title}`}
         checked={!!todo.completed}
         onChange={() => onToggle(todo)}
       />
       <div className={styles.content}>
-        <span className={styles.title}>{todo.title}</span>
+          <span className={styles.title} data-testid="todo-title">{todo.title}</span>
         <div className={styles.meta}>
           {todo.category && <span className={styles.category}>{todo.category}</span>}
           <span className={`${styles.priority} ${styles[todo.priority]}`}>
@@ -26,10 +29,22 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit, dragHandler
         </div>
       </div>
       <div className={styles.actions}>
-        <button className={styles.editBtn} onClick={() => onEdit(todo)} title="Edit">
+        <button
+          className={styles.editBtn}
+          type="button"
+          aria-label={`Edit ${todo.title}`}
+          onClick={() => onEdit(todo)}
+          title="Edit"
+        >
           &#9998;
         </button>
-        <button className={styles.deleteBtn} onClick={() => onDelete(todo.id)} title="Delete">
+        <button
+          className={styles.deleteBtn}
+          type="button"
+          aria-label={`Delete ${todo.title}`}
+          onClick={() => onDelete(todo.id)}
+          title="Delete"
+        >
           &times;
         </button>
       </div>

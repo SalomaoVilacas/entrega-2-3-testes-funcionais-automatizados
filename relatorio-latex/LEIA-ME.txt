@@ -1,0 +1,13 @@
+Pacote Overleaf — Entrega Única (2+3)
+
+Faça upload de relatorio-latex.zip no Overleaf e compile main.tex com pdfLaTeX.
+Em compilação local tradicional, execute na pasta relatorio-latex:
+  pdflatex main.tex
+  bibtex main
+  pdflatex main.tex
+  pdflatex main.tex
+
+Os fontes usam codificação UTF-8. Métricas e limitações foram observadas em
+09/12/2026 e estão descritas no relatório. As imagens de figuras são capturas
+manuais da Entrega 1; não são resultados de execução Playwright. A tentativa
+Playwright desta sessão está nos relatórios e logs da raiz do repositório.

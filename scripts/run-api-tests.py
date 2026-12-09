@@ -15,7 +15,17 @@ def run(*args: str) -> None:
 if not PYTHON.exists():
     run(sys.executable, "-m", "venv", str(VENV))
 
-run(str(PYTHON), "-m", "pip", "install", "--disable-pip-version-check", "-r", str(REQUIREMENTS))
+dependencies_ready = subprocess.run(
+    [str(PYTHON), "-c", "import pytest, requests, pytest_html"],
+    cwd=ROOT,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+).returncode == 0
+if not dependencies_ready:
+    run(
+        str(PYTHON), "-m", "pip", "install", "--no-cache-dir",
+        "--disable-pip-version-check", "-r", str(REQUIREMENTS),
+    )
 (ROOT / "reports" / "api").mkdir(parents=True, exist_ok=True)
 run(
     str(PYTHON), "-m", "pytest", "tests/api", "-q",

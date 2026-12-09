@@ -1,99 +1,166 @@
-# Todo List
+# Entrega Única (2+3) — Testes Funcionais Automatizados
 
-A full-stack todo list web application with category management, priority levels, search/filter, and drag-and-drop reordering.
+![GitHub Actions](https://github.com/OWNER/REPOSITORY/actions/workflows/ci.yml/badge.svg?branch=main)
 
-## Tech Stack
+UEA — Escola Superior de Tecnologia · Engenharia de Computação · ESTCMP069  
+Turma ECP08_T01-2026/02 · Prof. Jonathas Silva dos Santos  
+Aluno: Salomão Augusto Vilaça Corrêa · 09/12/2026
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 18 + Vite |
-| Styling | CSS Modules |
-| Backend | Node.js + Express |
-| Database | SQLite (better-sqlite3) |
-| Monorepo | npm workspaces |
+> **Badge:** o repositório local ainda não tem um remoto GitHub. Ao publicar, substitua `OWNER/REPOSITORY` pelo endereço do remoto para ativar o badge da pipeline.
 
-## Features
+## Objetivo e escopo
 
-- Create, edit, delete, and toggle completion of todos
-- Categorize todos with custom labels
-- Set priority levels (High / Medium / Low) with color-coded badges
-- Search todos by title
-- Filter by category and/or priority
-- Drag-and-drop reordering with persistent sort order
-- SQLite database for data persistence
-- RESTful API with full CRUD support
+Esta entrega automatiza a aplicação Todo List usada na Entrega 1. O projeto preserva a estrutura React + Vite, Express e SQLite e acrescenta suítes de unidade, API e interface, rastreabilidade, relatórios e pipeline.
 
-## Quick Start
+O defeito **BUG-001** da Entrega 1 foi corrigido: a API agora rejeita prioridades diferentes de `low`, `medium` e `high` tanto no cadastro quanto na edição. Também foram definidos limites de 200 caracteres para título e 80 para categoria; ambos são aparados nas extremidades antes de persistir.
 
-### Prerequisites
+## Pré-requisitos
 
-- Node.js >= 18
-- npm >= 9
+- Node.js 22 ou superior e npm.
+- Python 3.10 ou superior.
+- Acesso à internet durante a primeira instalação, para baixar dependências e o Chromium do Playwright.
+- No Linux, os pacotes de sistema usados pelo Chromium. Em GitHub Actions, a instalação automatizada usa `playwright install --with-deps chromium`.
 
-### Install
+## Instalação
 
-```bash
-cd todo-app
-npm install
+Na raiz do repositório:
+
+```sh
+npm ci
+npm run test:setup
 ```
 
-### Run
+`npm run test:setup` instala o Chromium em uma pasta temporária do sistema, cria `.venv` e instala `pytest`, `requests` e `pytest-html`. Não é necessário abrir terminais separados nem iniciar os servidores à mão.
 
-Start the backend and frontend in two separate terminals:
+## Executar as suítes
 
-```bash
-# Terminal 1 — Backend (port 3001)
-cd server
-npm start
+| Verificação | Comando | Relatórios/evidências |
+|---|---|---|
+| Unidade | `npm run test:unit` | `evidencias/execucao-unidade.log` |
+| Cobertura | `npm run test:coverage` | `reports/coverage/` e `evidencias/execucao-cobertura.log` |
+| API | `npm run test:api` | `reports/api/report.html`, `reports/api/junit.xml`, `reports/api/server.log`, `evidencias/execucao-api.log` |
+| Interface | `npm run test:ui` | `reports/ui/html/`, `reports/ui/junit.xml`, capturas em `evidencias/ui/`, log em `evidencias/execucao-ui.log` |
+| Mutação | `npm run test:mutation` | `reports/mutation/mutation.html`, `reports/mutation/mutation.json`, `reports/mutation/score.txt` |
+| Build da aplicação | `npm run build` | saída de produção em `client/dist/` |
 
-# Terminal 2 — Frontend (port 5173)
-cd client
-npm run dev
-```
+O Playwright sobe o backend em `3101` e o frontend em `5173` via `webServer`. O pytest sobe o backend em `3102` se ele ainda não estiver ativo. Cada suíte usa um arquivo SQLite próprio sob `test-data/`; o banco de desenvolvimento `server/todos.db` não é usado pelos testes.
 
-Open **http://localhost:5173** in your browser.
+Os testes de interface limpam o SQLite antes de cada caso, usam seletores acessíveis ou `data-testid`, aguardam por asserções automáticas do Playwright e não usam esperas fixas. Cada caso aprovado grava uma captura em `evidencias/ui/`.
 
-### Build for Production
+## Resultados verificados nesta sessão
 
-```bash
-cd client
-npm run build
-npm run preview
-```
+| Suíte | Resultado observado | Duração registrada |
+|---|---|---:|
+| Unidade | 29/29 aprovados | 0,088 s |
+| API | 25/25 aprovados | 0,41 s |
+| Cobertura | 100% linhas e instruções; 100% funções; 96,29% ramos | 0,098 s |
+| Mutação | 168 de 178 mutantes mortos; score 94,38%; 10 sobreviventes | 5 s |
+| Interface | 12 cenários definidos; o navegador foi encerrado pelo macOS antes das asserções | 12 tentativas sem avaliação funcional |
 
-## Project Structure
+O bloqueio da interface foi reproduzido com Chromium, Firefox e WebKit neste ambiente: o macOS não permitiu que os processos de navegador locais inicializassem. O relatório HTML/JUnit registra essa falha de inicialização; ela não é apresentada como aprovação dos cenários. Nenhuma captura de UI aprovada foi criada nesta sessão. Em uma máquina ou runner que permita a execução local do navegador, `npm run test:ui` executa os 12 fluxos e salva as capturas.
 
-```
-todo-app/
-├── client/                  # React frontend
-│   ├── src/
-│   │   ├── App.jsx          # Root component & state management
-│   │   ├── api/todos.js     # API request layer
-│   │   └── components/
-│   │       ├── TodoForm.jsx  # Add/edit form
-│   │       ├── TodoList.jsx  # List container + drag-and-drop
-│   │       ├── TodoItem.jsx  # Single todo item
-│   │       └── FilterBar.jsx # Search & filter controls
-│   └── vite.config.js       # Vite config with API proxy
-│
-└── server/                  # Express backend
-    ├── index.js             # Server entry point
-    ├── db.js                # SQLite initialization
-    └── routes/todos.js      # REST API routes
-```
+## Rastreabilidade completa
 
-## API Endpoints
+<!-- TRACEABILITY_BEGIN -->
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/todos` | List todos (supports `?category=`, `?priority=`, `?search=`) |
-| POST | `/api/todos` | Create a new todo |
-| PUT | `/api/todos/:id` | Update a todo |
-| DELETE | `/api/todos/:id` | Delete a todo |
-| PUT | `/api/todos/reorder` | Batch update sort order |
+| ID | Arquivo | Teste automatizado | Entrega 1 | Requisito(s) |
+|---|---|---|---|---|
+| `UI-001` | `tests/ui/todo-flows.spec.ts` | CT-001 cadastra tarefa válida pela interface | CT-001 | REQ-001, REQ-005, REQ-006 |
+| `UI-002` | `tests/ui/todo-flows.spec.ts` | CT-003 impede cadastro com título vazio ou só espaços | CT-003, EX-001 | REQ-001 |
+| `UI-003` | `tests/ui/todo-flows.spec.ts` | CT-005 edita título e prioridade preservando a tarefa | CT-005 | REQ-002, REQ-006 |
+| `UI-004` | `tests/ui/todo-flows.spec.ts` | CT-006 exclui tarefa e mantém a exclusão após recarregar | CT-006 | REQ-003, REQ-010 |
+| `UI-005` | `tests/ui/todo-flows.spec.ts` | CT-007 e CT-008 conclui e reabre uma tarefa com persistência | CT-007, CT-008 | REQ-004, REQ-010 |
+| `UI-006` | `tests/ui/todo-flows.spec.ts` | CT-009 cadastra categoria personalizada | CT-009 | REQ-005 |
+| `UI-007` | `tests/ui/todo-flows.spec.ts` | CT-010 altera prioridade de High para Low em duas gravações | CT-010 | REQ-006 |
+| `UI-008` | `tests/ui/todo-flows.spec.ts` | CT-011 pesquisa título por trecho e oculta os demais | CT-011 | REQ-007 |
+| `UI-009` | `tests/ui/todo-flows.spec.ts` | CT-012 aplica filtros simultâneos de categoria e prioridade | CT-012 | REQ-008 |
+| `UI-010` | `tests/ui/todo-flows.spec.ts` | CT-013 retorna lista vazia quando filtros não coincidem | CT-013 | REQ-008 |
+| `UI-011` | `tests/ui/todo-flows.spec.ts` | CT-014 reordena tarefas e preserva ordem após reload | CT-014 | REQ-009, REQ-010 |
+| `UI-012` | `tests/ui/todo-flows.spec.ts` | CT-015 persiste edição de título e prioridade após reload | CT-015 | REQ-002, REQ-006, REQ-010 |
+| `API-001` | `tests/api/test_todos_api.py` | test_api_001_get_lists_json_todos | Novo | REQ-010 |
+| `API-002` | `tests/api/test_todos_api.py` | test_ct002_post_uses_documented_defaults | CT-002 | REQ-001, REQ-006, REQ-010 |
+| `API-003` | `tests/api/test_todos_api.py` | test_ct003_rejects_empty_title | CT-003 | REQ-001 |
+| `API-004` | `tests/api/test_todos_api.py` | test_ct004_accepts_one_character_title | CT-004 | REQ-001 |
+| `API-005` | `tests/api/test_todos_api.py` | test_ex001_rejects_whitespace_only_title | EX-001 | REQ-001 |
+| `API-006` | `tests/api/test_todos_api.py` | test_ct005_put_updates_title_and_priority_without_changing_identity | CT-005 | REQ-002, REQ-006, REQ-010 |
+| `API-007` | `tests/api/test_todos_api.py` | test_ex003_put_returns_404_for_missing_todo | EX-003 | REQ-002 |
+| `API-008` | `tests/api/test_todos_api.py` | test_ct007_ct008_completion_transitions_persist | CT-007, CT-008 | REQ-004, REQ-010 |
+| `API-009` | `tests/api/test_todos_api.py` | test_ct006_delete_removes_todo_from_listing | CT-006 | REQ-003, REQ-010 |
+| `API-010` | `tests/api/test_todos_api.py` | test_api_002_delete_returns_404_for_missing_id | Novo | REQ-003 |
+| `API-011` | `tests/api/test_todos_api.py` | test_ct010_priority_can_be_changed_sequentially | CT-010 | REQ-006 |
+| `API-012` | `tests/api/test_todos_api.py` | test_ct011_get_search_matches_partial_title | CT-011 | REQ-007 |
+| `API-013` | `tests/api/test_todos_api.py` | test_ct012_combined_category_and_priority_filters_match | CT-012 | REQ-008 |
+| `API-014` | `tests/api/test_todos_api.py` | test_ct013_combined_filters_can_return_an_empty_list | CT-013 | REQ-008 |
+| `API-015` | `tests/api/test_todos_api.py` | test_ct014_reorder_persists_requested_order | CT-014 | REQ-009, REQ-010 |
+| `API-016` | `tests/api/test_todos_api.py` | test_api_003_reorder_rejects_wrong_shape_and_duplicate_ids | Novo | REQ-009 |
+| `API-017` | `tests/api/test_todos_api.py` | test_api_004_malformed_json_has_json_error_body | Novo | REQ-001 |
+| `API-018` | `tests/api/test_todos_api.py` | test_api_005_primitive_json_create_payload_returns_json_error | Novo | REQ-001 |
+| `API-019` | `tests/api/test_bug_001.py` | test_ex002_rejects_unsupported_priority_bug_001 | EX-002, BUG-001 | REQ-006 |
+| `API-020` | `tests/api/test_bug_001.py` | test_put_rejects_unsupported_priority | EX-002, BUG-001; extensão para PUT | REQ-006 |
+| `API-021` | `tests/api/test_validation_limits.py` | test_create_trims_title_and_category | Novo | REQ-001, REQ-005 |
+| `API-022` | `tests/api/test_validation_limits.py` | test_create_accepts_title_and_category_at_maximum_length | Novo; valor limite válido | REQ-001, REQ-005 |
+| `API-023` | `tests/api/test_validation_limits.py` | test_create_rejects_title_above_maximum_length | Novo; limite + 1 | REQ-001 |
+| `API-024` | `tests/api/test_validation_limits.py` | test_create_rejects_category_above_maximum_length | Novo; limite + 1 | REQ-005 |
+| `API-025` | `tests/api/test_validation_limits.py` | test_update_rejects_whitespace_only_title | Novo | REQ-002 |
+| `UT-001` | `tests/unit/todoValidation.test.js` | isAllowedPriority: aceita low | EX-002, BUG-001 | REQ-006 |
+| `UT-002` | `tests/unit/todoValidation.test.js` | isAllowedPriority: aceita medium | EX-002, BUG-001 | REQ-006 |
+| `UT-003` | `tests/unit/todoValidation.test.js` | isAllowedPriority: aceita high | EX-002, BUG-001 | REQ-006 |
+| `UT-004` | `tests/unit/todoValidation.test.js` | isAllowedPriority: rejeita urgent | EX-002, BUG-001 | REQ-006 |
+| `UT-005` | `tests/unit/todoValidation.test.js` | isAllowedPriority: rejeita string vazia | EX-002, BUG-001 | REQ-006 |
+| `UT-006` | `tests/unit/todoValidation.test.js` | isAllowedPriority: rejeita HIGH | EX-002, BUG-001 | REQ-006 |
+| `UT-007` | `tests/unit/todoValidation.test.js` | isAllowedPriority: rejeita null | EX-002, BUG-001 | REQ-006 |
+| `UT-008` | `tests/unit/todoValidation.test.js` | isAllowedPriority: rejeita número | EX-002, BUG-001 | REQ-006 |
+| `UT-009` | `tests/unit/todoValidation.test.js` | expõe conjunto canônico de prioridades | EX-002, BUG-001 | REQ-006 |
+| `UT-010` | `tests/unit/todoValidation.test.js` | normaliza título/categoria e prioridade padrão | CT-002; complemento novo | REQ-001, REQ-005, REQ-006 |
+| `UT-011` | `tests/unit/todoValidation.test.js` | aceita limites máximos de título e categoria | Novo; valor limite | REQ-001, REQ-005 |
+| `UT-012` | `tests/unit/todoValidation.test.js` | rejeita títulos vazios, brancos ou acima do limite | CT-003, EX-001; limite novo | REQ-001 |
+| `UT-013` | `tests/unit/todoValidation.test.js` | normaliza categoria e rejeita tipo/tamanho inválido | CT-009; limite novo | REQ-005 |
+| `UT-014` | `tests/unit/todoValidation.test.js` | rejeita payload não objeto e prioridade inválida | EX-002, BUG-001; payload novo | REQ-001, REQ-006 |
+| `UT-015` | `tests/unit/todoValidation.test.js` | preserva campos omitidos e normaliza conclusão | CT-005, CT-007, CT-008, CT-015 | REQ-002, REQ-004, REQ-010 |
+| `UT-016` | `tests/unit/todoValidation.test.js` | rejeita título de edição vazio e conclusão inválida | CT-003; extensão nova | REQ-002, REQ-004 |
+| `UT-017` | `tests/unit/todoFiltering.test.js` | retorna ordenação padrão sem filtros | Novo | REQ-010 |
+| `UT-018` | `tests/unit/todoFiltering.test.js` | combina categoria, prioridade e busca parcial | CT-011, CT-012, CT-013 | REQ-007, REQ-008 |
+| `UT-019` | `tests/unit/todoFiltering.test.js` | vincula metacaracteres SQL como parâmetros | Novo | REQ-007 |
+| `UT-020` | `tests/unit/todoOrdering.test.js` | aceita sequência de IDs positivos | CT-014 | REQ-009 |
+| `UT-021` | `tests/unit/todoOrdering.test.js` | aceita sequência vazia | Novo | REQ-009 |
+| `UT-022` | `tests/unit/todoOrdering.test.js` | rejeita formato, IDs inválidos e duplicatas | Novo | REQ-009 |
+| `UT-023` | `tests/unit/todoService.test.js` | cria tarefa normalizada e lê linha simulada | CT-002, CT-009 | REQ-001, REQ-005, REQ-006 |
+| `UT-024` | `tests/unit/todoService.test.js` | não acessa banco após erro de validação | Novo | REQ-001, REQ-006 |
+| `UT-025` | `tests/unit/todoService.test.js` | encaminha filtros como parâmetros SQL | CT-011, CT-012, CT-013 | REQ-007, REQ-008 |
+| `UT-026` | `tests/unit/todoService.test.js` | atualiza campos e preserva os omitidos | CT-005, CT-015 | REQ-002, REQ-006, REQ-010 |
+| `UT-027` | `tests/unit/todoService.test.js` | retorna null para atualização/exclusão inexistente | EX-003; exclusão nova | REQ-002, REQ-003 |
+| `UT-028` | `tests/unit/todoService.test.js` | remove tarefa existente | CT-006 | REQ-003 |
+| `UT-029` | `tests/unit/todoService.test.js` | reordena em transação e propaga falha do banco | CT-014; erro novo | REQ-009, REQ-010 |
 
-See [DEVELOPMENT.md](./DEVELOPMENT.md) for detailed API documentation, database schema, frontend architecture, and development guides.
+<!-- TRACEABILITY_END -->
 
-## License
+A matriz também está em [`docs/rastreabilidade.md`](docs/rastreabilidade.md) e no apêndice do relatório LaTeX.
 
-MIT
+## Defeitos e limitações
+
+| ID | Descrição | Situação |
+|---|---|---|
+| BUG-001 | API aceitava `priority: "urgent"` no cadastro. | Corrigido e verificado via TDD no cadastro e na edição. |
+| Ambiente local | O runtime desta sessão impediu a inicialização dos navegadores Playwright. | Limitação de execução; as asserções de UI não foram avaliadas. A pipeline usa runner Linux, mas ainda aguarda o primeiro push/PR. |
+
+## Execução contínua
+
+O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda em `push` e `pull_request`: instala Node/Python, executa unidade e cobertura mínima, API e Playwright headless e publica `reports/` e `evidencias/` como artifact. A pipeline ainda não foi executada porque este repositório não tem remoto configurado.
+
+## Histórico TDD
+
+O histórico Git contém os ciclos Red → Green → Refactor de BUG-001 e da validação/sanitização. As saídas reais dos testes estão em `evidencias/tdd/`; a saída pedida de `git log --stat --oneline` está em `evidencias/tdd-git-log.txt`.
+
+## Relatório
+
+O pacote Overleaf está em [`relatorio-latex.zip`](relatorio-latex.zip); os fontes editáveis ficam em `relatorio-latex/`. O relatório registra métricas reais, o BUG-001, a análise crítica, as limitações desta execução e a matriz de rastreabilidade. A máquina não tem `pdflatex` nem `bibtex`, portanto os fontes não foram compilados localmente; o próprio relatório registra essa limitação.
+
+## Extras
+
+1. **Testes de unidade (+0,5):** quatro módulos testados em `tests/unit/` (validação, filtros, ordenação e serviço). Execute com `npm run test:unit`.
+2. **TDD (+0,5):** dois ciclos Red → Green → Refactor no histórico Git; evidências em `evidencias/tdd/` e `evidencias/tdd-git-log.txt`. Consulte com `git log --stat --oneline`.
+3. **Cobertura de código (+0,5):** V8 cobre os módulos de domínio e serviço. HTML e resumo ficam em `reports/coverage/`. Execute com `npm run test:coverage`; o limite configurado é 70% para linhas, funções, instruções e ramos.
+4. **Mocks/stubs (+0,25):** `tests/unit/todoService.test.js` usa um stub SQLite que valida chamadas, respostas, transações e erro simulado sem abrir um `.sqlite`.
+5. **Pipeline de CI/CD (+0,75):** `.github/workflows/ci.yml` executa verificações em push/PR e publica artifacts. O badge está no topo; associe o remoto para ativá-lo.
+6. **Mutation testing (+0,5):** Stryker Mutator atua nos cinco módulos listados em `stryker.config.json`; relatório HTML/JSON e score estão em `reports/mutation/`. Execute com `npm run test:mutation`.
+7. **Relatório de qualidade (+0,5):** `docs/relatorio-qualidade.md` consolida resultados e limitações; `relatorio-latex.zip` contém o pacote Overleaf completo em português acadêmico.

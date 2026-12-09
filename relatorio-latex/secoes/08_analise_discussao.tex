@@ -1,0 +1,16 @@
+\chapter{Análise e discussão}
+Os resultados unitários e de API indicam comportamento consistente nos contratos e nas regras verificadas. A separação de níveis segue a pirâmide de testes: validações rápidas concentram muitos casos de domínio; testes HTTP verificam integração com SQLite; e os cenários de navegador cobrem tarefas completas do usuário. A cobertura elevada indica execução ampla dos módulos selecionados, enquanto a taxa de mutantes mortos mede a capacidade da suíte de perceber alterações deliberadas.
+
+As medidas têm limites: cobertura não demonstra correção, e mutantes sobreviventes podem ser equivalentes ou revelar oráculos incompletos. A camada de interface permanece sem validação empírica nesta máquina porque o sistema operacional impediu a inicialização dos navegadores. Assim, o relatório diferencia existência/configuração dos testes de uma execução funcional aprovada. A melhoria imediata é executar Playwright e a pipeline em runner compatível, revisar os dez mutantes sobreviventes e completar as evidências de UI.
+
+As capturas incluídas em `figuras/` são evidências manuais da Entrega 1, identificadas como tal. Não representam execuções automatizadas desta entrega. Os relatórios HTML/XML e logs desta execução permanecem como artefatos auditáveis no repositório.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figuras/ct001_manual_entrega1.png}
+\caption{Cadastro verificado manualmente na Entrega 1 (CT-001). Não é captura da execução automatizada desta entrega.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figuras/ct014_manual_entrega1.png}
+\caption{Persistência de ordenação verificada manualmente na Entrega 1 (CT-014). Não é captura da execução automatizada desta entrega.}
+\end{figure}

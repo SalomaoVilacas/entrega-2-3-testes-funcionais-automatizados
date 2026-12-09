@@ -1,0 +1,8 @@
+
+> test:api
+> python3 scripts/run-api-tests.py
+
+.........................                                                [100%]
+- generated xml file: /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/reports/api/junit.xml -
+- Generated html report: file:///Users/salomaovilaca/Documents/UEA/To%CC%81picos%20Especiais%20em%20Computac%CC%A7a%CC%83o%202/entrega-final/reports/api/report.html -
+25 passed in 0.41s

@@ -11,11 +11,13 @@ export default function FilterBar({ filters, onChange, categories }) {
         className={styles.search}
         type="text"
         placeholder="Search..."
+        aria-label="Search tasks"
         value={filters.search}
         onChange={(e) => update('search', e.target.value)}
       />
       <select
         className={styles.select}
+        aria-label="Category filter"
         value={filters.category}
         onChange={(e) => update('category', e.target.value)}
       >
@@ -28,6 +30,7 @@ export default function FilterBar({ filters, onChange, categories }) {
       </select>
       <select
         className={styles.select}
+        aria-label="Priority filter"
         value={filters.priority}
         onChange={(e) => update('priority', e.target.value)}
       >

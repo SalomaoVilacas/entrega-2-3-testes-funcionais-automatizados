@@ -1,0 +1,6 @@
+\chapter{Ambiente de execução}
+O sistema sob teste utiliza frontend React com Vite, API Node.js/Express e banco SQLite. O ambiente registrado nesta execução foi macOS, Node.js 24.22.3, Vitest 5.1.2, Playwright 1.65.2, pytest 8.4.2 e requests 2.32.5. As dependências estão fixadas nos arquivos de lock e de requisitos.
+
+Os testes API e UI usam bancos SQLite isolados, separados do banco de desenvolvimento. A fixture da API inicia o backend automaticamente e limpa o banco a cada caso; o Playwright configura dois servidores no próprio arquivo de configuração e prepara o banco antes de cada teste. O serviço de domínio aceita uma dependência de banco injetável, permitindo que os testes unitários usem um stub sem abrir arquivos SQLite.
+
+O pacote LaTeX está organizado para compilação com pdfLaTeX e BibTeX. A máquina desta sessão não possui os executáveis `pdflatex` e `bibtex`; os fontes estão em UTF-8 e usam pacotes comuns de distribuição LaTeX. A ausência dessas ferramentas impediu validar aqui o PDF final.

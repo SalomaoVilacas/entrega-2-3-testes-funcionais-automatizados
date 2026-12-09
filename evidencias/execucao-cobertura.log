@@ -1,0 +1,29 @@
+
+> test:coverage
+> vitest run --config vitest.config.mjs --coverage && python3 scripts/write-quality-summaries.py coverage
+
+
+ RUN  v5.1.2 /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final
+      Coverage enabled with v8
+
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  12:27:40
+   Duration  98ms (worker 47%, import 28%, tests 14%, transform 11%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |    96.29 |     100 |     100 |                   
+ domain            |     100 |       96 |     100 |     100 |                   
+  ...alidation.cjs |     100 |    94.28 |     100 |     100 | 80-81             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 87/87 )
+Branches     : 96.29% ( 52/54 )
+Functions    : 100% ( 20/20 )
+Lines        : 100% ( 83/83 )
+================================================================================

@@ -1,0 +1,4 @@
+\chapter{Metodologia}
+A suíte foi implementada em três níveis. As unidades exercitam regras puras e serviços com banco simulado. A API testa operações de listagem, criação, edição, exclusão e reordenação por HTTP, com respostas JSON, limites, payloads malformados e identificadores inexistentes. Os cenários de interface modelam cadastro, edição, conclusão, reabertura, busca, filtros, exclusão, ordenação e persistência após recarga.
+
+O banco de cada camada é isolado e reinicializado por teste. As asserções esperam condições observáveis, sem pausas fixas. Os resultados foram registrados em logs, XML JUnit e relatórios HTML. Para o defeito BUG-001 e para a validação de entrada, foram preservados commits e saídas dos ciclos Red, Green e Refactor.

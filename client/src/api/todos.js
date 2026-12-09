@@ -1,4 +1,4 @@
-const BASE = '/api/todos';
+const BASE = import.meta.env.VITE_API_BASE_URL || '/api/todos';
 
 export async function fetchTodos(filters = {}) {
   const params = new URLSearchParams();

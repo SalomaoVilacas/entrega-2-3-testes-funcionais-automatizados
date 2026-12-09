@@ -1,0 +1,13 @@
+
+> test:unit
+> vitest run --config vitest.config.mjs
+
+
+ RUN  v5.1.2 /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final
+
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  12:27:33
+   Duration  88ms (transform 60%, import 22%, tests 11%, worker 7%)
+

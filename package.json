@@ -8,10 +8,10 @@
   "scripts": {
     "test:setup": "node scripts/setup-tests.mjs",
     "test:unit": "vitest run --config vitest.config.mjs",
-    "test:coverage": "vitest run --config vitest.config.mjs --coverage",
-    "test:mutation": "stryker run",
+    "test:coverage": "vitest run --config vitest.config.mjs --coverage && python3 scripts/write-quality-summaries.py coverage",
+    "test:mutation": "stryker run && python3 scripts/write-quality-summaries.py mutation",
     "test:api": "python3 scripts/run-api-tests.py",
-    "test:ui": "playwright test",
+    "test:ui": "node scripts/run-ui-tests.mjs",
     "build": "npm run build --workspace=client"
   },
   "devDependencies": {

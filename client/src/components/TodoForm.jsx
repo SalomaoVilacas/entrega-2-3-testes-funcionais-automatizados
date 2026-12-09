@@ -35,6 +35,7 @@ export default function TodoForm({ onSubmit, editingTodo, onCancel }) {
         className={styles.input}
         type="text"
         placeholder="What needs to be done?"
+        aria-label="Task title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
@@ -43,11 +44,13 @@ export default function TodoForm({ onSubmit, editingTodo, onCancel }) {
           className={styles.categoryInput}
           type="text"
           placeholder="Category"
+          aria-label="Task category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         />
         <select
           className={styles.select}
+          aria-label="Task priority"
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
         >

@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.config.mjs",
+    "related": false
+  },
+  "mutate": [
+    "server/domain/todoConstants.cjs",
+    "server/domain/todoFiltering.cjs",
+    "server/domain/todoOrdering.cjs",
+    "server/domain/todoValidation.cjs",
+    "server/services/todoService.cjs"
+  ],
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "ignorePatterns": [
+    "node_modules/**",
+    "reports/**",
+    "evidencias/**",
+    "docs/**",
+    ".git/**",
+    ".venv/**",
+    ".idea/**",
+    "client/dist/**",
+    "test-data/**"
+  ],
+  "disableTypeChecks": false,
+  "coverageAnalysis": "perTest",
+  "concurrency": 2,
+  "thresholds": {
+    "high": 85,
+    "low": 70,
+    "break": 60
+  }
+}

@@ -1,0 +1,5 @@
+Resumo de cobertura da suíte unitária
+Linhas: 100% (83/83)
+Instruções: 100% (87/87)
+Funções: 100% (20/20)
+Ramos: 96.29% (52/54)

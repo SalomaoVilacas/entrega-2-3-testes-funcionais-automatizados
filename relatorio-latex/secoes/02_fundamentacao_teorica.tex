@@ -1,0 +1,6 @@
+\chapter{Fundamentação teórica}
+Verificação avalia se os artefatos foram construídos conforme especificados; validação avalia se o sistema atende às necessidades de uso. A estratégia combina testes de unidade, integração por HTTP e fluxos de navegador para observar regras de domínio, contratos REST, persistência e interação do usuário.
+
+Os casos de teste derivam de particionamento de equivalência, valores limite, transições de estado e tabela de decisão. A pirâmide de testes favorece uma base rápida de unidades, complementada por integração e por um conjunto menor de cenários de interface. Essa distribuição reduz custo de diagnóstico sem eliminar a verificação ponta a ponta \citep{meszaros2007,pressman2014}.
+
+O desenvolvimento orientado a testes registra primeiro uma expectativa que falha (Red), implementa a correção mínima (Green) e reorganiza o código preservando o comportamento (Refactor). A cobertura estrutural mede execução de elementos do código; mutation testing complementa essa medida ao introduzir alterações artificiais e verificar se os testes as detectam \citep{beck2003,demillo1978}.

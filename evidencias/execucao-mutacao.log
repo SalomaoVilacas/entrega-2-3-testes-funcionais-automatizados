@@ -1,0 +1,166 @@
+
+> test:mutation
+> stryker run && python3 scripts/write-quality-summaries.py mutation
+
+[32m12:27:48 (26887) INFO ProjectReader[39m Found 5 of 85 file(s) to be mutated.
+[32m12:27:48 (26887) INFO Instrumenter[39m Instrumented 5 source file(s) with 178 mutant(s)
+[32m12:27:48 (26887) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m12:27:48 (26887) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m12:27:48 (26887) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m12:27:49 (26887) INFO DryRunExecutor[39m Initial test run succeeded. Ran 29 tests in 0 seconds (net 8.15945400000004 ms, overhead 213.84054599999996 ms).
+
+All tests
+  todoFiltering.test.js
+    ✓ buildTodoListQuery > returns the stable default ordering without filters [line 8] (killed 7)
+    ✓ buildTodoListQuery > combines category, priority, and partial title search with parameters [line 15] (killed 15)
+    ~ buildTodoListQuery > keeps SQL metacharacters in user input bound as values [line 26] (covered 16)
+  todoOrdering.test.js
+    ✓ validateOrderedIds > accepts an ordered sequence of positive integer IDs [line 8] (killed 7)
+    ✓ validateOrderedIds > accepts an empty sequence [line 12] (killed 1)
+    ✓ validateOrderedIds > rejects a missing array, non-integer IDs, and duplicate IDs [line 16] (killed 16)
+  todoService.test.js
+    ✓ createTodoService with a SQLite stub > creates a normalized todo using simulated defaults and reads it back [line 67] (killed 31)
+    ✓ createTodoService with a SQLite stub > does not touch the database when validation rejects a payload [line 84] (killed 4)
+    ✓ createTodoService with a SQLite stub > passes all search and filter values as SQL parameters [line 92] (killed 2)
+    ✓ createTodoService with a SQLite stub > updates existing fields and preserves omitted values [line 102] (killed 6)
+    ✓ createTodoService with a SQLite stub > returns null for an update or deletion of a missing ID [line 115] (killed 4)
+    ✓ createTodoService with a SQLite stub > deletes a present todo and reports success [line 124] (killed 4)
+    ✓ createTodoService with a SQLite stub > reorders IDs in a transaction and propagates database failures [line 133] (killed 10)
+  todoValidation.test.js
+    ✓ isAllowedPriority > accepts the documented value low [line 15] (killed 2)
+    ~ isAllowedPriority > accepts the documented value medium [line 15] (covered 7)
+    ✓ isAllowedPriority > accepts the documented value high [line 15] (killed 1)
+    ✓ isAllowedPriority > rejects unsupported value urgent [line 19] (killed 2)
+    ~ isAllowedPriority > rejects unsupported value [line 19] (covered 7)
+    ~ isAllowedPriority > rejects unsupported value HIGH [line 19] (covered 7)
+    ~ isAllowedPriority > rejects unsupported value null [line 19] (covered 7)
+    ~ isAllowedPriority > rejects unsupported value 2 [line 19] (covered 7)
+    ✘ isAllowedPriority > exposes the canonical priority set [line 23] (covered 0)
+    ✓ todo input normalization > trims titles and categories and applies the medium priority default [line 30] (killed 8)
+    ✓ todo input normalization > accepts the maximum title and category lengths [line 38] (killed 2)
+    ✓ todo input normalization > rejects empty, whitespace-only, or oversized titles [line 43] (killed 5)
+    ✓ todo input normalization > trims an empty category and rejects invalid or oversized category values [line 50] (killed 6)
+    ✓ todo input normalization > rejects non-object payloads and invalid priority values [line 56] (killed 13)
+    ✓ todo input normalization > preserves omitted update values and normalizes boolean completion [line 63] (killed 15)
+    ✓ todo input normalization > rejects a blank update title and non-boolean completion values [line 71] (killed 7)
+
+[Survived] StringLiteral
+server/domain/todoValidation.cjs:11:17
+-       this.name = 'TodoValidationError';
++       this.name = "";
+Tests ran:
+    createTodoService with a SQLite stub > does not touch the database when validation rejects a payload
+    todo input normalization > rejects empty, whitespace-only, or oversized titles
+    todo input normalization > trims an empty category and rejects invalid or oversized category values
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+server/domain/todoValidation.cjs:16:10
+-     return typeof priority === 'string' && ALLOWED_PRIORITIES.includes(priority);
++     return true && ALLOWED_PRIORITIES.includes(priority);
+Tests ran:
+    createTodoService with a SQLite stub > creates a normalized todo using simulated defaults and reads it back
+    createTodoService with a SQLite stub > reorders IDs in a transaction and propagates database failures
+    isAllowedPriority > accepts the documented value low
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+server/domain/todoValidation.cjs:20:27
+-     if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) {
++     if (payload === null || false || Array.isArray(payload)) {
+Tests ran:
+    createTodoService with a SQLite stub > creates a normalized todo using simulated defaults and reads it back
+    createTodoService with a SQLite stub > does not touch the database when validation rejects a payload
+    createTodoService with a SQLite stub > updates existing fields and preserves omitted values
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+server/domain/todoValidation.cjs:26:7
+-     if (typeof title !== 'string' || title.trim().length === 0) {
++     if (false || title.trim().length === 0) {
+Tests ran:
+    createTodoService with a SQLite stub > creates a normalized todo using simulated defaults and reads it back
+    createTodoService with a SQLite stub > does not touch the database when validation rejects a payload
+    createTodoService with a SQLite stub > updates existing fields and preserves omitted values
+  and 6 more tests!
+
+
+[Survived] StringLiteral
+server/domain/todoValidation.cjs:37:39
+-   function normalizeCategory(category = '') {
++   function normalizeCategory(category = "Stryker was here!") {
+Tests ran:
+    createTodoService with a SQLite stub > reorders IDs in a transaction and propagates database failures
+    todo input normalization > rejects non-object payloads and invalid priority values
+
+
+[Survived] CallExpression
+server/domain/todoValidation.cjs:66:3
+-     requireObject(payload);
++     ;
+Tests ran:
+    createTodoService with a SQLite stub > updates existing fields and preserves omitted values
+    todo input normalization > preserves omitted update values and normalizes boolean completion
+    todo input normalization > rejects a blank update title and non-boolean completion values
+
+
+[Survived] ConditionalExpression
+server/domain/todoValidation.cjs:69:7
+-       : typeof payload.completed === 'boolean'
++       : true
+Tests ran:
+    createTodoService with a SQLite stub > updates existing fields and preserves omitted values
+    todo input normalization > preserves omitted update values and normalizes boolean completion
+    todo input normalization > rejects a blank update title and non-boolean completion values
+
+
+[Survived] ConditionalExpression
+server/domain/todoValidation.cjs:80:15
+-       category: payload.category === undefined ? existing.category : normalizeCategory(payload.category),
++       category: true ? existing.category : normalizeCategory(payload.category),
+Tests ran:
+    createTodoService with a SQLite stub > updates existing fields and preserves omitted values
+    todo input normalization > preserves omitted update values and normalizes boolean completion
+
+
+[Survived] ConditionalExpression
+server/domain/todoValidation.cjs:81:15
+-       priority: payload.priority === undefined ? existing.priority : normalizePriority(payload.priority),
++       priority: true ? existing.priority : normalizePriority(payload.priority),
+Tests ran:
+    createTodoService with a SQLite stub > updates existing fields and preserves omitted values
+    todo input normalization > preserves omitted update values and normalizes boolean completion
+
+
+[Survived] StringLiteral
+server/services/todoService.cjs:7:23
+-       return db.prepare('SELECT * FROM todos WHERE id = ?').get(id);
++       return db.prepare("").get(id);
+Tests ran:
+    createTodoService with a SQLite stub > creates a normalized todo using simulated defaults and reads it back
+    createTodoService with a SQLite stub > updates existing fields and preserves omitted values
+    createTodoService with a SQLite stub > returns null for an update or deletion of a missing ID
+  and 1 more test!
+
+
+Ran 2.10 tests per mutant on average.
+---------------------|------------------|----------|-----------|------------|----------|----------|
+                     | % Mutation score |          |           |            |          |          |
+File                 |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files            |  94.38 |   94.38 |      168 |         0 |         10 |        0 |        0 |
+ domain              |  93.96 |   93.96 |      140 |         0 |          9 |        0 |        0 |
+  todoConstants.cjs  | 100.00 |  100.00 |        6 |         0 |          0 |        0 |        0 |
+  todoFiltering.cjs  | 100.00 |  100.00 |       23 |         0 |          0 |        0 |        0 |
+  todoOrdering.cjs   | 100.00 |  100.00 |       25 |         0 |          0 |        0 |        0 |
+  todoValidation.cjs |  90.53 |   90.53 |       86 |         0 |          9 |        0 |        0 |
+ services            |  96.55 |   96.55 |       28 |         0 |          1 |        0 |        0 |
+  todoService.cjs    |  96.55 |   96.55 |       28 |         0 |          1 |        0 |        0 |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m12:27:54 (26887) INFO MutationTestReportHelper[39m Final mutation score of 94.38 is greater than or equal to break threshold 60
+[32m12:27:54 (26887) INFO JsonReporter[39m Your report can be found at: file:///Users/salomaovilaca/Documents/UEA/To%CC%81picos%20Especiais%20em%20Computac%CC%A7a%CC%83o%202/entrega-final/reports/mutation/mutation.json
+[32m12:27:54 (26887) INFO HtmlReporter[39m Your report can be found at: file:///Users/salomaovilaca/Documents/UEA/To%CC%81picos%20Especiais%20em%20Computac%CC%A7a%CC%83o%202/entrega-final/reports/mutation/mutation.html
+[32m12:27:54 (26887) INFO MutationTestExecutor[39m Done in 5 seconds.

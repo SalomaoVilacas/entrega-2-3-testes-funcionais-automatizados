@@ -1,0 +1,4 @@
+\chapter{Resultados funcionais}
+As execuções locais de unidade e API foram aprovadas integralmente: 29/29 testes Vitest e 25/25 testes pytest. A suíte API verificou os cinco endpoints/operações REST, respostas HTTP e JSON, persistência, exclusão e reordenação. O defeito BUG-001 foi reproduzido em Red e a rejeição de prioridade inválida foi confirmada em Green para criação e edição.
+
+A suíte de interface contém 12 cenários associados a CT-001, CT-003, CT-005 a CT-015. O Playwright iniciou os servidores e descobriu os testes, mas os navegadores locais foram encerrados pelo macOS antes das asserções. Portanto, não há resultado funcional de UI aprovado nesta execução, nem captura de tela automatizada. Os relatórios em `reports/ui/` e o log preservam essa condição observada.

@@ -17,6 +17,7 @@ client/dist/
 server/todos.db*
 test-data/*.sqlite*
 .stryker-tmp/
+reports/ui/test-output/
 
 # Execution logs are evidence and are retained with the reports.
 !evidencias/**/*.log
