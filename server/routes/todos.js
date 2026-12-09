@@ -1,6 +1,6 @@
 const express = require('express');
 const db = require('../db');
-const { isAllowedPriority } = require('../domain/todoValidation.cjs');
+const { normalizeCreateInput, normalizeUpdateInput } = require('../services/todoService.cjs');
 
 const router = express.Router();
 
@@ -32,14 +32,13 @@ router.get('/', (req, res) => {
 
 // POST /api/todos - create
 router.post('/', (req, res) => {
-  const { title, category = '', priority = 'medium' } = req.body;
-
-  if (!title || !title.trim()) {
-    return res.status(400).json({ error: 'Title is required' });
+  let input;
+  try {
+    input = normalizeCreateInput(req.body);
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
   }
-  if (!isAllowedPriority(priority)) {
-    return res.status(400).json({ error: 'Priority must be low, medium, or high' });
-  }
+  const { title, category, priority } = input;
 
   const maxOrder = db.prepare('SELECT COALESCE(MAX(sort_order), 0) AS max FROM todos').get();
   const sort_order = maxOrder.max + 1;
@@ -74,23 +73,18 @@ router.put('/reorder', (req, res) => {
 // PUT /api/todos/:id - update
 router.put('/:id', (req, res) => {
   const { id } = req.params;
-  const { title, completed, category, priority } = req.body;
-
-  if (priority !== undefined && !isAllowedPriority(priority)) {
-    return res.status(400).json({ error: 'Priority must be low, medium, or high' });
-  }
 
   const existing = db.prepare('SELECT * FROM todos WHERE id = ?').get(id);
   if (!existing) {
     return res.status(404).json({ error: 'Todo not found' });
   }
 
-  const updated = {
-    title: title !== undefined ? title.trim() : existing.title,
-    completed: completed !== undefined ? (completed ? 1 : 0) : existing.completed,
-    category: category !== undefined ? category : existing.category,
-    priority: priority !== undefined ? priority : existing.priority,
-  };
+  let updated;
+  try {
+    updated = normalizeUpdateInput(existing, req.body);
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
+  }
 
   db.prepare(
     'UPDATE todos SET title = ?, completed = ?, category = ?, priority = ? WHERE id = ?'
