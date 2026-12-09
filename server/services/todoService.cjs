@@ -1,90 +1,55 @@
-const { isAllowedPriority } = require('../domain/todoValidation.cjs');
+const { buildTodoListQuery } = require('../domain/todoFiltering.cjs');
+const { normalizeCreateInput, normalizeUpdateInput } = require('../domain/todoValidation.cjs');
+const { validateOrderedIds } = require('../domain/todoOrdering.cjs');
 
-const MAX_TITLE_LENGTH = 200;
-const MAX_CATEGORY_LENGTH = 80;
-const INVALID_PRIORITY_MESSAGE = 'Priority must be low, medium, or high';
-
-class TodoValidationError extends Error {
-  constructor(message) {
-    super(message);
-    this.name = 'TodoValidationError';
-  }
-}
-
-function requireObject(payload) {
-  if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) {
-    throw new TodoValidationError('Request body must be a JSON object');
-  }
-}
-
-function normalizeTitle(title) {
-  if (typeof title !== 'string' || title.trim().length === 0) {
-    throw new TodoValidationError('Title is required');
-  }
-
-  const normalized = title.trim();
-  if (normalized.length > MAX_TITLE_LENGTH) {
-    throw new TodoValidationError(`Title must contain at most ${MAX_TITLE_LENGTH} characters`);
-  }
-  return normalized;
-}
-
-function normalizeCategory(category = '') {
-  if (typeof category !== 'string') {
-    throw new TodoValidationError('Category must be a string');
-  }
-
-  const normalized = category.trim();
-  if (normalized.length > MAX_CATEGORY_LENGTH) {
-    throw new TodoValidationError(`Category must contain at most ${MAX_CATEGORY_LENGTH} characters`);
-  }
-  return normalized;
-}
-
-function normalizePriority(priority = 'medium') {
-  if (!isAllowedPriority(priority)) {
-    throw new TodoValidationError(INVALID_PRIORITY_MESSAGE);
-  }
-  return priority;
-}
-
-function normalizeCreateInput(payload) {
-  requireObject(payload);
-  return {
-    title: normalizeTitle(payload.title),
-    category: normalizeCategory(payload.category),
-    priority: normalizePriority(payload.priority),
-  };
-}
-
-function normalizeUpdateInput(existing, payload) {
-  requireObject(payload);
-  const completed = payload.completed === undefined
-    ? existing.completed
-    : typeof payload.completed === 'boolean'
-      ? Number(payload.completed)
-      : payload.completed;
-
-  if (completed !== 0 && completed !== 1) {
-    throw new TodoValidationError('Completed must be a boolean');
+function createTodoService(db) {
+  function findById(id) {
+    return db.prepare('SELECT * FROM todos WHERE id = ?').get(id);
   }
 
   return {
-    title: payload.title === undefined ? existing.title : normalizeTitle(payload.title),
-    completed,
-    category: payload.category === undefined ? existing.category : normalizeCategory(payload.category),
-    priority: payload.priority === undefined ? existing.priority : normalizePriority(payload.priority),
+    list(filters) {
+      const { sql, params } = buildTodoListQuery(filters);
+      return db.prepare(sql).all(...params);
+    },
+
+    create(payload) {
+      const todo = normalizeCreateInput(payload);
+      const currentOrder = db.prepare('SELECT COALESCE(MAX(sort_order), 0) AS max FROM todos').get();
+      const sortOrder = currentOrder.max + 1;
+      const inserted = db.prepare(
+        'INSERT INTO todos (title, category, priority, sort_order) VALUES (?, ?, ?, ?)',
+      ).run(todo.title, todo.category, todo.priority, sortOrder);
+      return findById(inserted.lastInsertRowid);
+    },
+
+    update(id, payload) {
+      const existing = findById(id);
+      if (!existing) return null;
+
+      const updated = normalizeUpdateInput(existing, payload);
+      db.prepare(
+        'UPDATE todos SET title = ?, completed = ?, category = ?, priority = ? WHERE id = ?',
+      ).run(updated.title, updated.completed, updated.category, updated.priority, id);
+      return findById(id);
+    },
+
+    remove(id) {
+      if (!findById(id)) return null;
+      db.prepare('DELETE FROM todos WHERE id = ?').run(id);
+      return { success: true };
+    },
+
+    reorder(orderedIds) {
+      const ids = validateOrderedIds(orderedIds);
+      const updateOrder = db.prepare('UPDATE todos SET sort_order = ? WHERE id = ?');
+      const transaction = db.transaction((items) => {
+        items.forEach((id, index) => updateOrder.run(index, id));
+      });
+      transaction(ids);
+      return { success: true };
+    },
   };
 }
 
-module.exports = {
-  INVALID_PRIORITY_MESSAGE,
-  MAX_CATEGORY_LENGTH,
-  MAX_TITLE_LENGTH,
-  TodoValidationError,
-  normalizeCategory,
-  normalizeCreateInput,
-  normalizePriority,
-  normalizeTitle,
-  normalizeUpdateInput,
-};
+module.exports = { createTodoService };
