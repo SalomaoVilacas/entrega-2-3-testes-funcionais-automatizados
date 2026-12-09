@@ -1,0 +1,229 @@
+a4cd8a8 feat: complete automated testing delivery and reports
+ .github/workflows/ci.yml                           |   53 +
+ .gitignore                                         |    1 +
+ README.md                                          |  239 +++--
+ client/src/api/todos.js                            |    2 +-
+ client/src/components/FilterBar.jsx                |    3 +
+ client/src/components/TodoForm.jsx                 |    3 +
+ client/src/components/TodoItem.jsx                 |   23 +-
+ docs/rastreabilidade.md                            |   72 ++
+ docs/relatorio-qualidade.md                        |   56 +
+ evidencias/build-producao.log                      |   18 +
+ evidencias/configuracao-testes.log                 |   19 +
+ evidencias/execucao-api.log                        |    8 +
+ evidencias/execucao-cobertura.log                  |   29 +
+ evidencias/execucao-mutacao.log                    |  166 +++
+ evidencias/execucao-ui.log                         |  493 +++++++++
+ evidencias/execucao-unidade.log                    |   13 +
+ evidencias/instalacao-dependencias.log             |   19 +
+ package.json                                       |    6 +-
+ playwright.config.ts                               |   53 +
+ relatorio-latex.zip                                |  Bin 0 -> 151915 bytes
+ relatorio-latex/LEIA-ME.txt                        |   13 +
+ .../apendice_rastreabilidade_e_evidencias.tex      |   76 ++
+ relatorio-latex/capa.tex                           |   12 +
+ relatorio-latex/codigos/api_tests_sample.py        |    7 +
+ relatorio-latex/codigos/ui_tests_sample.spec.ts    |    9 +
+ relatorio-latex/codigos/unit_validation_sample.ts  |    7 +
+ relatorio-latex/codigos_latex/pacotes_e_config.tex |   19 +
+ relatorio-latex/figuras/ct001_manual_entrega1.png  |  Bin 0 -> 34277 bytes
+ relatorio-latex/figuras/ct014_manual_entrega1.png  |  Bin 0 -> 125731 bytes
+ relatorio-latex/folha_rosto.tex                    |   16 +
+ relatorio-latex/main.tex                           |   23 +
+ relatorio-latex/referencias.bib                    |   31 +
+ relatorio-latex/secoes/01_objetivos.tex            |    4 +
+ .../secoes/02_fundamentacao_teorica.tex            |    6 +
+ relatorio-latex/secoes/03_ambiente.tex             |    6 +
+ relatorio-latex/secoes/04_metodologia.tex          |    4 +
+ relatorio-latex/secoes/05_implementacoes.tex       |    8 +
+ .../secoes/06_resultados_funcionais.tex            |    4 +
+ .../secoes/07_resultados_extras_qualidade.tex      |    6 +
+ relatorio-latex/secoes/08_analise_discussao.tex    |   16 +
+ relatorio-latex/secoes/09_conclusao.tex            |    4 +
+ reports/api/junit.xml                              |    1 +
+ reports/api/report.html                            | 1091 ++++++++++++++++++++
+ reports/api/server.log                             |    1 +
+ reports/coverage/base.css                          |  611 +++++++++++
+ reports/coverage/block-navigation.js               |   82 ++
+ reports/coverage/coverage-summary.json             |    7 +
+ reports/coverage/domain/index.html                 |  172 +++
+ reports/coverage/domain/todoConstants.cjs.html     |  129 +++
+ reports/coverage/domain/todoFiltering.cjs.html     |  168 +++
+ reports/coverage/domain/todoOrdering.cjs.html      |  144 +++
+ reports/coverage/domain/todoValidation.cjs.html    |  378 +++++++
+ reports/coverage/favicon.png                       |  Bin 0 -> 445 bytes
+ reports/coverage/index.html                        |  142 +++
+ reports/coverage/prettify.css                      |  101 ++
+ reports/coverage/prettify.js                       |  937 +++++++++++++++++
+ reports/coverage/readex-pro-license.txt            |   93 ++
+ reports/coverage/readex-pro.woff2                  |  Bin 0 -> 31428 bytes
+ reports/coverage/services/index.html               |  127 +++
+ reports/coverage/services/todoService.cjs.html     |  261 +++++
+ reports/coverage/sort-arrow-sprite.png             |  Bin 0 -> 138 bytes
+ reports/coverage/sorter.js                         |  205 ++++
+ reports/coverage/summary.txt                       |    5 +
+ reports/coverage/theme.js                          |  150 +++
+ reports/mutation/mutation.html                     |  345 +++++++
+ reports/mutation/mutation.json                     |    1 +
+ reports/mutation/score.txt                         |    7 +
+ .../13a266e3dc0d71c3985b4d4c3a6d1ec2a97ea809.md    |   38 +
+ .../1cd000b317a8e378f5684914b38bf7054ac7c907.zip   |  Bin 0 -> 5650 bytes
+ .../1d62b477e81c09fea63dedbea7445ac5f4fa8f4d.md    |   38 +
+ .../3713b5eb328dcad605c4f89445d6b15042f63e64.zip   |  Bin 0 -> 5649 bytes
+ .../37ae5d10be96684fe645b9dc5d1f9621e2223fa9.zip   |  Bin 0 -> 5660 bytes
+ .../3edaa659537ae1a9c3bc64aada2cc3efee343f48.zip   |  Bin 0 -> 5659 bytes
+ .../4a8552131ed79dd9701532f4b177a811dc3af5a5.zip   |  Bin 0 -> 5648 bytes
+ .../56dd4c7c9161039c28f6903a13df93065bc9a482.zip   |  Bin 0 -> 5646 bytes
+ .../69362b7817407a7edd455945ef6ba0a440af6aae.md    |   38 +
+ .../799d91475bbefb3e869d25957081407e961cb452.zip   |  Bin 0 -> 5648 bytes
+ .../9acb2c3c6643cfe85eee8cbdb43f3aa597365517.zip   |  Bin 0 -> 5643 bytes
+ .../b032222b75fa87b03c1302e75dcaddab8ca1390b.md    |   38 +
+ .../b6bb283bf27babac04a1b0997e7249471e79ea08.md    |   38 +
+ .../bb4290ad021a693bb7d51624f9fd660c42afa3f5.md    |   38 +
+ .../bbff32673d0613003fd4fa08cfad076e46a4dc49.zip   |  Bin 0 -> 5659 bytes
+ .../bd24d00a2910c517623c9fd699bf520d488671c0.zip   |  Bin 0 -> 5643 bytes
+ .../bd4d5ab3dbfc41cff7f84cb2f04b260756825ef4.md    |   38 +
+ .../cd920fdec70512b1096c1000e43338ac2469a050.zip   |  Bin 0 -> 5651 bytes
+ .../d280e93763013710c5d5e45b2901caa6083124c6.md    |   38 +
+ .../d6da9593e3ad4f10a40a6da5c42c33a080812eaf.md    |   38 +
+ .../daacbae56db3db513ce926b9e1c6f93a88eace24.md    |   38 +
+ .../e1773b95693d348c623a848e353adfb6617c9c58.md    |   38 +
+ .../e8c5fdf58064e1ed45422c314605e4681de9aa03.md    |   38 +
+ .../f5b083ef63ad769ff4c051b9d52301a2f4a20b78.zip   |  Bin 0 -> 5634 bytes
+ reports/ui/html/index.html                         |   49 +
+ .../html/trace/assets/codeMirrorModule-DNqxPF-E.js |   32 +
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   |  184 ++++
+ .../html/trace/assets/rolldown-runtime-QTnfLwEv.js |    1 +
+ reports/ui/html/trace/assets/urlMatch-Cgl6axSs.js  |    1 +
+ .../ui/html/trace/codeMirrorModule.-QdMvsKi.css    |    1 +
+ reports/ui/html/trace/codicon.DCmgc-ay.ttf         |  Bin 0 -> 80340 bytes
+ .../ui/html/trace/defaultSettingsView.C8BeHuxd.css |    1 +
+ reports/ui/html/trace/index.B_TqY17P.css           |    1 +
+ reports/ui/html/trace/index.DamrDeOs.js            |    1 +
+ reports/ui/html/trace/index.html                   |   45 +
+ reports/ui/html/trace/manifest.webmanifest         |   16 +
+ reports/ui/html/trace/playwright-logo.svg          |    9 +
+ reports/ui/html/trace/snapshot.-ChLTbql.js         |    1 +
+ reports/ui/html/trace/snapshot.html                |   10 +
+ reports/ui/html/trace/sw.bundle.js                 |    4 +
+ reports/ui/html/trace/uiMode.CyMfwkXJ.css          |    1 +
+ reports/ui/html/trace/uiMode.DuLwZHRf.js           |    5 +
+ reports/ui/html/trace/uiMode.html                  |   19 +
+ reports/ui/html/trace/xtermModule.kHJ-D0s7.css     |    1 +
+ reports/ui/junit.xml                               |  568 ++++++++++
+ scripts/generate-traceability.py                   |  163 +++
+ scripts/reset-test-db.py                           |   10 +
+ scripts/run-api-tests.py                           |   12 +-
+ scripts/run-ui-tests.mjs                           |   18 +
+ scripts/setup-tests.mjs                            |   20 +-
+ scripts/write-quality-summaries.py                 |   49 +
+ stryker.config.json                                |   35 +
+ tests/api/test_todos_api.py                        |  213 ++++
+ tests/ui/fixtures.ts                               |   28 +
+ tests/ui/todo-flows.spec.ts                        |  181 ++++
+ 122 files changed, 8741 insertions(+), 99 deletions(-)
+9e36347 refactor: extrair constantes e melhorar legibilidade do modulo de validacao
+ evidencias/tdd/refactor-validation.log |  34 ++++++++
+ server/domain/todoConstants.cjs        |  11 +++
+ server/domain/todoFiltering.cjs        |  24 ++++++
+ server/domain/todoOrdering.cjs         |  16 ++++
+ server/domain/todoValidation.cjs       |  91 +++++++++++++++++++-
+ server/index.js                        |   4 +
+ server/routes/todos.js                 |  99 +++++-----------------
+ server/services/todoService.cjs        | 131 +++++++++++------------------
+ tests/unit/todoFiltering.test.js       |  31 +++++++
+ tests/unit/todoOrdering.test.js        |  22 +++++
+ tests/unit/todoService.test.js         | 149 +++++++++++++++++++++++++++++++++
+ tests/unit/todoValidation.test.js      |  58 ++++++++++++-
+ 12 files changed, 504 insertions(+), 166 deletions(-)
+9d03498 feat(green): implementar sanitizacao e regra de limite no servico de tarefas
+ evidencias/tdd/green-validation-limits.log | 19 +++++++
+ server/routes/todos.js                     | 32 +++++------
+ server/services/todoService.cjs            | 90 ++++++++++++++++++++++++++++++
+ 3 files changed, 122 insertions(+), 19 deletions(-)
+9248dab test(red): adicionar teste falhando para sanitizacao de titulo/categoria e validacao de limite
+ evidencias/tdd/red-validation-limits.log | 116 +++++++++++++++++++++++++++++++
+ tests/api/test_validation_limits.py      |  63 +++++++++++++++++
+ 2 files changed, 179 insertions(+)
+a41d6e8 refactor: centralizar validacao de dominio de tarefas em modulo dedicado
+ evidencias/tdd/refactor-bug001.log | 34 ++++++++++++++++++++++++++++++++++
+ server/domain/todoValidation.cjs   |  7 +++++++
+ server/routes/todos.js             | 10 +++-------
+ tests/unit/todoValidation.test.js  | 20 ++++++++++++++++++++
+ vitest.config.mjs                  | 15 +++++++++++++++
+ 5 files changed, 79 insertions(+), 7 deletions(-)
+a65fd90 feat(green): validar priority permitida (low, medium, high) na criacao e edicao
+ evidencias/tdd/green-bug001.log | 19 +++++++++++++++++++
+ server/routes/todos.js          | 12 ++++++++++++
+ 2 files changed, 31 insertions(+)
+d650384 test(red): adicionar teste falhando para rejeitar priority invalida (BUG-001)
+ evidencias/tdd/red-bug001.log | 80 +++++++++++++++++++++++++++++++++++++++
+ tests/api/conftest.py         | 87 +++++++++++++++++++++++++++++++++++++++++++
+ tests/api/test_bug_001.py     | 29 +++++++++++++++
+ 3 files changed, 196 insertions(+)
+d5e8e91 chore: retain execution logs as test evidence
+ .gitignore | 4 ++++
+ 1 file changed, 4 insertions(+)
+9f7b8b3 chore: configure isolated test runtimes
+ package-lock.json          | 6748 +++++++++++++++++++++++++++++++++++---------
+ package.json               |   23 +-
+ scripts/run-api-tests.py   |   24 +
+ scripts/setup-tests.mjs    |   19 +
+ server/db.js               |    5 +-
+ server/index.js            |   21 +-
+ tests/api/requirements.txt |    3 +
+ 7 files changed, 5498 insertions(+), 1345 deletions(-)
+74ad263 chore: import Todo List app and Entrega 1 artifacts
+ .gitignore                                         |   19 +
+ DEVELOPMENT.md                                     |  448 +++
+ README.md                                          |   99 +
+ SESSION_LOG.md                                     |  223 ++
+ client/index.html                                  |   12 +
+ client/package.json                                |   19 +
+ client/src/App.jsx                                 |   68 +
+ client/src/App.module.css                          |   25 +
+ client/src/api/todos.js                            |   44 +
+ client/src/components/FilterBar.jsx                |   41 +
+ client/src/components/FilterBar.module.css         |   31 +
+ client/src/components/TodoForm.jsx                 |   69 +
+ client/src/components/TodoForm.module.css          |   85 +
+ client/src/components/TodoItem.jsx                 |   38 +
+ client/src/components/TodoItem.module.css          |  124 +
+ client/src/components/TodoList.jsx                 |   54 +
+ client/src/components/TodoList.module.css          |   10 +
+ client/src/main.jsx                                |    9 +
+ client/vite.config.js                              |   12 +
+ .../evidencias/CT-001-cadastro-sucesso.png         |  Bin 0 -> 34277 bytes
+ .../evidencias/CT-002-api-cadastro-sucesso.png     |  Bin 0 -> 112309 bytes
+ .../evidencias/CT-003-api-titulo-vazio-400.png     |  Bin 0 -> 70301 bytes
+ .../evidencias/CT-003-api-verificacao-listagem.png |  Bin 0 -> 165069 bytes
+ .../evidencias/CT-004-api-titulo-minimo.png        |  Bin 0 -> 104415 bytes
+ .../evidencias/CT-005-edicao-confirmada.png        |  Bin 0 -> 74138 bytes
+ .../evidencias/CT-005-formulario-edicao.png        |  Bin 0 -> 76706 bytes
+ .../evidencias/CT-006-exclusao-confirmada.png      |  Bin 0 -> 65212 bytes
+ .../evidencias/CT-007-tarefa-concluida.png         |  Bin 0 -> 65758 bytes
+ .../evidencias/CT-008-tarefa-reaberta.png          |  Bin 0 -> 65069 bytes
+ .../evidencias/CT-009-categoria-personalizada.png  |  Bin 0 -> 75662 bytes
+ .../evidencias/CT-010-prioridade-alta.png          |  Bin 0 -> 84208 bytes
+ .../evidencias/CT-010-prioridade-baixa.png         |  Bin 0 -> 84606 bytes
+ .../evidencias/CT-011-dados-preparados.png         |  Bin 0 -> 102562 bytes
+ .../CT-011-pesquisa-parcial-resultado.png          |  Bin 0 -> 34061 bytes
+ .../CT-012-filtros-combinados-resultado.png        |  Bin 0 -> 105519 bytes
+ .../evidencias/CT-012-tabela-decisao-dados.png     |  Bin 0 -> 230206 bytes
+ .../evidencias/CT-013-dados-preparados.png         |  Bin 0 -> 194453 bytes
+ .../evidencias/CT-013-filtros-sem-resultados.png   |  Bin 0 -> 73748 bytes
+ .../entrega-1/evidencias/CT-014-ordem-alterada.png |  Bin 0 -> 124947 bytes
+ .../evidencias/CT-014-ordem-apos-atualizacao.png   |  Bin 0 -> 125731 bytes
+ docs/entrega-1/evidencias/CT-014-ordem-inicial.png |  Bin 0 -> 130910 bytes
+ .../evidencias/CT-015-alteracoes-salvas.png        |  Bin 0 -> 151184 bytes
+ .../entrega-1/evidencias/CT-015-estado-inicial.png |  Bin 0 -> 154919 bytes
+ .../evidencias/CT-015-persistencia-confirmada.png  |  Bin 0 -> 150704 bytes
+ .../evidencias/PRE-001-dados-iniciais-grupo-b.png  |  Bin 0 -> 74598 bytes
+ .../t\303\263picos_especiais_2_entrega_1.pdf"      |  Bin 0 -> 1084587 bytes
+ package-lock.json                                  | 3063 ++++++++++++++++++++
+ package.json                                       |    5 +
+ server/db.js                                       |   20 +
+ server/index.js                                    |   15 +
+ server/package.json                                |   14 +
+ server/routes/todos.js                             |  108 +
+ 52 files changed, 4655 insertions(+)
