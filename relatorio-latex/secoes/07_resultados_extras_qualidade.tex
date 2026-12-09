@@ -1,6 +1,6 @@
 \chapter{Resultados adicionais de qualidade}
 A cobertura medida pelo V8 nos cinco módulos selecionados foi de 100\% de linhas (83/83), 100\% de instruções (87/87), 100\% de funções (20/20) e 96,29\% de ramos (52/54). O limite configurado é 70\% para cada métrica.
 
-O Stryker executou 178 mutantes: 168 foram mortos, 10 sobreviveram e não houve timeout ou erro. O score de mutantes mortos foi 94,38\%. Os resultados completos estão em `reports/coverage/` e `reports/mutation/`; a saída e o score também foram registrados em `evidencias/`.
+O Stryker executou 178 mutantes: 168 foram mortos, 10 sobreviveram e não houve timeout ou erro. O score de mutantes mortos foi 94,38\%. Os resultados completos estão em \path{reports/coverage/} e \path{reports/mutation/}; a saída e o score também foram registrados em \path{evidencias/}.
 
-Os testes de serviço usam stub do banco que registra parâmetros, simula respostas e transações e permite injetar falhas sem acessar arquivo SQLite. O workflow de CI está em `.github/workflows/ci.yml` e cobre unidade, cobertura, API, UI e upload de artifacts. Ainda não houve execução remota porque o repositório não possui remoto configurado.
+Os testes de serviço usam stub do banco que registra parâmetros, simula respostas e transações e permite injetar falhas sem acessar arquivo SQLite. O workflow de CI está em \path{.github/workflows/ci.yml} e cobre unidade, cobertura, API, UI e upload de artifacts. Ainda não houve execução remota porque o repositório não possui remoto configurado.

@@ -1,7 +1,7 @@
 \chapter{Implementações}
-A validação do domínio foi centralizada em módulos CommonJS independentes. Prioridades permitidas são `low`, `medium` e `high`; o título é aparado, obrigatório e limitado a 200 caracteres; a categoria é aparada e limitada a 80 caracteres. A validação ocorre antes das operações de persistência. A ordenação verifica a forma e a unicidade dos identificadores.
+A validação do domínio foi centralizada em módulos CommonJS independentes. Prioridades permitidas são \texttt{low}, \texttt{medium} e \texttt{high}; o título é aparado, obrigatório e limitado a 200 caracteres; a categoria é aparada e limitada a 80 caracteres. A validação ocorre antes das operações de persistência. A ordenação verifica a forma e a unicidade dos identificadores.
 
-O Playwright define 12 cenários rastreados, inicializa backend e frontend e configura captura de tela após cada caso aprovado. O pytest possui 25 cenários divididos por operação, defeito e limites. O Vitest executa 29 casos sobre validação, filtragem, ordenação e serviço. Os exemplos representativos estão no diretório `codigos/` e a matriz integral está no apêndice.
+O Playwright define 12 cenários rastreados, inicializa backend e frontend e configura captura de tela após cada caso aprovado. O pytest possui 25 cenários divididos por operação, defeito e limites. O Vitest executa 29 casos sobre validação, filtragem, ordenação e serviço. Os exemplos representativos estão no diretório \path{codigos/} e a matriz integral está no apêndice.
 
 \lstinputlisting[caption={Exemplo de verificação de prioridade}]{codigos/unit_validation_sample.ts}
 \lstinputlisting[caption={Exemplo de teste de contrato da API}]{codigos/api_tests_sample.py}

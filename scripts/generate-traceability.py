@@ -113,7 +113,7 @@ def tex_escape(value):
 
 
 def latex_table():
-    columns = r"\begin{longtable}{p{1.35cm}p{2.9cm}p{5.25cm}p{2.45cm}p{2.0cm}}"
+    columns = r"\setlength{\tabcolsep}{3pt}" + "\n" + r"\begin{longtable}{p{1.1cm}p{2.65cm}p{5.1cm}p{2.35cm}p{2.0cm}}"
     title = r"\caption{Matriz completa de rastreabilidade dos testes automatizados}\label{tab:rastreabilidade}\\"
     head = r"\toprule ID & Arquivo & Teste automatizado & Entrega 1 & Requisito(s) \\ \midrule\endfirsthead"
     repeat = r"\toprule ID & Arquivo & Teste automatizado & Entrega 1 & Requisito(s) \\ \midrule\endhead"
@@ -121,7 +121,9 @@ def latex_table():
     body = []
     for identifier, file, name, manual, requirements in rows:
         cells = [tex_escape(item) for item in (identifier, file, name, manual, requirements)]
-        body.append(r"\texttt{" + cells[0] + "} & \\texttt{" + cells[1] + "} & " + cells[2] + " & " + cells[3] + " & " + cells[4] + r" \\")
+        file_cell = r"\path{" + file + "}"
+        name_cell = r"\path{" + name + "}" if name.startswith("test_") else cells[2]
+        body.append(r"\texttt{" + cells[0] + "} & " + file_cell + " & " + name_cell + " & " + cells[3] + " & " + cells[4] + r" \\")
     return "\n".join([
         r"\section*{Matriz de rastreabilidade}",
         "A tabela relaciona cada teste de unidade, API e interface aos casos e requisitos da Entrega 1. Cenários identificados como novos ampliam a cobertura inicial.",

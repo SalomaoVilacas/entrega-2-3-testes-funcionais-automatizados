@@ -153,7 +153,7 @@ O histórico Git contém os ciclos Red → Green → Refactor de BUG-001 e da va
 
 ## Relatório
 
-O pacote Overleaf está em [`relatorio-latex.zip`](relatorio-latex.zip); os fontes editáveis ficam em `relatorio-latex/`. O relatório registra métricas reais, o BUG-001, a análise crítica, as limitações desta execução e a matriz de rastreabilidade. A máquina não tem `pdflatex` nem `bibtex`, portanto os fontes não foram compilados localmente; o próprio relatório registra essa limitação.
+O pacote Overleaf está em [`relatorio-latex.zip`](relatorio-latex.zip); os fontes editáveis ficam em `relatorio-latex/`. O relatório registra métricas reais, o BUG-001, a análise crítica, as limitações desta execução e a matriz de rastreabilidade. Os fontes foram compilados com Tectonic, gerando PDF e bibliografia; a execução específica com `pdflatex` e `bibtex` não pôde ser testada porque esses executáveis não estão instalados neste host. A saída está em `evidencias/compilacao-latex.log`.
 
 ## Extras
 
