@@ -2,18 +2,26 @@
 
 \subsection{Cobertura de código}
 
-A cobertura V8 dos módulos selecionados foi de 100\% de linhas (83/83), 100\% de instruções (87/87), 100\% de funções (20/20) e 96,29\% de ramos (52/54). Todas as métricas superaram o limiar configurado de 70\%. Os dois ramos não cobertos pertencem ao conjunto medido e devem ser interpretados à luz dos cenários ainda não exercitados, não como garantia de defeito ou correção. O relatório HTML e os dados estão em \texttt{reports/\discretionary{}{}{}coverage/\discretionary{}{}{}}.
+A cobertura V8 dos módulos selecionados foi de 100\% de linhas (83/83), 100\% de instruções (87/87), 100\% de funções (20/20) e 96,29\% de ramos (52/54). Todas as métricas superaram o limiar configurado de 70\%. O relatório HTML e os dados estão em \texttt{reports/coverage/}. A captura visual do resumo deverá ser adicionada a \texttt{figuras/relatorio-cobertura.png} antes da versão final do pacote.
 
 \subsection{Teste de mutação}
 
-O Stryker executou 178 mutantes: 168 foram mortos, dez sobreviveram e não houve timeout nem erro. O score de mutantes mortos registrado é 94,38\%. Os sobreviventes constituem candidatos à análise de asserções e cenários; não se presume que todos sejam mutantes não equivalentes. O relatório detalhado está em \texttt{reports/\discretionary{}{}{}mutation/\discretionary{}{}{}}.
+O Stryker executou 178 mutantes: 168 foram mortos, dez sobreviveram e não houve timeout nem erro. O score de mutantes mortos foi de 94,38\%. Os sobreviventes devem ser classificados e podem incluir mutantes equivalentes. O relatório detalhado está em \texttt{reports/mutation/}; a captura do resumo deverá ser adicionada a \texttt{figuras/relatorio-mutacao.png} antes da versão final.
 
 \subsection{Dublês de teste e integração contínua}
 
-Nos testes de unidade do serviço, o stub do repositório evita acesso ao banco real, captura chamadas e parâmetros e permite simular retorno e falha. Esse isolamento reduz acoplamento ao ambiente e permite verificar o tratamento de erros de persistência.
+Nos testes de unidade do serviço, o stub do repositório evita acesso ao banco real, captura chamadas e parâmetros e permite simular retornos e falhas.
 
-O workflow \texttt{.\discretionary{}{}{}github/\discretionary{}{}{}workflows/\discretionary{}{}{}ci.\discretionary{}{}{}yml} configura a execução de unidade, cobertura, API e interface em push e pull request e o envio de relatórios como artefatos. Não há execução remota apresentada como resultado neste relatório: o repositório não possuía remoto configurado no momento dos registros examinados.
+O workflow \texttt{.github/workflows/ci.yml} executa unidade, cobertura, API e interface em push e pull request e publica os relatórios como artefatos. A execução “Quality checks \#1” passou na branch \texttt{main}, no commit \texttt{16e2db5}, em 1 min 42 s. A Figura~\ref{fig:ci} registra o resultado observado.
+
+\begin{figure}[H]
+\centering
+\caption{Execução aprovada do GitHub Actions}
+\includegraphics[width=\textwidth]{figuras/ci-github-actions.png}
+\caption*{Fonte: captura da aba Actions fornecida pelo aluno; workflow Quality checks \#1, commit 16e2db5.}
+\label{fig:ci}
+\end{figure}
 
 \subsection{Artefatos de evidência}
 
-Os relatórios de unidade, API, interface, cobertura e mutação, bem como os registros do TDD, encontram-se nas pastas \texttt{reports/\discretionary{}{}{}} e \texttt{evidencias/\discretionary{}{}{}}. As capturas automatizadas anteriores de UI estão em \texttt{evidencias/\discretionary{}{}{}ui/\discretionary{}{}{}} e são identificadas como históricas. A especificação detalhada também solicita capturas dos relatórios de cobertura e mutação no pacote Overleaf; essas duas imagens ainda precisam ser incluídas antes da versão final do arquivo ZIP. Os números apresentados são transcritos dos relatórios reais em HTML, XML e texto.
+Os relatórios de unidade, API, interface, cobertura e mutação, bem como as saídas do TDD, estão em \texttt{reports/} e \texttt{evidencias/}. As capturas atuais de interface estão em \texttt{evidencias/ui/}. Para concluir o pacote Overleaf, devem ser adicionadas as capturas dos relatórios de cobertura e mutação; o procedimento está descrito em \texttt{docs/evidencias-relatorio.md}.

@@ -1,12 +1,12 @@
 # Entrega Única (2+3) — Testes Funcionais Automatizados
 
-![GitHub Actions](https://github.com/OWNER/REPOSITORY/actions/workflows/ci.yml/badge.svg?branch=main)
+![GitHub Actions](https://github.com/SalomaoVilacas/entrega-2-3-testes-funcionais-automatizados/actions/workflows/ci.yml/badge.svg?branch=main)
 
 UEA — Escola Superior de Tecnologia · Engenharia de Computação · ESTCMP069  
 Turma ECP08_T01-2026/02 · Prof. Jonathas Silva dos Santos  
 Aluno: Salomão Augusto Vilaça Corrêa · 09/12/2026
 
-> **Badge:** o repositório local ainda não tem um remoto GitHub. Ao publicar, substitua `OWNER/REPOSITORY` pelo endereço do remoto para ativar o badge da pipeline.
+> O workflow Quality checks #1 passou na branch main no commit 16e2db5; evidência em evidencias/ci-github-actions.png.
 
 ## Objetivo e escopo
 
@@ -41,7 +41,7 @@ npm run test:setup
 | Unidade | `npm run test:unit` | `evidencias/execucao-unidade.log` |
 | Cobertura | `npm run test:coverage` | `reports/coverage/` e `evidencias/execucao-cobertura.log` |
 | API | `npm run test:api` | `reports/api/report.html`, `reports/api/junit.xml`, `reports/api/server.log`, `evidencias/execucao-api.log` |
-| Interface | `npm run test:ui` | `reports/ui/html/`, `reports/ui/junit.xml`, capturas em `evidencias/ui/`, log em `evidencias/execucao-ui-auditoria.log` |
+| Interface | npm run test:ui | reports/ui/html/ e reports/ui/junit.xml (12/12 aprovados), capturas em evidencias/ui/ e resumo em evidencias/resultado-ui-aprovado.md |
 | Mutação | `npm run test:mutation` | `reports/mutation/mutation.html`, `reports/mutation/mutation.json`, `reports/mutation/score.txt` |
 | Build da aplicação | `npm run build` | saída de produção em `client/dist/` |
 
@@ -58,14 +58,12 @@ Os testes de interface limpam o SQLite antes de cada caso, usam seletores acess�
 | Cobertura | 100% linhas/instruções/funções; 96,29% ramos | 0,098 s |
 | Mutação | 168/178 mutantes mortos; score 94,38%; 10 sobreviventes | 5 s |
 | Build | concluído com 40 módulos transformados | 0,192 s |
-| Interface automatizada | Playwright descobriu 12 testes; 12 erros de inicialização do Chromium antes das asserções | 5,85 s |
-| Interface manual após correção | 12 fluxos conferidos visualmente; registro em evidencias/validacao-visual-manual.md | — |
+| Interface automatizada | 12/12 aprovados; JUnit registra 0 falhas e 0 erros | 5,478 s |
+| GitHub Actions | Quality checks #1 aprovado no commit 16e2db5 | 1 min 42 s |
 
-A execução automatizada de UI foi feita com Node 22 e os servidores de teste subiram corretamente. O Chromium foi encerrado pelo macOS com bootstrap_check_in ... Permission denied (1100), antes da abertura de qualquer página. Portanto, os 12 erros atuais do JUnit são erros de ambiente, não falhas funcionais nas asserções. O JUnit, o HTML e a saída completa desta tentativa estão em reports/ui/ e evidencias/execucao-ui-auditoria.log.
+A execução Playwright aprovada está registrada em reports/ui/junit.xml e reports/ui/html/. As 12 capturas atuais estão em evidencias/ui/ e o resumo está em evidencias/resultado-ui-aprovado.md. O arquivo evidencias/execucao-ui-auditoria.log registra uma tentativa anterior bloqueada ao iniciar Chromium; ele é histórico e não representa a execução atual.
 
-As 12 imagens em evidencias/ui/ são capturas de uma execução anterior, às 13h22 de 09/12/2026. Elas não pertencem à tentativa Playwright mais recente. A validação visual manual descrita acima ocorreu depois da correção de BUG-002 e não substitui uma execução automatizada aprovada. A suíte deve ser executada novamente em um computador ou runner que permita iniciar Chromium.
-
-A checklist requisito a requisito está em [docs/checklist-entrega.md](docs/checklist-entrega.md).
+O print da aba Actions confirma o workflow verde na branch main. A imagem original está em evidencias/ci-github-actions.png e a versão inserida no relatório está em relatorio-latex/figuras/ci-github-actions.png. O passo a passo para coletar as imagens ainda pendentes está em docs/evidencias-relatorio.md.
 
 ## Rastreabilidade completa
 
@@ -142,19 +140,21 @@ A checklist requisito a requisito está em [docs/checklist-entrega.md](docs/chec
 
 <!-- TRACEABILITY_END -->
 
-A matriz também está em [`docs/rastreabilidade.md`](docs/rastreabilidade.md) e no apêndice do relatório LaTeX.
+A matriz também está em docs/rastreabilidade.md e no apêndice do relatório LaTeX. O passo a passo de evidências está em docs/evidencias-relatorio.md.
 
 ## Defeitos e limitações
 
 | ID | Descrição | Situação |
 |---|---|---|
 | BUG-001 | API aceitava priority: "urgent" no cadastro. | Corrigido e verificado via TDD no cadastro e na edição. |
-| BUG-002 | O estado visual da conclusão podia aparentar reverter enquanto a API respondia. | Atualização otimista implementada em client/src/App.jsx; CT-007/CT-008 foram conferidos manualmente após recarga. A execução Playwright atual não iniciou Chromium e ainda precisa ser repetida. |
-| Ambiente local | macOS bloqueou Chromium antes das asserções da suíte Playwright. | O JUnit registra 12 erros de inicialização, não reprovações funcionais. A execução de CI depende de remoto configurado e ainda não ocorreu. |
+| BUG-002 | O estado visual da conclusão podia aparentar reverter enquanto a API respondia. | Atualização otimista em client/src/App.jsx; CT-007/CT-008 passaram na execução Playwright atual. |
+| Tentativa de UI bloqueada | Uma tentativa anterior não iniciou Chromium neste macOS. | Mantida como histórico em evidencias/execucao-ui-auditoria.log. A execução posterior passou, conforme JUnit e evidência do Actions. |
 
 ## Execução contínua
 
-O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda em `push` e `pull_request`: instala Node/Python, executa unidade e cobertura mínima, API e Playwright headless e publica `reports/` e `evidencias/` como artifact. A pipeline ainda não foi executada porque este repositório não tem remoto configurado.
+O workflow .github/workflows/ci.yml roda em push e pull_request. A execução Quality checks #1 passou na branch main para o commit 16e2db5. O badge no topo do README aponta para este workflow. O print está em evidencias/ci-github-actions.png.
+
+Confirme que o professor pode acessar o repositório e envie o link no Google Classroom. A atividade atualizada não prevê apresentação oral.
 
 ## Histórico TDD
 
@@ -162,7 +162,7 @@ O histórico Git contém os ciclos Red → Green → Refactor de BUG-001 e da va
 
 ## Relatório
 
-O pacote Overleaf está em [relatorio-latex.zip](relatorio-latex.zip); os fontes editáveis ficam em relatorio-latex/. O relatório registra métricas reais, BUG-001 e BUG-002, análise crítica, limitações e matriz de rastreabilidade. O texto foi atualizado nesta auditoria. Ainda faltam capturas reais dos relatórios de cobertura e mutação na pasta de figuras do pacote Overleaf; a versão final do ZIP deve ser refeita após incluí-las. A atividade atual especifica pdfLaTeX e BibTeX no Overleaf.
+O pacote Overleaf está em relatorio-latex.zip; os fontes editáveis ficam em relatorio-latex/. O relatório registra a aprovação Playwright 12/12 e o GitHub Actions aprovado. A especificação detalhada também solicita capturas das páginas de cobertura e mutação dentro de relatorio-latex/figuras/. Essas duas imagens ainda precisam ser capturadas; o procedimento está em docs/evidencias-relatorio.md. Depois de adicioná-las, regenere o ZIP e confira o PDF final no Overleaf.
 
 ## Extras
 
@@ -170,6 +170,6 @@ O pacote Overleaf está em [relatorio-latex.zip](relatorio-latex.zip); os fontes
 2. **TDD (+0,5):** dois ciclos Red → Green → Refactor no histórico Git; evidências em `evidencias/tdd/` e `evidencias/tdd-git-log.txt`. Consulte com `git log --stat --oneline`.
 3. **Cobertura de código (+0,5):** V8 cobre os módulos de domínio e serviço. HTML e resumo ficam em `reports/coverage/`. Execute com `npm run test:coverage`; o limite configurado é 70% para linhas, funções, instruções e ramos.
 4. **Mocks/stubs (+0,25):** `tests/unit/todoService.test.js` usa um stub SQLite que valida chamadas, respostas, transações e erro simulado sem abrir um `.sqlite`.
-5. **Pipeline de CI/CD (+0,75):** `.github/workflows/ci.yml` executa verificações em push/PR e publica artifacts. O badge está no topo; associe o remoto para ativá-lo.
+5. **Pipeline de CI/CD (+0,75):** .github/workflows/ci.yml executa verificações em push e pull request e publica artifacts. Quality checks #1 passou no commit 16e2db5; evidência em evidencias/ci-github-actions.png.
 6. **Mutation testing (+0,5):** Stryker Mutator atua nos cinco módulos listados em `stryker.config.json`; relatório HTML/JSON e score estão em `reports/mutation/`. Execute com `npm run test:mutation`.
-7. **Relatório de qualidade (+0,5):** `docs/relatorio-qualidade.md` e o pacote `relatorio-latex/` consolidam resultados, defeitos, análise e rastreabilidade. Ainda faltam as capturas reais de cobertura e mutação exigidas na especificação detalhada; gere-as e refaça `relatorio-latex.zip` para concluir esse item.
+7. **Relatório de qualidade (+0,5):** docs/relatorio-qualidade.md e relatorio-latex/ consolidam resultados, defeitos, análise e rastreabilidade. Ainda faltam capturas reais de cobertura e mutação; consulte docs/evidencias-relatorio.md.

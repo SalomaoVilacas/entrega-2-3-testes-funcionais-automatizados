@@ -9,7 +9,7 @@ Aluno: Salomão Augusto Vilaça Corrêa · 09/12/2026
 
 A automação cobre a aplicação Todo List da Entrega 1. Os testes de API e de UI usam arquivos SQLite isolados do banco de desenvolvimento e limpam o estado antes de cada caso. Os testes unitários exercitam funções de domínio e o serviço com um stub de banco, sem abrir arquivo SQLite.
 
-Ambiente registrado: macOS, Node.js 22 para a execução dos serviços com módulo SQLite nativo, Vitest 5.1.2, pytest 8.4.2, requests 2.32.5 e Playwright 1.65.2. A execução do Playwright iniciou backend e frontend isolados, mas o sistema encerrou Chromium antes de iniciar os testes funcionais.
+Ambiente registrado: macOS, Node.js 22, Vitest 5.1.2, pytest 8.4.2, requests 2.32.5 e Playwright 1.65.2. A execução Playwright mais recente, realizada pelo aluno, registra 12 casos aprovados no JUnit. O GitHub Actions também concluiu com sucesso em runner headless.
 
 ## Resultados
 
@@ -20,25 +20,23 @@ Ambiente registrado: macOS, Node.js 22 para a execução dos serviços com módu
 | Cobertura | 100% linhas, instruções e funções; 96,29% ramos | 0,098 s |
 | Mutation testing | 168/178 mortos; 10 sobreviventes; score 94,38%; nenhum timeout ou erro | 5 s |
 | Build | build Vite concluído; 40 módulos transformados | 0,192 s |
-| UI automatizada, execução desta auditoria | 12 testes descobertos; 12 erros de inicialização do navegador; nenhuma asserção funcional executada | 5,85 s |
-| UI manual posterior à correção | 12 fluxos conferidos visualmente, incluindo reload e reordenação | não cronometrado |
+| UI automatizada | 12/12 aprovados; 0 falhas e 0 erros no JUnit | 5,478 s |
+| GitHub Actions | Quality checks #1, commit 16e2db5, aprovado | 1 min 42 s |
 
-A execução API é registrada em reports/api/junit.xml e reports/api/report.html. Cobertura e mutação estão em reports/coverage/ e reports/mutation/. A saída de UI desta auditoria está em reports/ui/junit.xml, reports/ui/html/ e evidencias/execucao-ui-auditoria.log.
+A execução API está em reports/api/junit.xml e reports/api/report.html. Cobertura e mutação estão em reports/coverage/ e reports/mutation/. O resultado atual de UI está em reports/ui/junit.xml, reports/ui/html/, evidencias/ui/ e evidencias/resultado-ui-aprovado.md. O print do CI está em evidencias/ci-github-actions.png.
 
 ## Interface: distinção entre execuções
 
-Uma tentativa anterior, registrada pelas 12 capturas de evidencias/ui/ datadas de 09/12/2026 às 13h22, foi descrita em uma versão preliminar do relatório como 11 de 12 cenários aprovados e uma ocorrência em CT-007/CT-008. O arquivo JUnit correspondente não é o relatório atual. As capturas anteriores não são usadas para afirmar aprovação da tentativa mais recente.
+Uma tentativa anterior de UI foi bloqueada ao iniciar Chromium; seu log está preservado em evidencias/execucao-ui-auditoria.log como registro histórico. Ela não representa o JUnit atual, que registra 12 testes sem falhas nem erros. As 12 capturas atuais estão em evidencias/ui/.
 
-Durante esta auditoria, a suíte foi executada novamente com Node 22 e encontrou os 12 testes. Os servidores de teste ficaram disponíveis, mas o Chromium encerrou antes da primeira página, com bootstrap_check_in ... Permission denied (1100). Assim, o relatório atual marca 12 erros de inicialização, zero falhas de asserção e zero asserções executadas. Não é correto interpretar esse resultado como aprovação ou reprovação funcional dos 12 casos.
 
-A causa observada é uma restrição do ambiente macOS ao iniciar o processo Chromium, fora do código de teste. Depois da correção descrita abaixo, os 12 fluxos foram percorridos manualmente no navegador com o banco isolado; o registro está em evidencias/validacao-visual-manual.md. Essa inspeção confirmou as ações e a persistência visível, mas não substitui uma execução Playwright.
 
 ## Defeitos
 
 | Identificador | Comportamento encontrado | Correção | Verificação |
 |---|---|---|---|
 | BUG-001 / EX-002 | POST aceitava priority urgent; PUT não validava a prioridade. | Validação centralizada aceita apenas low, medium e high e responde HTTP 400 para os demais valores. | Ciclo TDD documentado, testes de API para criação e edição, testes unitários e evidências em evidencias/tdd/. |
-| BUG-002 | O checkbox podia aparentar voltar ao valor anterior enquanto aguardava a API. | A interface atualiza o estado imediatamente e só o reverte se a gravação falhar. | CT-007/CT-008 conferidos manualmente após recarregar em ambos os estados. A reexecução Playwright permanece pendente por bloqueio do navegador. |
+| BUG-002 | Checkbox podia aparentar voltar enquanto aguardava a API. | Atualização imediata e reversão somente em falha. | CT-007/CT-008 passaram no Playwright; capturas atuais em evidencias/ui/. |
 
 A validação também aparou espaços nas entradas, rejeitou título vazio em atualizações e definiu limites de 200 caracteres para título e 80 para categoria. São regras adicionais desta entrega.
 
@@ -62,10 +60,10 @@ O Stryker gerou 178 mutantes, dos quais 168 foram mortos e dez sobreviveram, com
 
 ## CI/CD e estado do repositório
 
-O workflow .github/workflows/ci.yml está configurado para push e pull request. Ele instala Node e Python, executa unidade, cobertura, API e UI headless e publica reports/ e evidencias/ como artefato. Não há remoto GitHub configurado; portanto, não há execução remota, badge funcional ou prova de que o workflow passou em runner Linux.
+O workflow .github/workflows/ci.yml executa em push e pull request, roda unidade, cobertura, API e UI e publica artifacts. A captura enviada pelo aluno mostra Quality checks #1 aprovado na branch main, commit 16e2db5, em 1 min 42 s; a imagem está em evidencias/ci-github-actions.png. O remoto está configurado. Ainda é necessário confirmar acesso do professor.
 
 ## Análise crítica e pendências
 
-A camada unitária é rápida e usa stub; a API valida contratos HTTP e persistência; a UI contém os percursos críticos, mas sua execução automatizada mais recente não ultrapassou a inicialização do navegador. Os resultados unitários, de API, cobertura e mutação são reproduzíveis e estão acompanhados por artefatos.
+Unidade e API passaram; a UI também passou com 12/12 casos; a CI repetiu as verificações em runner headless. Cobertura e mutação complementam os resultados, com escopo limitado aos módulos medidos e dez mutantes sobreviventes.
 
-Para concluir a validação, falta executar npm run test:ui em ambiente com Chromium disponível e guardar a saída aprovada; configurar um remoto acessível ao professor, atualizar a badge e confirmar a CI; e incluir no pacote Overleaf capturas reais dos relatórios de cobertura e mutação. O pacote LaTeX deve ser recompilado depois da atualização das métricas. A checklist integral fica em docs/checklist-entrega.md.
+A especificação detalhada ainda pede capturas das páginas de cobertura e mutação no pacote Overleaf. Os relatórios HTML já existem, mas as imagens dessas telas devem ser inseridas em relatorio-latex/figuras/. Depois, regenere relatorio-latex.zip, compile e confira o PDF no Overleaf. Confirme também o acesso do professor e envie o link no Google Classroom. O procedimento está em docs/evidencias-relatorio.md.
