@@ -1,0 +1,19 @@
+node_modules/
+client/dist/
+server/todos.db
+server/todos.db-shm
+server/todos.db-wal
+*.log
+.DS_Store
+
+# Test tooling and generated local data
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+client/dist/
+server/todos.db*
+test-data/*.sqlite*
+.stryker-tmp/
