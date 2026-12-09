@@ -1,12 +1,8 @@
 const express = require('express');
 const db = require('../db');
+const { isAllowedPriority } = require('../domain/todoValidation.cjs');
 
 const router = express.Router();
-const ALLOWED_PRIORITIES = ['low', 'medium', 'high'];
-
-function hasInvalidPriority(priority) {
-  return typeof priority !== 'string' || !ALLOWED_PRIORITIES.includes(priority);
-}
 
 // GET /api/todos - list with optional filters
 router.get('/', (req, res) => {
@@ -41,7 +37,7 @@ router.post('/', (req, res) => {
   if (!title || !title.trim()) {
     return res.status(400).json({ error: 'Title is required' });
   }
-  if (hasInvalidPriority(priority)) {
+  if (!isAllowedPriority(priority)) {
     return res.status(400).json({ error: 'Priority must be low, medium, or high' });
   }
 
@@ -80,7 +76,7 @@ router.put('/:id', (req, res) => {
   const { id } = req.params;
   const { title, completed, category, priority } = req.body;
 
-  if (priority !== undefined && hasInvalidPriority(priority)) {
+  if (priority !== undefined && !isAllowedPriority(priority)) {
     return res.status(400).json({ error: 'Priority must be low, medium, or high' });
   }
 
