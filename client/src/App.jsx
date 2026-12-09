@@ -36,8 +36,25 @@ export default function App() {
   };
 
   const handleToggle = async (todo) => {
-    await updateTodo(todo.id, { completed: !todo.completed });
-    loadTodos();
+    const wasCompleted = Boolean(todo.completed);
+    const completed = !wasCompleted;
+    const setCompletion = (value) => {
+      setTodos((current) => current.map((item) => (
+        item.id === todo.id ? { ...item, completed: Number(value) } : item
+      )));
+    };
+
+    setCompletion(completed);
+    try {
+      const updated = await updateTodo(todo.id, { completed });
+      if (updated?.error) throw new Error(updated.error);
+      setTodos((current) => current.map((item) => (
+        item.id === todo.id ? updated : item
+      )));
+    } catch (error) {
+      setCompletion(wasCompleted);
+      console.error('Could not update todo completion state:', error);
+    }
   };
 
   const handleReorder = async (orderedIds) => {
