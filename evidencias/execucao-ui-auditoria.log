@@ -1,0 +1,493 @@
+
+> test:ui
+> node scripts/run-ui-tests.mjs
+
+[Frontend Vite] (node:74240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[Frontend Vite] (Use `node --trace-warnings ...` to show where the warning was created)
+[Frontend Vite] [vite:react-babel] We recommend switching to `@vitejs/plugin-react-oxc` for improved performance. More information at https://vite.dev/rolldown
+
+Running 12 tests using 1 worker
+
+(node:74242) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 tests/ui/todo-flows.spec.ts:28:1 › CT-001 cadastra tarefa válida pela interface (53ms)
+(node:74255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   2 tests/ui/todo-flows.spec.ts:40:1 › CT-003 impede cadastro com título vazio ou só espaços (21ms)
+(node:74269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   3 tests/ui/todo-flows.spec.ts:50:1 › CT-005 edita título e prioridade preservando a tarefa (21ms)
+(node:74292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   4 tests/ui/todo-flows.spec.ts:66:1 › CT-006 exclui tarefa e mantém a exclusão após recarregar (22ms)
+(node:74310) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   5 tests/ui/todo-flows.spec.ts:77:1 › CT-007 e CT-008 conclui e reabre uma tarefa com persistência (24ms)
+(node:74326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   6 tests/ui/todo-flows.spec.ts:96:1 › CT-009 cadastra categoria personalizada (23ms)
+(node:74339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   7 tests/ui/todo-flows.spec.ts:107:1 › CT-010 altera prioridade de High para Low em duas gravações (23ms)
+(node:74352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   8 tests/ui/todo-flows.spec.ts:118:1 › CT-011 pesquisa título por trecho e oculta os demais (21ms)
+(node:74366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   9 tests/ui/todo-flows.spec.ts:128:1 › CT-012 aplica filtros simultâneos de categoria e prioridade (21ms)
+(node:74379) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  10 tests/ui/todo-flows.spec.ts:141:1 › CT-013 retorna lista vazia quando os filtros combinados não coincidem (22ms)
+(node:74393) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 tests/ui/todo-flows.spec.ts:153:1 › CT-014 reordena tarefas e preserva a ordem após reload (21ms)
+(node:74406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  12 tests/ui/todo-flows.spec.ts:169:1 › CT-015 persiste edição de título e prioridade após reload (21ms)
+
+
+  1) tests/ui/todo-flows.spec.ts:28:1 › CT-001 cadastra tarefa válida pela interface ───────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-dluHAW --remote-debugging-pipe --no-startup-window
+    <launched> pid=74253
+    [pid=74253][err] [1209/153425.970085:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74253][err] [1209/153425.981698:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74253][err] [1209/153425.988133:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74253: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-dluHAW --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74253
+      - [pid=74253][err] [1209/153425.970085:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74253][err] [1209/153425.981698:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74253][err] [1209/153425.988133:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74253: Permission denied (1100)
+      - [pid=74253] <gracefully close start>
+      - [pid=74253] <kill>
+      - [pid=74253] <will force kill>
+      - [pid=74253] exception while trying to kill process: Error: kill EPERM
+      - [pid=74253] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74253] starting temporary directories cleanup
+      - [pid=74253] finished temporary directories cleanup
+      - [pid=74253] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-001-cadastra-tarefa-válida-pela-interface/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-001-cadastra-tarefa-válida-pela-interface/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-001-cadastra-tarefa-válida-pela-interface/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/ui/todo-flows.spec.ts:40:1 › CT-003 impede cadastro com título vazio ou só espaços ──────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-uYi2jT --remote-debugging-pipe --no-startup-window
+    <launched> pid=74266
+    [pid=74266][err] [1209/153426.391386:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74266][err] [1209/153426.392128:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74266][err] [1209/153426.392508:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74266: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-uYi2jT --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74266
+      - [pid=74266][err] [1209/153426.391386:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74266][err] [1209/153426.392128:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74266][err] [1209/153426.392508:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74266: Permission denied (1100)
+      - [pid=74266] <gracefully close start>
+      - [pid=74266] <kill>
+      - [pid=74266] <will force kill>
+      - [pid=74266] exception while trying to kill process: Error: kill EPERM
+      - [pid=74266] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74266] starting temporary directories cleanup
+      - [pid=74266] finished temporary directories cleanup
+      - [pid=74266] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-003-impede-c-b7c30--título-vazio-ou-só-espaços/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-003-impede-c-b7c30--título-vazio-ou-só-espaços/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-003-impede-c-b7c30--título-vazio-ou-só-espaços/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/ui/todo-flows.spec.ts:50:1 › CT-005 edita título e prioridade preservando a tarefa ──────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-l5Sbr7 --remote-debugging-pipe --no-startup-window
+    <launched> pid=74288
+    [pid=74288][err] [1209/153426.823918:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74288][err] [1209/153426.824845:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74288][err] [1209/153426.825226:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74288: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-l5Sbr7 --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74288
+      - [pid=74288][err] [1209/153426.823918:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74288][err] [1209/153426.824845:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74288][err] [1209/153426.825226:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74288: Permission denied (1100)
+      - [pid=74288] <gracefully close start>
+      - [pid=74288] <kill>
+      - [pid=74288] <will force kill>
+      - [pid=74288] exception while trying to kill process: Error: kill EPERM
+      - [pid=74288] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74288] starting temporary directories cleanup
+      - [pid=74288] finished temporary directories cleanup
+      - [pid=74288] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-005-edita-tí-14582-ridade-preservando-a-tarefa/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-005-edita-tí-14582-ridade-preservando-a-tarefa/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-005-edita-tí-14582-ridade-preservando-a-tarefa/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/ui/todo-flows.spec.ts:66:1 › CT-006 exclui tarefa e mantém a exclusão após recarregar ───
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-DeRO78 --remote-debugging-pipe --no-startup-window
+    <launched> pid=74305
+    [pid=74305][err] [1209/153427.267110:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74305][err] [1209/153427.268024:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74305][err] [1209/153427.268364:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74305: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-DeRO78 --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74305
+      - [pid=74305][err] [1209/153427.267110:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74305][err] [1209/153427.268024:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74305][err] [1209/153427.268364:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74305: Permission denied (1100)
+      - [pid=74305] <gracefully close start>
+      - [pid=74305] <kill>
+      - [pid=74305] <will force kill>
+      - [pid=74305] exception while trying to kill process: Error: kill EPERM
+      - [pid=74305] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74305] starting temporary directories cleanup
+      - [pid=74305] finished temporary directories cleanup
+      - [pid=74305] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-006-exclui-t-36670--a-exclusão-após-recarregar/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-006-exclui-t-36670--a-exclusão-após-recarregar/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-006-exclui-t-36670--a-exclusão-após-recarregar/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests/ui/todo-flows.spec.ts:77:1 › CT-007 e CT-008 conclui e reabre uma tarefa com persistência
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-r52rdN --remote-debugging-pipe --no-startup-window
+    <launched> pid=74323
+    [pid=74323][err] [1209/153427.831445:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74323][err] [1209/153427.832381:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74323][err] [1209/153427.832794:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74323: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-r52rdN --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74323
+      - [pid=74323][err] [1209/153427.831445:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74323][err] [1209/153427.832381:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74323][err] [1209/153427.832794:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74323: Permission denied (1100)
+      - [pid=74323] <gracefully close start>
+      - [pid=74323] <kill>
+      - [pid=74323] <will force kill>
+      - [pid=74323] exception while trying to kill process: Error: kill EPERM
+      - [pid=74323] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74323] starting temporary directories cleanup
+      - [pid=74323] finished temporary directories cleanup
+      - [pid=74323] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-007-e-CT-008-5fb86-uma-tarefa-com-persistência/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-007-e-CT-008-5fb86-uma-tarefa-com-persistência/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-007-e-CT-008-5fb86-uma-tarefa-com-persistência/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests/ui/todo-flows.spec.ts:96:1 › CT-009 cadastra categoria personalizada ────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-TUzarV --remote-debugging-pipe --no-startup-window
+    <launched> pid=74337
+    [pid=74337][err] [1209/153428.271750:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74337][err] [1209/153428.272703:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74337][err] [1209/153428.273094:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74337: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-TUzarV --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74337
+      - [pid=74337][err] [1209/153428.271750:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74337][err] [1209/153428.272703:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74337][err] [1209/153428.273094:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74337: Permission denied (1100)
+      - [pid=74337] <gracefully close start>
+      - [pid=74337] <kill>
+      - [pid=74337] <will force kill>
+      - [pid=74337] exception while trying to kill process: Error: kill EPERM
+      - [pid=74337] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74337] starting temporary directories cleanup
+      - [pid=74337] finished temporary directories cleanup
+      - [pid=74337] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-009-cadastra-categoria-personalizada/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-009-cadastra-categoria-personalizada/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-009-cadastra-categoria-personalizada/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests/ui/todo-flows.spec.ts:107:1 › CT-010 altera prioridade de High para Low em duas gravações
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-KegcHc --remote-debugging-pipe --no-startup-window
+    <launched> pid=74350
+    [pid=74350][err] [1209/153428.718092:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74350][err] [1209/153428.718931:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74350][err] [1209/153428.719308:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74350: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-KegcHc --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74350
+      - [pid=74350][err] [1209/153428.718092:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74350][err] [1209/153428.718931:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74350][err] [1209/153428.719308:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74350: Permission denied (1100)
+      - [pid=74350] <gracefully close start>
+      - [pid=74350] <kill>
+      - [pid=74350] <will force kill>
+      - [pid=74350] exception while trying to kill process: Error: kill EPERM
+      - [pid=74350] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74350] starting temporary directories cleanup
+      - [pid=74350] finished temporary directories cleanup
+      - [pid=74350] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-010-altera-p-dde90--para-Low-em-duas-gravações/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-010-altera-p-dde90--para-Low-em-duas-gravações/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-010-altera-p-dde90--para-Low-em-duas-gravações/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests/ui/todo-flows.spec.ts:118:1 › CT-011 pesquisa título por trecho e oculta os demais ──────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-caBVGV --remote-debugging-pipe --no-startup-window
+    <launched> pid=74364
+    [pid=74364][err] [1209/153429.142814:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74364][err] [1209/153429.143810:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74364][err] [1209/153429.144190:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74364: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-caBVGV --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74364
+      - [pid=74364][err] [1209/153429.142814:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74364][err] [1209/153429.143810:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74364][err] [1209/153429.144190:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74364: Permission denied (1100)
+      - [pid=74364] <gracefully close start>
+      - [pid=74364] <kill>
+      - [pid=74364] <will force kill>
+      - [pid=74364] exception while trying to kill process: Error: kill EPERM
+      - [pid=74364] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74364] starting temporary directories cleanup
+      - [pid=74364] finished temporary directories cleanup
+      - [pid=74364] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-011-pesquisa-933d6-r-trecho-e-oculta-os-demais/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-011-pesquisa-933d6-r-trecho-e-oculta-os-demais/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-011-pesquisa-933d6-r-trecho-e-oculta-os-demais/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests/ui/todo-flows.spec.ts:128:1 › CT-012 aplica filtros simultâneos de categoria e prioridade
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-qtRT8Q --remote-debugging-pipe --no-startup-window
+    <launched> pid=74377
+    [pid=74377][err] [1209/153429.558242:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74377][err] [1209/153429.559111:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74377][err] [1209/153429.559530:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74377: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-qtRT8Q --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74377
+      - [pid=74377][err] [1209/153429.558242:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74377][err] [1209/153429.559111:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74377][err] [1209/153429.559530:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74377: Permission denied (1100)
+      - [pid=74377] <gracefully close start>
+      - [pid=74377] <kill>
+      - [pid=74377] <will force kill>
+      - [pid=74377] exception while trying to kill process: Error: kill EPERM
+      - [pid=74377] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74377] starting temporary directories cleanup
+      - [pid=74377] finished temporary directories cleanup
+      - [pid=74377] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-012-aplica-f-c21c3-s-de-categoria-e-prioridade/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-012-aplica-f-c21c3-s-de-categoria-e-prioridade/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-012-aplica-f-c21c3-s-de-categoria-e-prioridade/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) tests/ui/todo-flows.spec.ts:141:1 › CT-013 retorna lista vazia quando os filtros combinados não coincidem
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-egu94N --remote-debugging-pipe --no-startup-window
+    <launched> pid=74390
+    [pid=74390][err] [1209/153429.977018:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74390][err] [1209/153429.977945:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74390][err] [1209/153429.978347:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74390: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-egu94N --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74390
+      - [pid=74390][err] [1209/153429.977018:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74390][err] [1209/153429.977945:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74390][err] [1209/153429.978347:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74390: Permission denied (1100)
+      - [pid=74390] <gracefully close start>
+      - [pid=74390] <kill>
+      - [pid=74390] <will force kill>
+      - [pid=74390] exception while trying to kill process: Error: kill EPERM
+      - [pid=74390] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74390] starting temporary directories cleanup
+      - [pid=74390] finished temporary directories cleanup
+      - [pid=74390] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-013-retorna--3b0a8-os-combinados-não-coincidem/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-013-retorna--3b0a8-os-combinados-não-coincidem/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-013-retorna--3b0a8-os-combinados-não-coincidem/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) tests/ui/todo-flows.spec.ts:153:1 › CT-014 reordena tarefas e preserva a ordem após reload ───
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-BojF4e --remote-debugging-pipe --no-startup-window
+    <launched> pid=74404
+    [pid=74404][err] [1209/153430.392310:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74404][err] [1209/153430.393170:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74404][err] [1209/153430.393540:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74404: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-BojF4e --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74404
+      - [pid=74404][err] [1209/153430.392310:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74404][err] [1209/153430.393170:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74404][err] [1209/153430.393540:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74404: Permission denied (1100)
+      - [pid=74404] <gracefully close start>
+      - [pid=74404] <kill>
+      - [pid=74404] <will force kill>
+      - [pid=74404] exception while trying to kill process: Error: kill EPERM
+      - [pid=74404] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74404] starting temporary directories cleanup
+      - [pid=74404] finished temporary directories cleanup
+      - [pid=74404] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-014-reordena-71796-reserva-a-ordem-após-reload/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-014-reordena-71796-reserva-a-ordem-após-reload/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-014-reordena-71796-reserva-a-ordem-após-reload/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) tests/ui/todo-flows.spec.ts:169:1 › CT-015 persiste edição de título e prioridade após reload
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-amz3hQ --remote-debugging-pipe --no-startup-window
+    <launched> pid=74417
+    [pid=74417][err] [1209/153430.811776:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+    [pid=74417][err] [1209/153430.812669:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+    [pid=74417][err] [1209/153430.812999:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74417: Permission denied (1100)
+    Call log:
+      - <launching> /var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/codex-playwright-browsers/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/cn/ygqd7n9x4cl5jy78n8f6lm1m0000gn/T/playwright_chromiumdev_profile-amz3hQ --remote-debugging-pipe --no-startup-window
+      - <launched> pid=74417
+      - [pid=74417][err] [1209/153430.811776:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+      - [pid=74417][err] [1209/153430.812669:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+      - [pid=74417][err] [1209/153430.812999:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.74417: Permission denied (1100)
+      - [pid=74417] <gracefully close start>
+      - [pid=74417] <kill>
+      - [pid=74417] <will force kill>
+      - [pid=74417] exception while trying to kill process: Error: kill EPERM
+      - [pid=74417] <process did exit: exitCode=null, signal=SIGTRAP>
+      - [pid=74417] starting temporary directories cleanup
+      - [pid=74417] finished temporary directories cleanup
+      - [pid=74417] <gracefully close end>
+
+
+    Error Context: reports/ui/test-output/todo-flows-CT-015-persiste-00fef-lo-e-prioridade-após-reload/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports/ui/test-output/todo-flows-CT-015-persiste-00fef-lo-e-prioridade-após-reload/trace.zip
+    Usage:
+
+        npx playwright show-trace reports/ui/test-output/todo-flows-CT-015-persiste-00fef-lo-e-prioridade-após-reload/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    tests/ui/todo-flows.spec.ts:28:1 › CT-001 cadastra tarefa válida pela interface ────────────────
+    tests/ui/todo-flows.spec.ts:40:1 › CT-003 impede cadastro com título vazio ou só espaços ───────
+    tests/ui/todo-flows.spec.ts:50:1 › CT-005 edita título e prioridade preservando a tarefa ───────
+    tests/ui/todo-flows.spec.ts:66:1 › CT-006 exclui tarefa e mantém a exclusão após recarregar ────
+    tests/ui/todo-flows.spec.ts:77:1 › CT-007 e CT-008 conclui e reabre uma tarefa com persistência
+    tests/ui/todo-flows.spec.ts:96:1 › CT-009 cadastra categoria personalizada ─────────────────────
+    tests/ui/todo-flows.spec.ts:107:1 › CT-010 altera prioridade de High para Low em duas gravações
+    tests/ui/todo-flows.spec.ts:118:1 › CT-011 pesquisa título por trecho e oculta os demais ───────
+    tests/ui/todo-flows.spec.ts:128:1 › CT-012 aplica filtros simultâneos de categoria e prioridade
+    tests/ui/todo-flows.spec.ts:141:1 › CT-013 retorna lista vazia quando os filtros combinados não coincidem
+    tests/ui/todo-flows.spec.ts:153:1 › CT-014 reordena tarefas e preserva a ordem após reload ─────
+    tests/ui/todo-flows.spec.ts:169:1 › CT-015 persiste edição de título e prioridade após reload ──

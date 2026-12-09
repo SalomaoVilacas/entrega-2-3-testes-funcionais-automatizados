@@ -1,4 +1,7 @@
-\chapter{Conclusão}
-Foram implementadas suítes automatizadas para unidade, API e interface; isolamento dos bancos; validação do defeito BUG-001; rastreabilidade dos testes; cobertura, mutação, integração contínua e documentação. Unidade, API, cobertura e mutação foram executadas e seus resultados reais estão preservados. O defeito da Entrega 1 foi corrigido e verificado por TDD.
+\section{Conclusão}
 
-A validação funcional da interface permanece pendente de um ambiente capaz de iniciar os navegadores Playwright. O pacote de fontes foi preparado para o Overleaf, mas não foi compilado nesta máquina por falta de pdfLaTeX e BibTeX. Essas limitações são registradas para que o estado da entrega possa ser reproduzido e concluído no ambiente de avaliação.
+Foram implementadas suítes para unidade, API e interface, com isolamento de bancos, rastreabilidade, relatórios e evidências. Os registros confirmam 29/29 testes unitários e 25/25 testes de API aprovados. A cobertura dos módulos medidos alcançou 100\% em linhas, instruções e funções e 96,29\% em ramos; o Stryker matou 168 de 178 mutantes, score de 94,38\%. BUG-001 foi corrigido e verificado em dois ciclos TDD.
+
+A suíte Playwright contém 12 cenários, mas a execução automatizada mais recente foi encerrada pelo macOS antes das asserções. Após corrigir a atualização visual do checkbox, os 12 percursos foram conferidos manualmente, incluindo conclusão, reabertura, reordenação e persistência. A inspeção manual não substitui a aprovação automatizada. A execução de CI também não está confirmada, pois o repositório ainda não possui remoto configurado.
+
+Para completar a entrega, é necessário executar Playwright em ambiente com Chromium funcional, publicar e compartilhar o repositório, verificar a CI e acrescentar ao pacote Overleaf capturas dos relatórios de cobertura e mutação. O Apêndice A contém a matriz de rastreabilidade integral.

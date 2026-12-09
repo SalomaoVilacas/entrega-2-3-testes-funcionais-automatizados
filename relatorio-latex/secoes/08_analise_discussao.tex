@@ -1,16 +1,47 @@
-\chapter{Análise e discussão}
-Os resultados unitários e de API indicam comportamento consistente nos contratos e nas regras verificadas. A separação de níveis segue a pirâmide de testes: validações rápidas concentram muitos casos de domínio; testes HTTP verificam integração com SQLite; e os cenários de navegador cobrem tarefas completas do usuário. A cobertura elevada indica execução ampla dos módulos selecionados, enquanto a taxa de mutantes mortos mede a capacidade da suíte de perceber alterações deliberadas.
+\section{Análise e discussão}
 
-As medidas têm limites: cobertura não demonstra correção, e mutantes sobreviventes podem ser equivalentes ou revelar oráculos incompletos. A camada de interface permanece sem validação empírica nesta máquina porque o sistema operacional impediu a inicialização dos navegadores. Assim, o relatório diferencia existência/configuração dos testes de uma execução funcional aprovada. A melhoria imediata é executar Playwright e a pipeline em runner compatível, revisar os dez mutantes sobreviventes e completar as evidências de UI.
+\subsection{Interpretação dos resultados}
 
-As capturas incluídas em \path{figuras/} são evidências manuais da Entrega 1, identificadas como tal. Não representam execuções automatizadas desta entrega. Os relatórios HTML/XML e logs desta execução permanecem como artefatos auditáveis no repositório.
+A distribuição de 29 testes de unidade, 25 de API e 12 cenários de UI mantém as regras mais numerosas nas camadas rápidas e inclui percursos ponta a ponta importantes. A aprovação de unidade e API confirma os contratos medidos nessas execuções. A correção de BUG-001 foi verificada em testes de API e em dois ciclos TDD documentados.
+
+A execução Playwright mais recente não avaliou a interface porque Chromium não iniciou no macOS. A validação manual posterior à correção do checkbox percorreu os 12 fluxos; isso oferece evidência de comportamento visível, mas não demonstra que a suíte Playwright passou. A execução automatizada deve ser repetida em ambiente compatível antes de afirmar aprovação de UI.
+
+\subsection{Defeitos e limitações}
+
+BUG-001, registrado na Entrega 1, permitia prioridade urgent na criação. A API agora aceita somente low, medium e high e rejeita os demais valores com HTTP 400, inclusive na edição.
+
+BUG-002 foi observado na transição de conclusão pela interface: o checkbox podia aparentar retornar ao estado anterior enquanto aguardava a resposta da API. A implementação agora atualiza a tela imediatamente e reverte o valor somente quando a gravação falha. Os dois estados foram conferidos manualmente depois de recarregar a página. A correção ainda precisa ser verificada pela suíte Playwright, pois a tentativa automatizada mais recente foi bloqueada antes das asserções.
+
+A cobertura de 100\% em linhas, instruções e funções limita-se aos cinco módulos incluídos na medição; não significa cobertura de todo o produto nem suficiência das asserções. A taxa de mutação de 94,38\% indica que a maioria dos mutantes foi detectada. Os dez sobreviventes exigem classificação e podem incluir mutantes equivalentes.
+
+\subsection{Evidências visuais}
+
+As figuras desta seção reproduzem capturas da execução anterior de UI, datadas de 9 de dezembro de 2026 às 13h22. Elas não representam a tentativa Playwright mais recente. O relatório JUnit e o log da reexecução atual registram os erros de inicialização do navegador; os detalhes estão em \texttt{reports/ui/} e \texttt{evidencias/execucao-ui-\allowbreak auditoria.log}.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{figuras/ct001_manual_entrega1.png}
-\caption{Cadastro verificado manualmente na Entrega 1 (CT-001). Não é captura da execução automatizada desta entrega.}
+\caption{Cadastro válido na execução anterior (CT-001)}
+\includegraphics[width=0.82\textwidth]{figuras/ui_ct001_execucao.png}
+\caption*{Fonte: captura automatizada anterior, não usada como resultado da reexecução atual.}
+\label{fig:ui-ct001}
 \end{figure}
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{figuras/ct014_manual_entrega1.png}
-\caption{Persistência de ordenação verificada manualmente na Entrega 1 (CT-014). Não é captura da execução automatizada desta entrega.}
+\caption{Estado registrado após ocorrência em conclusão (CT-007/CT-008)}
+\includegraphics[width=0.82\textwidth]{figuras/ui_ct007_erro.png}
+\caption*{Fonte: captura automatizada anterior; a correção posterior foi conferida manualmente.}
+\label{fig:ui-ct007}
 \end{figure}
+
+\begin{figure}[H]
+\centering
+\caption{Ordem registrada após reordenação (CT-014)}
+\includegraphics[width=0.82\textwidth]{figuras/ui_ct014_execucao.png}
+\caption*{Fonte: captura automatizada anterior.}
+\label{fig:ui-ct014}
+\end{figure}
+
+\subsection{Ameaças à validade e melhorias}
+
+A validade interna é limitada porque a suíte automatizada de UI não chegou às asserções nesta máquina. A validação manual é suscetível a erro humano e não é repetível com a mesma garantia do Playwright. A validade externa é limitada a uma aplicação e ao ambiente observado. Para completar a evidência, deve-se rodar a suíte em um runner com Chromium funcional, publicar o repositório, confirmar a pipeline e incorporar capturas reais dos relatórios de cobertura e mutação ao pacote Overleaf.

@@ -4,4 +4,4 @@ export function isAllowedPriority(value: unknown): boolean {
   return typeof value === 'string' && ALLOWED_PRIORITIES.has(value);
 }
 
-// Exemplos da suíte: aceita os três valores canônicos e rejeita "urgent".
+// Examples: accepts the three canonical values and rejects "urgent".

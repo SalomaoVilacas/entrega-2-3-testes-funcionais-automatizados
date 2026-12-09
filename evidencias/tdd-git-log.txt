@@ -1,3 +1,9 @@
+9acc913 [Correção] atualizar conclusão de tarefa imediatamente
+ client/src/App.jsx | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+97a6e43 [Documentação] atualizar evidências do histórico em português
+ evidencias/tdd-git-log.txt | 31 +++++++++++++++++--------------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 971799c [Documentação] atualizar histórico TDD após ajuste do pacote Overleaf
  evidencias/tdd-git-log.txt | 6 ++++++
  1 file changed, 6 insertions(+)

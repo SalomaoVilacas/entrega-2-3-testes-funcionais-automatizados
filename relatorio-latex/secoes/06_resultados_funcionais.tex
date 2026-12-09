@@ -1,4 +1,34 @@
-\chapter{Resultados funcionais}
-As execuções locais de unidade e API foram aprovadas integralmente: 29/29 testes Vitest e 25/25 testes pytest. A suíte API verificou os cinco endpoints/operações REST, respostas HTTP e JSON, persistência, exclusão e reordenação. O defeito BUG-001 foi reproduzido em Red e a rejeição de prioridade inválida foi confirmada em Green para criação e edição.
+\section{Resultados funcionais}
 
-A suíte de interface contém 12 cenários associados a CT-001, CT-003, CT-005 a CT-015. O Playwright iniciou os servidores e descobriu os testes, mas os navegadores locais foram encerrados pelo macOS antes das asserções. Portanto, não há resultado funcional de UI aprovado nesta execução, nem captura de tela automatizada. Os relatórios em \path{reports/ui/} e o log preservam essa condição observada.
+\subsection{Resumo consolidado}
+
+A Tabela~\ref{tab:resultados} separa as aprovações funcionais das tentativas que foram bloqueadas pelo ambiente. A taxa de aprovação só é calculada para suítes cujas asserções foram executadas.
+
+\begin{table}[H]
+\centering
+\caption{Resultados registrados das suítes automatizadas}
+\label{tab:resultados}
+\small
+\begin{tabular}{p{3.2cm}c p{3.4cm}c p{3.6cm}}
+\toprule
+Camada & Casos & Resultado & Taxa & Tempo registrado \\
+\midrule
+Unidade (Vitest) & 29 & 29 aprovados & 100\% & 0,088 s (log) \\
+API (pytest) & 25 & 25 aprovados & 100\% & 0,41 s (saída pytest) \\
+UI (Playwright) & 12 & 12 bloqueados & n/a & 5,854 s (JUnit) \\
+\bottomrule
+\end{tabular}
+\normalsize
+\end{table}
+
+\subsection{Resultados de unidade e API}
+
+Os 29 testes unitários em quatro arquivos e os 25 testes de API foram aprovados. A suíte de API exercitou listagem, criação, edição, exclusão e reordenação, incluindo códigos HTTP, corpo JSON, persistência, entradas inválidas e limites. Em particular, a prioridade inválida passou a ser rejeitada tanto na criação quanto na edição, confirmando a correção de BUG-001.
+
+\subsection{Execução automatizada e verificação manual de interface}
+
+A tentativa Playwright mais recente, registrada em 9 de dezembro de 2026, descobriu os 12 cenários, mas teve 12 erros antes da primeira asserção. O Chromium encerrou com a mensagem \texttt{bootstrap\_check\_in ... Permission denied (1100)}. O backend e o frontend de teste foram iniciados, e a restrição ocorreu ao criar o processo de navegador no macOS. Portanto, o resultado não é 12 reprovações funcionais e também não pode ser apresentado como aprovação da suíte.
+
+Há 12 capturas em \texttt{evidencias/ui/}, produzidas por uma execução anterior às 13h22. Uma versão preliminar do relatório descreveu aquela execução como 11/12, com ocorrência em CT-007/CT-008. O JUnit dessa execução anterior não é o relatório atual; as imagens são mantidas como evidência histórica e não são usadas para calcular o resultado da tentativa mais recente.
+
+Após corrigir a atualização visual da conclusão, foram percorridos manualmente CT-001, CT-003 e CT-005 a CT-015 no navegador com banco isolado. Cadastro, edição, exclusão, estados de conclusão, pesquisa, filtros, reordenação e persistência foram observados. O registro está em \texttt{evidencias/validacao-visual-manual.md}. Essa validação manual não substitui uma nova execução Playwright em runner com Chromium funcional.

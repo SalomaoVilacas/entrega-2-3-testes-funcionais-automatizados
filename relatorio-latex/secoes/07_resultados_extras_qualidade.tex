@@ -1,6 +1,19 @@
-\chapter{Resultados adicionais de qualidade}
-A cobertura medida pelo V8 nos cinco módulos selecionados foi de 100\% de linhas (83/83), 100\% de instruções (87/87), 100\% de funções (20/20) e 96,29\% de ramos (52/54). O limite configurado é 70\% para cada métrica.
+\section{Resultados adicionais de qualidade}
 
-O Stryker executou 178 mutantes: 168 foram mortos, 10 sobreviveram e não houve timeout ou erro. O score de mutantes mortos foi 94,38\%. Os resultados completos estão em \path{reports/coverage/} e \path{reports/mutation/}; a saída e o score também foram registrados em \path{evidencias/}.
+\subsection{Cobertura de código}
 
-Os testes de serviço usam stub do banco que registra parâmetros, simula respostas e transações e permite injetar falhas sem acessar arquivo SQLite. O workflow de CI está em \path{.github/workflows/ci.yml} e cobre unidade, cobertura, API, UI e upload de artifacts. Ainda não houve execução remota porque o repositório não possui remoto configurado.
+A cobertura V8 dos módulos selecionados foi de 100\% de linhas (83/83), 100\% de instruções (87/87), 100\% de funções (20/20) e 96,29\% de ramos (52/54). Todas as métricas superaram o limiar configurado de 70\%. Os dois ramos não cobertos pertencem ao conjunto medido e devem ser interpretados à luz dos cenários ainda não exercitados, não como garantia de defeito ou correção. O relatório HTML e os dados estão em \texttt{reports/\discretionary{}{}{}coverage/\discretionary{}{}{}}.
+
+\subsection{Teste de mutação}
+
+O Stryker executou 178 mutantes: 168 foram mortos, dez sobreviveram e não houve timeout nem erro. O score de mutantes mortos registrado é 94,38\%. Os sobreviventes constituem candidatos à análise de asserções e cenários; não se presume que todos sejam mutantes não equivalentes. O relatório detalhado está em \texttt{reports/\discretionary{}{}{}mutation/\discretionary{}{}{}}.
+
+\subsection{Dublês de teste e integração contínua}
+
+Nos testes de unidade do serviço, o stub do repositório evita acesso ao banco real, captura chamadas e parâmetros e permite simular retorno e falha. Esse isolamento reduz acoplamento ao ambiente e permite verificar o tratamento de erros de persistência.
+
+O workflow \texttt{.\discretionary{}{}{}github/\discretionary{}{}{}workflows/\discretionary{}{}{}ci.\discretionary{}{}{}yml} configura a execução de unidade, cobertura, API e interface em push e pull request e o envio de relatórios como artefatos. Não há execução remota apresentada como resultado neste relatório: o repositório não possuía remoto configurado no momento dos registros examinados.
+
+\subsection{Artefatos de evidência}
+
+Os relatórios de unidade, API, interface, cobertura e mutação, bem como os registros do TDD, encontram-se nas pastas \texttt{reports/\discretionary{}{}{}} e \texttt{evidencias/\discretionary{}{}{}}. As capturas automatizadas anteriores de UI estão em \texttt{evidencias/\discretionary{}{}{}ui/\discretionary{}{}{}} e são identificadas como históricas. A especificação detalhada também solicita capturas dos relatórios de cobertura e mutação no pacote Overleaf; essas duas imagens ainda precisam ser incluídas antes da versão final do arquivo ZIP. Os números apresentados são transcritos dos relatórios reais em HTML, XML e texto.

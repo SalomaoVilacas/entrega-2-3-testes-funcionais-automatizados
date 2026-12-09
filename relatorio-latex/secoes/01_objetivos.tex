@@ -1,4 +1,15 @@
-\chapter{Objetivos}
-Este trabalho implementa e documenta testes automatizados para a aplicação Todo List desenvolvida com React, Express e SQLite. O objetivo geral é verificar o comportamento funcional da aplicação nas camadas de interface, API e domínio, preservando rastreabilidade com os dez requisitos funcionais (REQ-001 a REQ-010), os casos CT-001 a CT-015, as explorações EX-001 a EX-003 e o defeito BUG-001 registrados na Entrega 1.
+\section{Introdução}
 
-Como objetivos específicos, foram estruturadas suítes com Playwright, pytest/requests e Vitest; isolados os bancos usados nos testes de integração; medidos cobertura e eficácia por mutação; e preparado um pacote LaTeX para distribuição no Overleaf. A implementação de interface está presente, mas sua execução funcional neste host ficou limitada pelo bloqueio do macOS à inicialização dos navegadores Playwright.
+\subsection{Contextualização}
+
+A qualidade de um sistema interativo depende tanto do atendimento aos requisitos quanto da capacidade de demonstrar esse atendimento por evidências reproduzíveis. Uma lista de tarefas parece simples, mas reúne operações persistentes, validação de entradas, estados de conclusão, filtros, busca e ordenação. A combinação dessas regras torna necessária a verificação em diferentes níveis.
+
+Este trabalho dá continuidade à Entrega 1 da disciplina Tópicos Especiais em Computação II -- Verificação, Validação e Testes (ESTCMP069), da Universidade do Estado do Amazonas. A aplicação avaliada é uma Todo List com interface React e Vite, API Node.js/Express e armazenamento SQLite. A Entrega 1 definiu dez requisitos funcionais, quinze casos de teste manuais e três verificações exploratórias, incluindo o defeito BUG-001: a API aceitava prioridade fora do conjunto permitido.
+
+\subsection{Objetivos}
+
+O objetivo geral é implementar e avaliar testes funcionais automatizados para as operações críticas da aplicação, com rastreabilidade dos requisitos e evidências de execução. São objetivos específicos: (a) automatizar fluxos completos na interface; (b) verificar os contratos REST e as respostas de erro; (c) testar regras de domínio e serviços isoladamente; (d) preservar o isolamento dos bancos de teste; (e) corrigir e verificar BUG-001 por TDD; e (f) medir cobertura estrutural e eficácia da suíte por mutação.
+
+\subsection{Escopo e organização}
+
+O escopo abrange criação, edição, exclusão, conclusão, reabertura, pesquisa, filtros combinados, reordenação e persistência. Também inclui entradas inválidas e limites de tamanho estabelecidos na implementação. Este relatório apresenta a fundamentação e o ambiente, detalha a estratégia e os artefatos, consolida os resultados registrados, discute limitações e encerra com a matriz de rastreabilidade completa no Apêndice A.

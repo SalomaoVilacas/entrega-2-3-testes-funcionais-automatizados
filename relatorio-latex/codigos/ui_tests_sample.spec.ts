@@ -1,4 +1,4 @@
-test('CT-006 exclui tarefa e mantém a exclusão após recarregar', async ({ page, createTodo }) => {
+test('CT-006 exclui tarefa e mantem a exclusao apos recarregar', async ({ page, createTodo }) => {
   const title = 'CT006 - tarefa para excluir';
   await createTodo({ title });
   const task = page.getByRole('listitem').filter({ hasText: title });

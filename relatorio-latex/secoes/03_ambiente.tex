@@ -1,6 +1,15 @@
-\chapter{Ambiente de execução}
-O sistema sob teste utiliza frontend React com Vite, API Node.js/Express e banco SQLite. O ambiente registrado nesta execução foi macOS, Node.js 24.22.3, Vitest 5.1.2, Playwright 1.65.2, pytest 8.4.2 e requests 2.32.5. As dependências estão fixadas nos arquivos de lock e de requisitos.
+\section{Ambiente de execução}
 
-Os testes API e UI usam bancos SQLite isolados, separados do banco de desenvolvimento. A fixture da API inicia o backend automaticamente e limpa o banco a cada caso; o Playwright configura dois servidores no próprio arquivo de configuração e prepara o banco antes de cada teste. O serviço de domínio aceita uma dependência de banco injetável, permitindo que os testes unitários usem um stub sem abrir arquivos SQLite.
+\subsection{Sistema sob teste}
 
-O pacote LaTeX está organizado para compilação com pdfLaTeX e BibTeX. A máquina desta sessão não possui os executáveis \texttt{pdflatex} e \texttt{bibtex}; os fontes estão em UTF-8 e usam pacotes comuns de distribuição LaTeX. A compilação de validação foi feita com Tectonic, que gerou PDF e bibliografia; a compilação específica com os dois executáveis solicitados não foi possível neste host.
+A aplicação avaliada é composta por interface React servida pelo Vite, API REST em Node.js e Express e banco de dados SQLite. A UI comunica-se com a API por HTTP; as operações de criação, edição, exclusão e reordenação são persistidas no banco. A implementação contém funções de domínio separadas para validação, filtragem e ordenação, além de serviço de tarefas com dependência de persistência injetável.
+
+\subsection{Ferramentas e configuração}
+
+O ambiente local registrado em 9 de dezembro de 2026 utiliza macOS, Node.js 24.22.3, Vitest 5.1.2, Playwright 1.65.2, pytest 8.4.2 e requests 2.32.5. As versões JavaScript são registradas pelo projeto e as dependências Python constam em \texttt{tests/\discretionary{}{}{}api/\discretionary{}{}{}requirements.\discretionary{}{}{}txt}. A suíte de API inicia o backend em porta de teste e prepara um banco temporário; a configuração Playwright define os servidores do backend e frontend e usa armazenamento separado do banco de desenvolvimento.
+
+Os testes de unidade verificam funções sem acessar SQLite e injetam um stub na camada de serviço. Assim, chamadas, parâmetros, transações e erros podem ser observados sem alterar dados persistidos. Relatórios HTML, XML JUnit e capturas de tela são organizados nas pastas \texttt{reports/\discretionary{}{}{}} e \texttt{evidencias/\discretionary{}{}{}}.
+
+\subsection{Compilação do relatório}
+
+O pacote de fontes foi preparado para compilação no Overleaf com pdfLaTeX e BibTeX. Nesta sessão, o PDF de revisão foi compilado com Tectonic, pois os executáveis \texttt{pdflatex} e \texttt{bibtex} não estavam disponíveis no ambiente. A compilação alternativa validou a estrutura dos arquivos e a geração do documento, mas não substitui a conferência da versão final no Overleaf caso o projeto utilize outra distribuição LaTeX.

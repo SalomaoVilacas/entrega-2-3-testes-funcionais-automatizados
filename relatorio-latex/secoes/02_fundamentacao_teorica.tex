@@ -1,6 +1,17 @@
-\chapter{Fundamentação teórica}
-Verificação avalia se os artefatos foram construídos conforme especificados; validação avalia se o sistema atende às necessidades de uso. A estratégia combina testes de unidade, integração por HTTP e fluxos de navegador para observar regras de domínio, contratos REST, persistência e interação do usuário.
+\section{Fundamentação teórica}
 
-Os casos de teste derivam de particionamento de equivalência, valores limite, transições de estado e tabela de decisão. A pirâmide de testes favorece uma base rápida de unidades, complementada por integração e por um conjunto menor de cenários de interface. Essa distribuição reduz custo de diagnóstico sem eliminar a verificação ponta a ponta \citep{meszaros2007,pressman2014}.
+\subsection{Verificação, validação e níveis de teste}
 
-O desenvolvimento orientado a testes registra primeiro uma expectativa que falha (Red), implementa a correção mínima (Green) e reorganiza o código preservando o comportamento (Refactor). A cobertura estrutural mede execução de elementos do código; mutation testing complementa essa medida ao introduzir alterações artificiais e verificar se os testes as detectam \citep{beck2003,demillo1978}.
+Verificação examina se um produto de software está de acordo com especificações e decisões técnicas; validação investiga se o comportamento observado atende ao uso pretendido. A estratégia adotada combina testes de unidade, integração por HTTP e interação de navegador. Cada nível observa riscos diferentes: regras locais, colaboração entre API e banco e percursos percebidos pelo usuário. Essa distinção entre verificação e validação integra o processo de engenharia de software descrito por Pressman e Maxim \cite{pressman2014}.
+
+A pirâmide de testes recomenda uma base numerosa de verificações rápidas e isoladas, complementada por uma camada de integração e por um conjunto menor de fluxos de ponta a ponta. Essa composição tende a reduzir o tempo de retorno e facilita localizar falhas, sem deixar de exercitar a aplicação integrada. Os testes de serviço deste trabalho substituem o banco por uma dependência simulada, seguindo padrões de uso de dublês em testes de unidade \cite{meszaros2007}; os testes API e UI usam instâncias de SQLite isoladas.
+
+\subsection{Projeto dos casos de teste}
+
+Os casos herdados da Entrega 1 usam particionamento de equivalência, valores limite, transições de estado e tabela de decisão. O particionamento agrupa entradas que devem produzir comportamento equivalente; a análise de limites concentra casos nos extremos válidos e inválidos. Para conclusão e reabertura, a unidade de observação é a transição persistida entre estados. Para filtros, a decisão depende da combinação simultânea de categoria e prioridade.
+
+\subsection{TDD, cobertura e mutação}
+
+No desenvolvimento orientado a testes, uma expectativa é adicionada e observada falhar (Red), a alteração mínima a satisfaz (Green) e uma refatoração melhora a estrutura sem modificar o resultado (Refactor) \cite{beck2003}. O histórico do repositório registra dois ciclos relacionados à prioridade inválida e à sanitização/limites de entradas.
+
+Cobertura estrutural indica a proporção de linhas, instruções, funções ou ramos executados. Ela não demonstra, isoladamente, que as asserções verificaram os resultados corretos. Mutation testing cria alterações artificiais no código e avalia se a suíte as detecta; mutantes sobreviventes podem apontar lacunas de teste ou representar mutações equivalentes \cite{demillo1978}. Por isso, as métricas são interpretadas em conjunto com os resultados funcionais e com a análise dos casos que falharam.

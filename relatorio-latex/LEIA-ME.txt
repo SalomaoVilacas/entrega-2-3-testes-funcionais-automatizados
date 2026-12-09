@@ -1,13 +1,11 @@
 Pacote Overleaf — Entrega Única (2+3)
 
-Faça upload de relatorio-latex.zip no Overleaf e compile main.tex com pdfLaTeX.
-Em compilação local tradicional, execute na pasta relatorio-latex:
+O arquivo relatorio-latex.zip contém os fontes e figuras, com main.tex na raiz. No Overleaf, crie um projeto novo, envie o ZIP e use pdfLaTeX. A bibliografia usa o estilo ABNT autor-data; execute BibTeX e recompile duas vezes.
+
+O documento usa seções numeradas, sem títulos de capítulos. Os resultados foram atualizados em 09/12/2026. A execução automatizada mais recente de Playwright descobriu 12 cenários, mas o macOS encerrou Chromium antes das asserções. Os 12 fluxos foram conferidos manualmente após a correção do checkbox, sem apresentar a inspeção como aprovação automatizada. A pipeline ainda aguarda remoto GitHub. O pacote ainda precisa receber capturas reais dos relatórios de cobertura e mutação antes da versão final.
+
+Na compilação local, na pasta do projeto, execute:
   pdflatex main.tex
   bibtex main
   pdflatex main.tex
   pdflatex main.tex
-
-Os fontes usam codificação UTF-8. Métricas e limitações foram observadas em
-09/12/2026 e estão descritas no relatório. As imagens de figuras são capturas
-manuais da Entrega 1; não são resultados de execução Playwright. A tentativa
-Playwright desta sessão está nos relatórios e logs da raiz do repositório.

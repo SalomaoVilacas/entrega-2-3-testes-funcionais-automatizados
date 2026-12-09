@@ -1,4 +1,17 @@
-\chapter{Metodologia}
-A suíte foi implementada em três níveis. As unidades exercitam regras puras e serviços com banco simulado. A API testa operações de listagem, criação, edição, exclusão e reordenação por HTTP, com respostas JSON, limites, payloads malformados e identificadores inexistentes. Os cenários de interface modelam cadastro, edição, conclusão, reabertura, busca, filtros, exclusão, ordenação e persistência após recarga.
+\section{Metodologia}
 
-O banco de cada camada é isolado e reinicializado por teste. As asserções esperam condições observáveis, sem pausas fixas. Os resultados foram registrados em logs, XML JUnit e relatórios HTML. Para o defeito BUG-001 e para a validação de entrada, foram preservados commits e saídas dos ciclos Red, Green e Refactor.
+\subsection{Derivação e rastreabilidade}
+
+Os casos automatizados foram derivados dos requisitos REQ-001 a REQ-010 e dos CT-001 a CT-015 e EX-001 a EX-003 da Entrega 1. Cada teste recebeu identificador por camada (UI, API ou UT) e foi associado ao caso manual ou marcado como novo quando amplia a cobertura inicial. A matriz integral, incluindo nome do teste e arquivo, encontra-se no Apêndice A.
+
+\subsection{Estratégia por camada}
+
+A camada de unidade cobre validação, normalização, busca/filtros, ordenação e operações de serviço com banco simulado. A camada API exercita listagem, criação, edição, remoção e reordenação, verificando códigos HTTP, corpo JSON, persistência e entradas inválidas. A camada UI percorre as tarefas de maior relevância para o usuário: cadastro válido e inválido, edição, exclusão, conclusão e reabertura, categoria, prioridades, busca, filtros, reordenação e recarga.
+
+\subsection{Isolamento e observabilidade}
+
+A independência entre testes é garantida pela preparação de estado limpo em cada execução da API e da UI. Os testes observam condições com asserções explícitas e mecanismos de espera por estado; não dependem de pausas fixas. As saídas são registradas em relatórios HTML e JUnit, logs e capturas de tela. A análise deste relatório usa os artefatos locais registrados em 9 de dezembro de 2026.
+
+\subsection{Aplicação de TDD}
+
+O BUG-001 foi abordado com um teste que reproduz a aceitação indevida de \texttt{urgent}, seguido da validação da lista permitida \texttt{low}, \texttt{medium} e \texttt{high} na criação e edição, e da centralização da regra no domínio. O segundo ciclo aplica a mesma sequência a sanitização e limites de título/categoria. O histórico Git e o arquivo \texttt{evidencias/\discretionary{}{}{}tdd-\discretionary{}{}{}git-\discretionary{}{}{}log.\discretionary{}{}{}txt} preservam commits e saídas correspondentes. A avaliação considera como evidência os artefatos versionados existentes, sem inferir resultados além daqueles registrados.

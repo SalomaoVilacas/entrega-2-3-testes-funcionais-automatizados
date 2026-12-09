@@ -14,6 +14,8 @@ Esta entrega automatiza a aplicação Todo List usada na Entrega 1. O projeto pr
 
 O defeito **BUG-001** da Entrega 1 foi corrigido: a API agora rejeita prioridades diferentes de `low`, `medium` e `high` tanto no cadastro quanto na edição. Também foram definidos limites de 200 caracteres para título e 80 para categoria; ambos são aparados nas extremidades antes de persistir.
 
+A checklist requisito a requisito está em [docs/checklist-entrega.md](docs/checklist-entrega.md).
+
 ## Pré-requisitos
 
 - Node.js 22 ou superior e npm.
@@ -39,7 +41,7 @@ npm run test:setup
 | Unidade | `npm run test:unit` | `evidencias/execucao-unidade.log` |
 | Cobertura | `npm run test:coverage` | `reports/coverage/` e `evidencias/execucao-cobertura.log` |
 | API | `npm run test:api` | `reports/api/report.html`, `reports/api/junit.xml`, `reports/api/server.log`, `evidencias/execucao-api.log` |
-| Interface | `npm run test:ui` | `reports/ui/html/`, `reports/ui/junit.xml`, capturas em `evidencias/ui/`, log em `evidencias/execucao-ui.log` |
+| Interface | `npm run test:ui` | `reports/ui/html/`, `reports/ui/junit.xml`, capturas em `evidencias/ui/`, log em `evidencias/execucao-ui-auditoria.log` |
 | Mutação | `npm run test:mutation` | `reports/mutation/mutation.html`, `reports/mutation/mutation.json`, `reports/mutation/score.txt` |
 | Build da aplicação | `npm run build` | saída de produção em `client/dist/` |
 
@@ -47,17 +49,23 @@ O Playwright sobe o backend em `3101` e o frontend em `5173` via `webServer`. O 
 
 Os testes de interface limpam o SQLite antes de cada caso, usam seletores acessíveis ou `data-testid`, aguardam por asserções automáticas do Playwright e não usam esperas fixas. Cada caso aprovado grava uma captura em `evidencias/ui/`.
 
-## Resultados verificados nesta sessão
+## Resultados desta revisão (09/12/2026)
 
-| Suíte | Resultado observado | Duração registrada |
+| Suíte/verificação | Resultado observado | Tempo |
 |---|---|---:|
-| Unidade | 29/29 aprovados | 0,088 s |
-| API | 25/25 aprovados | 0,41 s |
-| Cobertura | 100% linhas e instruções; 100% funções; 96,29% ramos | 0,098 s |
-| Mutação | 168 de 178 mutantes mortos; score 94,38%; 10 sobreviventes | 5 s |
-| Interface | 12 cenários definidos; o navegador foi encerrado pelo macOS antes das asserções | 12 tentativas sem avaliação funcional |
+| Unidade | 29/29 aprovados em 4 arquivos | 0,088 s |
+| API | 25/25 aprovados; GET, POST, PUT, DELETE e reordenação | 0,41 s |
+| Cobertura | 100% linhas/instruções/funções; 96,29% ramos | 0,098 s |
+| Mutação | 168/178 mutantes mortos; score 94,38%; 10 sobreviventes | 5 s |
+| Build | concluído com 40 módulos transformados | 0,192 s |
+| Interface automatizada | Playwright descobriu 12 testes; 12 erros de inicialização do Chromium antes das asserções | 5,85 s |
+| Interface manual após correção | 12 fluxos conferidos visualmente; registro em evidencias/validacao-visual-manual.md | — |
 
-O bloqueio da interface foi reproduzido com Chromium, Firefox e WebKit neste ambiente: o macOS não permitiu que os processos de navegador locais inicializassem. O relatório HTML/JUnit registra essa falha de inicialização; ela não é apresentada como aprovação dos cenários. Nenhuma captura de UI aprovada foi criada nesta sessão. Em uma máquina ou runner que permita a execução local do navegador, `npm run test:ui` executa os 12 fluxos e salva as capturas.
+A execução automatizada de UI foi feita com Node 22 e os servidores de teste subiram corretamente. O Chromium foi encerrado pelo macOS com bootstrap_check_in ... Permission denied (1100), antes da abertura de qualquer página. Portanto, os 12 erros atuais do JUnit são erros de ambiente, não falhas funcionais nas asserções. O JUnit, o HTML e a saída completa desta tentativa estão em reports/ui/ e evidencias/execucao-ui-auditoria.log.
+
+As 12 imagens em evidencias/ui/ são capturas de uma execução anterior, às 13h22 de 09/12/2026. Elas não pertencem à tentativa Playwright mais recente. A validação visual manual descrita acima ocorreu depois da correção de BUG-002 e não substitui uma execução automatizada aprovada. A suíte deve ser executada novamente em um computador ou runner que permita iniciar Chromium.
+
+A checklist requisito a requisito está em [docs/checklist-entrega.md](docs/checklist-entrega.md).
 
 ## Rastreabilidade completa
 
@@ -140,8 +148,9 @@ A matriz também está em [`docs/rastreabilidade.md`](docs/rastreabilidade.md) e
 
 | ID | Descrição | Situação |
 |---|---|---|
-| BUG-001 | API aceitava `priority: "urgent"` no cadastro. | Corrigido e verificado via TDD no cadastro e na edição. |
-| Ambiente local | O runtime desta sessão impediu a inicialização dos navegadores Playwright. | Limitação de execução; as asserções de UI não foram avaliadas. A pipeline usa runner Linux, mas ainda aguarda o primeiro push/PR. |
+| BUG-001 | API aceitava priority: "urgent" no cadastro. | Corrigido e verificado via TDD no cadastro e na edição. |
+| BUG-002 | O estado visual da conclusão podia aparentar reverter enquanto a API respondia. | Atualização otimista implementada em client/src/App.jsx; CT-007/CT-008 foram conferidos manualmente após recarga. A execução Playwright atual não iniciou Chromium e ainda precisa ser repetida. |
+| Ambiente local | macOS bloqueou Chromium antes das asserções da suíte Playwright. | O JUnit registra 12 erros de inicialização, não reprovações funcionais. A execução de CI depende de remoto configurado e ainda não ocorreu. |
 
 ## Execução contínua
 
@@ -153,7 +162,7 @@ O histórico Git contém os ciclos Red → Green → Refactor de BUG-001 e da va
 
 ## Relatório
 
-O pacote Overleaf está em [`relatorio-latex.zip`](relatorio-latex.zip); os fontes editáveis ficam em `relatorio-latex/`. O relatório registra métricas reais, o BUG-001, a análise crítica, as limitações desta execução e a matriz de rastreabilidade. Os fontes foram compilados com Tectonic, gerando PDF e bibliografia; a execução específica com `pdflatex` e `bibtex` não pôde ser testada porque esses executáveis não estão instalados neste host. A saída está em `evidencias/compilacao-latex.log`.
+O pacote Overleaf está em [relatorio-latex.zip](relatorio-latex.zip); os fontes editáveis ficam em relatorio-latex/. O relatório registra métricas reais, BUG-001 e BUG-002, análise crítica, limitações e matriz de rastreabilidade. O texto foi atualizado nesta auditoria. Ainda faltam capturas reais dos relatórios de cobertura e mutação na pasta de figuras do pacote Overleaf; a versão final do ZIP deve ser refeita após incluí-las. A atividade atual especifica pdfLaTeX e BibTeX no Overleaf.
 
 ## Extras
 
@@ -163,4 +172,4 @@ O pacote Overleaf está em [`relatorio-latex.zip`](relatorio-latex.zip); os font
 4. **Mocks/stubs (+0,25):** `tests/unit/todoService.test.js` usa um stub SQLite que valida chamadas, respostas, transações e erro simulado sem abrir um `.sqlite`.
 5. **Pipeline de CI/CD (+0,75):** `.github/workflows/ci.yml` executa verificações em push/PR e publica artifacts. O badge está no topo; associe o remoto para ativá-lo.
 6. **Mutation testing (+0,5):** Stryker Mutator atua nos cinco módulos listados em `stryker.config.json`; relatório HTML/JSON e score estão em `reports/mutation/`. Execute com `npm run test:mutation`.
-7. **Relatório de qualidade (+0,5):** `docs/relatorio-qualidade.md` consolida resultados e limitações; `relatorio-latex.zip` contém o pacote Overleaf completo em português acadêmico.
+7. **Relatório de qualidade (+0,5):** `docs/relatorio-qualidade.md` e o pacote `relatorio-latex/` consolidam resultados, defeitos, análise e rastreabilidade. Ainda faltam as capturas reais de cobertura e mutação exigidas na especificação detalhada; gere-as e refaça `relatorio-latex.zip` para concluir esse item.
