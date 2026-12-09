@@ -2,6 +2,11 @@ const express = require('express');
 const db = require('../db');
 
 const router = express.Router();
+const ALLOWED_PRIORITIES = ['low', 'medium', 'high'];
+
+function hasInvalidPriority(priority) {
+  return typeof priority !== 'string' || !ALLOWED_PRIORITIES.includes(priority);
+}
 
 // GET /api/todos - list with optional filters
 router.get('/', (req, res) => {
@@ -35,6 +40,9 @@ router.post('/', (req, res) => {
 
   if (!title || !title.trim()) {
     return res.status(400).json({ error: 'Title is required' });
+  }
+  if (hasInvalidPriority(priority)) {
+    return res.status(400).json({ error: 'Priority must be low, medium, or high' });
   }
 
   const maxOrder = db.prepare('SELECT COALESCE(MAX(sort_order), 0) AS max FROM todos').get();
@@ -71,6 +79,10 @@ router.put('/reorder', (req, res) => {
 router.put('/:id', (req, res) => {
   const { id } = req.params;
   const { title, completed, category, priority } = req.body;
+
+  if (priority !== undefined && hasInvalidPriority(priority)) {
+    return res.status(400).json({ error: 'Priority must be low, medium, or high' });
+  }
 
   const existing = db.prepare('SELECT * FROM todos WHERE id = ?').get(id);
   if (!existing) {
