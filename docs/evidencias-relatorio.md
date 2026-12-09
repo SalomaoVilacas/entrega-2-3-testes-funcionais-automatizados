@@ -1,6 +1,6 @@
 # Passo a passo: evidências do relatório
 
-Este guia separa evidências geradas automaticamente das capturas visuais que ainda devem ser colocadas no pacote LaTeX.
+Este guia lista as evidências do projeto e explica como gerar ou substituir as capturas visuais incluídas no pacote LaTeX.
 
 ## 1. Confirmar e gerar os resultados
 
@@ -46,7 +46,7 @@ As capturas precisam mostrar o relatório original e os valores completos. Guard
 
 ## 4. Atualizar e compilar o relatório
 
-Depois de salvar as duas imagens, inclua-as em relatorio-latex/secoes/07_resultados_extras_qualidade.tex, com legendas “Relatório de cobertura V8” e “Resumo de mutação do Stryker”. Confira os resultados, as legendas e as referências às figuras.
+As duas imagens já estão referenciadas em relatorio-latex/secoes/07_resultados_extras_qualidade.tex. Confira as legendas e, se substituir os arquivos, mantenha os mesmos nomes ou atualize os caminhos no LaTeX.
 
 Recrie o pacote ZIP com main.tex na raiz do arquivo:
 

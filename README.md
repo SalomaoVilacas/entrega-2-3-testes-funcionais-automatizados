@@ -162,7 +162,7 @@ O histórico Git contém os ciclos Red → Green → Refactor de BUG-001 e da va
 
 ## Relatório
 
-O pacote Overleaf está em relatorio-latex.zip; os fontes editáveis ficam em relatorio-latex/. O relatório registra a aprovação Playwright 12/12 e o GitHub Actions aprovado. A especificação detalhada também solicita capturas das páginas de cobertura e mutação dentro de relatorio-latex/figuras/. Essas duas imagens ainda precisam ser capturadas; o procedimento está em docs/evidencias-relatorio.md. Depois de adicioná-las, regenere o ZIP e confira o PDF final no Overleaf.
+O pacote Overleaf está em relatorio-latex.zip; os fontes editáveis ficam em relatorio-latex/. O relatório registra a aprovação Playwright 12/12 e o GitHub Actions aprovado. As capturas das páginas de cobertura e mutação estão em relatorio-latex/figuras/ e já são incluídas pelo LaTeX. Reimporte este ZIP corrigido no Overleaf, compile e confira o PDF final. O procedimento completo está em docs/evidencias-relatorio.md.
 
 ## Extras
 
@@ -172,4 +172,4 @@ O pacote Overleaf está em relatorio-latex.zip; os fontes editáveis ficam em re
 4. **Mocks/stubs (+0,25):** `tests/unit/todoService.test.js` usa um stub SQLite que valida chamadas, respostas, transações e erro simulado sem abrir um `.sqlite`.
 5. **Pipeline de CI/CD (+0,75):** .github/workflows/ci.yml executa verificações em push e pull request e publica artifacts. Quality checks #1 passou no commit 16e2db5; evidência em evidencias/ci-github-actions.png.
 6. **Mutation testing (+0,5):** Stryker Mutator atua nos cinco módulos listados em `stryker.config.json`; relatório HTML/JSON e score estão em `reports/mutation/`. Execute com `npm run test:mutation`.
-7. **Relatório de qualidade (+0,5):** docs/relatorio-qualidade.md e relatorio-latex/ consolidam resultados, defeitos, análise e rastreabilidade. Ainda faltam capturas reais de cobertura e mutação; consulte docs/evidencias-relatorio.md.
+7. **Relatório de qualidade (+0,5):** docs/relatorio-qualidade.md e relatorio-latex/ consolidam resultados, defeitos, análise e rastreabilidade. As capturas de cobertura e mutação já foram incluídas nas figuras e no LaTeX; reimporte o ZIP atualizado no Overleaf e confira o PDF.

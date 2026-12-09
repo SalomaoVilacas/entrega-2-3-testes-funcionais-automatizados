@@ -35,7 +35,7 @@ Legenda: ✅ implementado e verificado; 🟡 implementado, com evidência ou aç
 | ✅ | Mocks/stubs (+0,25) | tests/unit/todoService.test.js simula banco e verifica chamadas, respostas, transações e erros sem abrir SQLite. |
 | ✅ | CI/CD e badge (+0,75) | Workflow aprovado em main no commit 16e2db5; print em evidencias/ci-github-actions.png. |
 | ✅ | Mutation testing (+0,5) | 168/178 mutantes mortos; score 94,38%; relatórios HTML/JSON em reports/mutation/. |
-| 🟡 | Relatório de qualidade e pacote Overleaf (+0,5) | Fontes e ZIP existem e refletem UI 12/12 e CI verde. Ainda faltam capturas das páginas de cobertura e mutação em relatorio-latex/figuras/; depois, regenere o ZIP e confira o PDF no Overleaf. |
+| 🟡 | Relatório de qualidade e pacote Overleaf (+0,5) | Fontes e ZIP existem e refletem UI 12/12 e CI verde. As capturas das páginas de cobertura e mutação já estão em relatorio-latex/figuras/ e os fontes LaTeX as incluem. Reimporte o ZIP corrigido no Overleaf, compile e confira o PDF. |
 
 ## Defeitos e correções observadas
 

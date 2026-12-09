@@ -66,4 +66,4 @@ O workflow .github/workflows/ci.yml executa em push e pull request, roda unidade
 
 Unidade e API passaram; a UI também passou com 12/12 casos; a CI repetiu as verificações em runner headless. Cobertura e mutação complementam os resultados, com escopo limitado aos módulos medidos e dez mutantes sobreviventes.
 
-A especificação detalhada ainda pede capturas das páginas de cobertura e mutação no pacote Overleaf. Os relatórios HTML já existem, mas as imagens dessas telas devem ser inseridas em relatorio-latex/figuras/. Depois, regenere relatorio-latex.zip, compile e confira o PDF no Overleaf. Confirme também o acesso do professor e envie o link no Google Classroom. O procedimento está em docs/evidencias-relatorio.md.
+As capturas dos relatórios de cobertura e mutação estão em relatorio-latex/figuras/ e incluídas no LaTeX. Reimporte relatorio-latex.zip no Overleaf, compile e confira o PDF. Confirme também o acesso do professor e envie o link no Google Classroom. O procedimento está em docs/evidencias-relatorio.md.

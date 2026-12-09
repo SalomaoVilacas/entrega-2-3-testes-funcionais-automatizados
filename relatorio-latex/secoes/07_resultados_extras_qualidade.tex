@@ -2,11 +2,27 @@
 
 \subsection{Cobertura de código}
 
-A cobertura V8 dos módulos selecionados foi de 100\% de linhas (83/83), 100\% de instruções (87/87), 100\% de funções (20/20) e 96,29\% de ramos (52/54). Todas as métricas superaram o limiar configurado de 70\%. O relatório HTML e os dados estão em \texttt{reports/coverage/}. A captura visual do resumo deverá ser adicionada a \texttt{figuras/relatorio-cobertura.png} antes da versão final do pacote.
+A cobertura V8 dos módulos selecionados foi de 100\% de linhas (83/83), 100\% de instruções (87/87), 100\% de funções (20/20) e 96,29\% de ramos (52/54). Todas as métricas superaram o limiar configurado de 70\%. O relatório HTML e os dados estão em \texttt{reports/coverage/}. A Figura~\ref{fig:relatorio-cobertura} apresenta a captura do resumo de cobertura V8.
+
+\begin{figure}[H]
+\centering
+\caption{Relatório de cobertura V8}
+\includegraphics[width=0.95\textwidth]{figuras/relatorio-cobertura.png}
+\caption*{Fonte: captura do relatório HTML de cobertura gerado pela suíte Vitest.}
+\label{fig:relatorio-cobertura}
+\end{figure}
 
 \subsection{Teste de mutação}
 
-O Stryker executou 178 mutantes: 168 foram mortos, dez sobreviveram e não houve timeout nem erro. O score de mutantes mortos foi de 94,38\%. Os sobreviventes devem ser classificados e podem incluir mutantes equivalentes. O relatório detalhado está em \texttt{reports/mutation/}; a captura do resumo deverá ser adicionada a \texttt{figuras/relatorio-mutacao.png} antes da versão final.
+O Stryker executou 178 mutantes: 168 foram mortos, dez sobreviveram e não houve timeout nem erro. O score de mutantes mortos foi de 94,38\%. Os sobreviventes devem ser classificados e podem incluir mutantes equivalentes. O relatório detalhado está em \texttt{reports/mutation/}. A Figura~\ref{fig:relatorio-mutacao} apresenta a captura do resumo de mutação.
+
+\begin{figure}[H]
+\centering
+\caption{Resumo do teste de mutação Stryker}
+\includegraphics[width=0.95\textwidth]{figuras/relatorio-mutacao.png}
+\caption*{Fonte: captura do relatório HTML do Stryker Mutator.}
+\label{fig:relatorio-mutacao}
+\end{figure}
 
 \subsection{Dublês de teste e integração contínua}
 
@@ -24,4 +40,4 @@ O workflow \texttt{.github/workflows/ci.yml} executa unidade, cobertura, API e i
 
 \subsection{Artefatos de evidência}
 
-Os relatórios de unidade, API, interface, cobertura e mutação, bem como as saídas do TDD, estão em \texttt{reports/} e \texttt{evidencias/}. As capturas atuais de interface estão em \texttt{evidencias/ui/}. Para concluir o pacote Overleaf, devem ser adicionadas as capturas dos relatórios de cobertura e mutação; o procedimento está descrito em \texttt{docs/evidencias-relatorio.md}.
+Os relatórios de unidade, API, interface, cobertura e mutação, bem como as saídas do TDD, estão em \texttt{reports/} e \texttt{evidencias/}. As capturas atuais de interface estão em \texttt{evidencias/ui/}. As capturas dos relatórios de cobertura e mutação estão incluídas em 	exttt{figuras/relatorio-cobertura.png} e 	exttt{figuras/relatorio-mutacao.png}; o procedimento de coleta está descrito em 	exttt{docs/evidencias-relatorio.md}.

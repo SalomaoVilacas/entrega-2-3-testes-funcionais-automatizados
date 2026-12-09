@@ -2,4 +2,4 @@ O arquivo relatorio-latex.zip contém os fontes e figuras, com main.tex na raiz.
 
 O documento usa seções numeradas, sem títulos de capítulos. Os resultados foram atualizados em 09/12/2026: unidade 29/29, API 25/25, UI Playwright 12/12 e workflow GitHub Actions aprovado no commit 16e2db5.
 
-A especificação detalhada solicita também capturas reais das páginas de cobertura e mutação no pacote. Os relatórios HTML existem em reports/coverage/ e reports/mutation/. Antes da versão final, siga docs/evidencias-relatorio.md para gerar e inserir essas duas imagens em figuras/, regenere o ZIP e confira o PDF compilado no Overleaf.
+A especificação detalhada solicita também capturas reais das páginas de cobertura e mutação no pacote. Os relatórios HTML existem em reports/coverage/ e reports/mutation/. As duas imagens agora estão incluídas nas figuras e no LaTeX. Reimporte o ZIP atualizado e confira o PDF no Overleaf.

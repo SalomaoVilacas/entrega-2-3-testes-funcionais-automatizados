@@ -1,28 +1,28 @@
-<testsuites id="" name="" tests="12" failures="0" skipped="0" errors="0" time="5.477647">
-<testsuite name="todo-flows.spec.ts" timestamp="2026-12-09T20:34:59.570Z" hostname="" tests="12" failures="0" skipped="0" time="4.537" errors="0">
-<testcase name="CT-001 cadastra tarefa válida pela interface" classname="todo-flows.spec.ts" time="0.419">
+<testsuites id="" name="" tests="12" failures="0" skipped="0" errors="0" time="5.4678249999999995">
+<testsuite name="todo-flows.spec.ts" timestamp="2026-12-09T21:27:34.725Z" hostname="" tests="12" failures="0" skipped="0" time="4.525" errors="0">
+<testcase name="CT-001 cadastra tarefa válida pela interface" classname="todo-flows.spec.ts" time="0.431">
 </testcase>
 <testcase name="CT-003 impede cadastro com título vazio ou só espaços" classname="todo-flows.spec.ts" time="0.211">
 </testcase>
 <testcase name="CT-005 edita título e prioridade preservando a tarefa" classname="todo-flows.spec.ts" time="0.378">
 </testcase>
-<testcase name="CT-006 exclui tarefa e mantém a exclusão após recarregar" classname="todo-flows.spec.ts" time="0.363">
+<testcase name="CT-006 exclui tarefa e mantém a exclusão após recarregar" classname="todo-flows.spec.ts" time="0.36">
 </testcase>
 <testcase name="CT-007 e CT-008 conclui e reabre uma tarefa com persistência" classname="todo-flows.spec.ts" time="0.397">
 </testcase>
 <testcase name="CT-009 cadastra categoria personalizada" classname="todo-flows.spec.ts" time="0.277">
 </testcase>
-<testcase name="CT-010 altera prioridade de High para Low em duas gravações" classname="todo-flows.spec.ts" time="0.446">
+<testcase name="CT-010 altera prioridade de High para Low em duas gravações" classname="todo-flows.spec.ts" time="0.43">
 </testcase>
-<testcase name="CT-011 pesquisa título por trecho e oculta os demais" classname="todo-flows.spec.ts" time="0.313">
+<testcase name="CT-011 pesquisa título por trecho e oculta os demais" classname="todo-flows.spec.ts" time="0.314">
 </testcase>
-<testcase name="CT-012 aplica filtros simultâneos de categoria e prioridade" classname="todo-flows.spec.ts" time="0.48">
+<testcase name="CT-012 aplica filtros simultâneos de categoria e prioridade" classname="todo-flows.spec.ts" time="0.479">
 </testcase>
 <testcase name="CT-013 retorna lista vazia quando os filtros combinados não coincidem" classname="todo-flows.spec.ts" time="0.345">
 </testcase>
-<testcase name="CT-014 reordena tarefas e preserva a ordem após reload" classname="todo-flows.spec.ts" time="0.511">
+<testcase name="CT-014 reordena tarefas e preserva a ordem após reload" classname="todo-flows.spec.ts" time="0.509">
 </testcase>
-<testcase name="CT-015 persiste edição de título e prioridade após reload" classname="todo-flows.spec.ts" time="0.397">
+<testcase name="CT-015 persiste edição de título e prioridade após reload" classname="todo-flows.spec.ts" time="0.394">
 </testcase>
 </testsuite>
 </testsuites>
