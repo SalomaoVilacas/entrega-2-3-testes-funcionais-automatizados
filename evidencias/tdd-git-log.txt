@@ -1,3 +1,21 @@
+48dfade fix: validate Overleaf report compilation and layout
+ README.md                                          |   2 +-
+ evidencias/compilacao-latex.log                    | 539 +++++++++++++++++++++
+ relatorio-latex.zip                                | Bin 151915 -> 151993 bytes
+ .../apendice_rastreabilidade_e_evidencias.tex      | 135 +++---
+ relatorio-latex/capa.tex                           |   4 +-
+ relatorio-latex/codigos_latex/pacotes_e_config.tex |   3 +-
+ relatorio-latex/folha_rosto.tex                    |   4 +-
+ relatorio-latex/secoes/03_ambiente.tex             |   2 +-
+ relatorio-latex/secoes/05_implementacoes.tex       |   4 +-
+ .../secoes/06_resultados_funcionais.tex            |   2 +-
+ .../secoes/07_resultados_extras_qualidade.tex      |   4 +-
+ relatorio-latex/secoes/08_analise_discussao.tex    |   2 +-
+ scripts/generate-traceability.py                   |   6 +-
+ 13 files changed, 625 insertions(+), 82 deletions(-)
+8112f97 docs: preserve TDD git history evidence
+ evidencias/tdd-git-log.txt | 229 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 229 insertions(+)
 a4cd8a8 feat: complete automated testing delivery and reports
  .github/workflows/ci.yml                           |   53 +
  .gitignore                                         |    1 +
