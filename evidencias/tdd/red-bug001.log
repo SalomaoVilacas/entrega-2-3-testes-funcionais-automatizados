@@ -1,0 +1,80 @@
+WARNING: The directory '/Users/salomaovilaca/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Requirement already satisfied: pytest==8.4.2 in ./.venv/lib/python3.14/site-packages (from -r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: requests==2.32.5 in ./.venv/lib/python3.14/site-packages (from -r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 2)) (2.32.5)
+Requirement already satisfied: pytest-html==4.1.1 in ./.venv/lib/python3.14/site-packages (from -r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 3)) (4.1.1)
+Requirement already satisfied: iniconfig>=1 in ./.venv/lib/python3.14/site-packages (from pytest==8.4.2->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 1)) (2.3.1)
+Requirement already satisfied: packaging>=20 in ./.venv/lib/python3.14/site-packages (from pytest==8.4.2->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 1)) (26.4)
+Requirement already satisfied: pluggy<2,>=1.5 in ./.venv/lib/python3.14/site-packages (from pytest==8.4.2->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 1)) (1.7.0)
+Requirement already satisfied: pygments>=2.7.2 in ./.venv/lib/python3.14/site-packages (from pytest==8.4.2->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 1)) (2.21.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv/lib/python3.14/site-packages (from requests==2.32.5->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 2)) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in ./.venv/lib/python3.14/site-packages (from requests==2.32.5->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 2)) (3.21)
+Requirement already satisfied: urllib3<3,>=1.21.1 in ./.venv/lib/python3.14/site-packages (from requests==2.32.5->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 2)) (2.8.0)
+Requirement already satisfied: certifi>=2017.4.17 in ./.venv/lib/python3.14/site-packages (from requests==2.32.5->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 2)) (2026.11.20)
+Requirement already satisfied: jinja2>=3.0.0 in ./.venv/lib/python3.14/site-packages (from pytest-html==4.1.1->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 3)) (3.1.6)
+Requirement already satisfied: pytest-metadata>=2.0.0 in ./.venv/lib/python3.14/site-packages (from pytest-html==4.1.1->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 3)) (3.1.1)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.14/site-packages (from jinja2>=3.0.0->pytest-html==4.1.1->-r /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/tests/api/requirements.txt (line 3)) (3.0.4)
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_ex002_rejects_unsupported_priority_bug_001 ________________
+
+base_url = 'http://127.0.0.1:3102'
+
+    def test_ex002_rejects_unsupported_priority_bug_001(base_url):
+        response = requests.post(
+            f"{base_url}/api/todos",
+            json={"title": "EX002 - Prioridade invalida", "priority": "urgent"},
+            timeout=3,
+        )
+    
+>       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response [201]>.status_code
+
+tests/api/test_bug_001.py:11: AssertionError
+____________________ test_put_rejects_unsupported_priority _____________________
+
+base_url = 'http://127.0.0.1:3102'
+
+    def test_put_rejects_unsupported_priority(base_url):
+        created = requests.post(
+            f"{base_url}/api/todos",
+            json={"title": "Tarefa para editar"},
+            timeout=3,
+        )
+    
+        response = requests.put(
+            f"{base_url}/api/todos/{created.json()['id']}",
+            json={"priority": "urgent"},
+            timeout=3,
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200]>.status_code
+
+tests/api/test_bug_001.py:28: AssertionError
+- generated xml file: /Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/reports/api/junit.xml -
+- Generated html report: file:///Users/salomaovilaca/Documents/UEA/To%CC%81picos%20Especiais%20em%20Computac%CC%A7a%CC%83o%202/entrega-final/reports/api/report.html -
+=========================== short test summary info ============================
+FAILED tests/api/test_bug_001.py::test_ex002_rejects_unsupported_priority_bug_001
+FAILED tests/api/test_bug_001.py::test_put_rejects_unsupported_priority - ass...
+2 failed in 0.25s
+Traceback (most recent call last):
+  File "/Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/scripts/run-api-tests.py", line 20, in <module>
+    run(
+    ~~~^
+        str(PYTHON), "-m", "pytest", "tests/api", "-q",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"--html={ROOT / 'reports' / 'api' / 'report.html'}", "--self-contained-html",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"--junitxml={ROOT / 'reports' / 'api' / 'junit.xml'}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/scripts/run-api-tests.py", line 12, in run
+    subprocess.run(args, cwd=ROOT, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '('/Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/.venv/bin/python', '-m', 'pytest', 'tests/api', '-q', '--html=/Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/reports/api/report.html', '--self-contained-html', '--junitxml=/Users/salomaovilaca/Documents/UEA/Tópicos Especiais em Computação 2/entrega-final/reports/api/junit.xml')' returned non-zero exit status 1.
