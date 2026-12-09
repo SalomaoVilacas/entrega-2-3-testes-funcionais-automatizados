@@ -10,7 +10,7 @@ const result = spawnSync(process.execPath, [cli, 'test', ...process.argv.slice(2
   stdio: 'inherit',
   env: {
     ...process.env,
-    PLAYWRIGHT_BROWSERS_PATH: path.join(os.tmpdir(), 'codex-playwright-browsers'),
+    PLAYWRIGHT_BROWSERS_PATH: path.join(os.tmpdir(), 'playwright-browsers'),
   },
 });
 

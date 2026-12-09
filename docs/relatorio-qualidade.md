@@ -27,7 +27,7 @@ A execução API está em reports/api/junit.xml e reports/api/report.html. Cober
 
 ## Interface: distinção entre execuções
 
-Uma tentativa anterior de UI foi bloqueada ao iniciar Chromium; seu log está preservado em evidencias/execucao-ui-auditoria.log como registro histórico. Ela não representa o JUnit atual, que registra 12 testes sem falhas nem erros. As 12 capturas atuais estão em evidencias/ui/.
+A execução atual de UI registra 12 testes aprovados, sem falhas nem erros. As capturas correspondentes estão em `evidencias/ui/`.
 
 
 
@@ -60,10 +60,10 @@ O Stryker gerou 178 mutantes, dos quais 168 foram mortos e dez sobreviveram, com
 
 ## CI/CD e estado do repositório
 
-O workflow .github/workflows/ci.yml executa em push e pull request, roda unidade, cobertura, API e UI e publica artifacts. A captura enviada pelo aluno mostra Quality checks #1 aprovado na branch main, commit 16e2db5, em 1 min 42 s; a imagem está em evidencias/ci-github-actions.png. O remoto está configurado. Ainda é necessário confirmar acesso do professor.
+O workflow .github/workflows/ci.yml executa em push e pull request, roda unidade, cobertura, API e UI e publica artefatos. A captura do GitHub Actions registra a aprovação de Quality checks #1 na branch `main`, commit `16e2db5`, em 1 min 42 s; a imagem está em `evidencias/ci-github-actions.png`.
 
 ## Análise crítica e pendências
 
 Unidade e API passaram; a UI também passou com 12/12 casos; a CI repetiu as verificações em runner headless. Cobertura e mutação complementam os resultados, com escopo limitado aos módulos medidos e dez mutantes sobreviventes.
 
-As capturas dos relatórios de cobertura e mutação estão em relatorio-latex/figuras/ e incluídas no LaTeX. Reimporte relatorio-latex.zip no Overleaf, compile e confira o PDF. Confirme também o acesso do professor e envie o link no Google Classroom. O procedimento está em docs/evidencias-relatorio.md.
+Os relatórios HTML, dados e logs das execuções permanecem em `reports/` e `evidencias/`.

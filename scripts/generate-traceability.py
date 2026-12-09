@@ -158,8 +158,5 @@ end = content.index(end_marker)
 content = content[:start] + "\n\n" + table + "\n\n" + content[end:]
 readme.write_text(content, encoding="utf-8")
 
-latex = ROOT / "relatorio-latex" / "apendices" / "apendice_rastreabilidade_e_evidencias.tex"
-latex.parent.mkdir(parents=True, exist_ok=True)
-latex.write_text(latex_table(), encoding="utf-8")
 
 print(f"Matriz gerada com {len(rows)} testes ({len(ui_tests)} UI, {len(api_tests)} API, {len(unit_tests)} unidade).")

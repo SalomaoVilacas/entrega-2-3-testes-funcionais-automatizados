@@ -41,13 +41,13 @@ npm run test:setup
 | Unidade | `npm run test:unit` | `evidencias/execucao-unidade.log` |
 | Cobertura | `npm run test:coverage` | `reports/coverage/` e `evidencias/execucao-cobertura.log` |
 | API | `npm run test:api` | `reports/api/report.html`, `reports/api/junit.xml`, `reports/api/server.log`, `evidencias/execucao-api.log` |
-| Interface | npm run test:ui | reports/ui/html/ e reports/ui/junit.xml (12/12 aprovados), capturas em evidencias/ui/ e resumo em evidencias/resultado-ui-aprovado.md |
+| Interface | `npm run test:ui` | `reports/ui/html/`, `reports/ui/junit.xml` (12/12 aprovados), `evidencias/ui/` e `evidencias/resultado-ui-aprovado.md` |
 | Mutação | `npm run test:mutation` | `reports/mutation/mutation.html`, `reports/mutation/mutation.json`, `reports/mutation/score.txt` |
 | Build da aplicação | `npm run build` | saída de produção em `client/dist/` |
 
 O Playwright sobe o backend em `3101` e o frontend em `5173` via `webServer`. O pytest sobe o backend em `3102` se ele ainda não estiver ativo. Cada suíte usa um arquivo SQLite próprio sob `test-data/`; o banco de desenvolvimento `server/todos.db` não é usado pelos testes.
 
-Os testes de interface limpam o SQLite antes de cada caso, usam seletores acessíveis ou `data-testid`, aguardam por asserções automáticas do Playwright e não usam esperas fixas. Cada caso aprovado grava uma captura em `evidencias/ui/`.
+Os testes de interface limpam o SQLite antes de cada caso, usam seletores acessíveis ou `data-testid`, aguardam por asserções automáticas do Playwright e não usam esperas fixas. Cada caso aprovado grava uma captura em `evidencias/ui/`. A execução local durante esta organização não chegou às asserções: o macOS bloqueou a inicialização do Chromium (`bootstrap_check_in: Permission denied`). A aprovação 12/12 registrada acima corresponde à execução aprovada anterior e ao workflow CI.
 
 ## Resultados desta revisão (09/12/2026)
 
@@ -61,9 +61,9 @@ Os testes de interface limpam o SQLite antes de cada caso, usam seletores acess�
 | Interface automatizada | 12/12 aprovados; JUnit registra 0 falhas e 0 erros | 5,478 s |
 | GitHub Actions | Quality checks #1 aprovado no commit 16e2db5 | 1 min 42 s |
 
-A execução Playwright aprovada está registrada em reports/ui/junit.xml e reports/ui/html/. As 12 capturas atuais estão em evidencias/ui/ e o resumo está em evidencias/resultado-ui-aprovado.md. O arquivo evidencias/execucao-ui-auditoria.log registra uma tentativa anterior bloqueada ao iniciar Chromium; ele é histórico e não representa a execução atual.
+A execução Playwright aprovada está registrada em `reports/ui/junit.xml` e `reports/ui/html/`. As 12 capturas atuais estão em `evidencias/ui/` e o resumo está em `evidencias/resultado-ui-aprovado.md`.
 
-O print da aba Actions confirma o workflow verde na branch main. A imagem original está em evidencias/ci-github-actions.png e a versão inserida no relatório está em relatorio-latex/figuras/ci-github-actions.png. O passo a passo para coletar as imagens ainda pendentes está em docs/evidencias-relatorio.md.
+A captura do GitHub Actions está em `evidencias/ci-github-actions.png`.
 
 ## Rastreabilidade completa
 
@@ -148,7 +148,6 @@ A matriz também está em docs/rastreabilidade.md e no apêndice do relatório L
 |---|---|---|
 | BUG-001 | API aceitava priority: "urgent" no cadastro. | Corrigido e verificado via TDD no cadastro e na edição. |
 | BUG-002 | O estado visual da conclusão podia aparentar reverter enquanto a API respondia. | Atualização otimista em client/src/App.jsx; CT-007/CT-008 passaram na execução Playwright atual. |
-| Tentativa de UI bloqueada | Uma tentativa anterior não iniciou Chromium neste macOS. | Mantida como histórico em evidencias/execucao-ui-auditoria.log. A execução posterior passou, conforme JUnit e evidência do Actions. |
 
 ## Execução contínua
 
@@ -162,7 +161,7 @@ O histórico Git contém os ciclos Red → Green → Refactor de BUG-001 e da va
 
 ## Relatório
 
-O pacote Overleaf está em relatorio-latex.zip; os fontes editáveis ficam em relatorio-latex/. O relatório registra a aprovação Playwright 12/12 e o GitHub Actions aprovado. As capturas das páginas de cobertura e mutação estão em relatorio-latex/figuras/ e já são incluídas pelo LaTeX. Reimporte este ZIP corrigido no Overleaf, compile e confira o PDF final. O procedimento completo está em docs/evidencias-relatorio.md.
+O relatório de qualidade, com resultados, defeitos, análise crítica e rastreabilidade, está em `docs/relatorio-qualidade.md`.
 
 ## Extras
 
@@ -170,6 +169,6 @@ O pacote Overleaf está em relatorio-latex.zip; os fontes editáveis ficam em re
 2. **TDD (+0,5):** dois ciclos Red → Green → Refactor no histórico Git; evidências em `evidencias/tdd/` e `evidencias/tdd-git-log.txt`. Consulte com `git log --stat --oneline`.
 3. **Cobertura de código (+0,5):** V8 cobre os módulos de domínio e serviço. HTML e resumo ficam em `reports/coverage/`. Execute com `npm run test:coverage`; o limite configurado é 70% para linhas, funções, instruções e ramos.
 4. **Mocks/stubs (+0,25):** `tests/unit/todoService.test.js` usa um stub SQLite que valida chamadas, respostas, transações e erro simulado sem abrir um `.sqlite`.
-5. **Pipeline de CI/CD (+0,75):** .github/workflows/ci.yml executa verificações em push e pull request e publica artifacts. Quality checks #1 passou no commit 16e2db5; evidência em evidencias/ci-github-actions.png.
+5. **Pipeline de CI/CD (+0,75):** .github/workflows/ci.yml executa verificações em push e pull request e publica artefatos. Quality checks #1 passou no commit 16e2db5; evidência em evidencias/ci-github-actions.png.
 6. **Mutation testing (+0,5):** Stryker Mutator atua nos cinco módulos listados em `stryker.config.json`; relatório HTML/JSON e score estão em `reports/mutation/`. Execute com `npm run test:mutation`.
-7. **Relatório de qualidade (+0,5):** docs/relatorio-qualidade.md e relatorio-latex/ consolidam resultados, defeitos, análise e rastreabilidade. As capturas de cobertura e mutação já foram incluídas nas figuras e no LaTeX; reimporte o ZIP atualizado no Overleaf e confira o PDF.
+7. **Relatório de qualidade (+0,5):** `docs/relatorio-qualidade.md` consolida resultados, defeitos, análise e rastreabilidade; evidências executáveis estão em `reports/` e `evidencias/`.

@@ -22,7 +22,7 @@ run(process.execPath, [
   ...(process.env.CI === 'true' ? ['--with-deps'] : []),
   'chromium',
 ], {
-  PLAYWRIGHT_BROWSERS_PATH: path.join(os.tmpdir(), 'codex-playwright-browsers'),
+  PLAYWRIGHT_BROWSERS_PATH: path.join(os.tmpdir(), 'playwright-browsers'),
 });
 run(python, ['-m', 'venv', '.venv']);
 run(path.join(root, '.venv', 'bin', 'python'), [

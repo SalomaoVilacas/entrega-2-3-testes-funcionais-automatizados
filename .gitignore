@@ -1,12 +1,4 @@
-node_modules/
-client/dist/
-server/todos.db
-server/todos.db-shm
-server/todos.db-wal
-*.log
-.DS_Store
-
-# Test tooling and generated local data
+# Build output, local databases, and temporary test data
 .idea/
 .venv/
 __pycache__/
@@ -22,3 +14,7 @@ reports/ui/test-output/
 # Execution logs are evidence and are retained with the reports.
 !evidencias/**/*.log
 !reports/**/*.log
+
+# Caches temporários do navegador de testes
+playwright-browsers/
+.cache/ms-playwright/
