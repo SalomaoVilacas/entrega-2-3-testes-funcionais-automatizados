@@ -1,10 +1,13 @@
-99d54c1 fix: flatten report archive for direct Overleaf upload
+971799c [Documentação] atualizar histórico TDD após ajuste do pacote Overleaf
+ evidencias/tdd-git-log.txt | 6 ++++++
+ 1 file changed, 6 insertions(+)
+e7f47bd [Correção] preparar pacote do relatório para envio ao Overleaf
  relatorio-latex.zip | Bin 151993 -> 151001 bytes
  1 file changed, 0 insertions(+), 0 deletions(-)
-8ad1c5d docs: refresh committed TDD history snapshot
+643f32a [Documentação] atualizar registro do histórico TDD
  evidencias/tdd-git-log.txt | 18 ++++++++++++++++++
  1 file changed, 18 insertions(+)
-48dfade fix: validate Overleaf report compilation and layout
+8f47839 [Correção] validar compilação e diagramação do relatório Overleaf
  README.md                                          |   2 +-
  evidencias/compilacao-latex.log                    | 539 +++++++++++++++++++++
  relatorio-latex.zip                                | Bin 151915 -> 151993 bytes
@@ -19,10 +22,10 @@
  relatorio-latex/secoes/08_analise_discussao.tex    |   2 +-
  scripts/generate-traceability.py                   |   6 +-
  13 files changed, 625 insertions(+), 82 deletions(-)
-8112f97 docs: preserve TDD git history evidence
+4414d9e [Documentação] registrar evidências do histórico TDD
  evidencias/tdd-git-log.txt | 229 +++++++++++++++++++++++++++++++++++++++++++++
  1 file changed, 229 insertions(+)
-a4cd8a8 feat: complete automated testing delivery and reports
+698a37a [Entrega] concluir testes automatizados e relatórios
  .github/workflows/ci.yml                           |   53 +
  .gitignore                                         |    1 +
  README.md                                          |  239 +++--
@@ -146,7 +149,7 @@ a4cd8a8 feat: complete automated testing delivery and reports
  tests/ui/fixtures.ts                               |   28 +
  tests/ui/todo-flows.spec.ts                        |  181 ++++
  122 files changed, 8741 insertions(+), 99 deletions(-)
-9e36347 refactor: extrair constantes e melhorar legibilidade do modulo de validacao
+c0fb514 [Refatoração] extrair constantes e simplificar validação do domínio
  evidencias/tdd/refactor-validation.log |  34 ++++++++
  server/domain/todoConstants.cjs        |  11 +++
  server/domain/todoFiltering.cjs        |  24 ++++++
@@ -160,35 +163,35 @@ a4cd8a8 feat: complete automated testing delivery and reports
  tests/unit/todoService.test.js         | 149 +++++++++++++++++++++++++++++++++
  tests/unit/todoValidation.test.js      |  58 ++++++++++++-
  12 files changed, 504 insertions(+), 166 deletions(-)
-9d03498 feat(green): implementar sanitizacao e regra de limite no servico de tarefas
+f49390a [Correção] ciclo verde: sanitizar entradas e validar limites no serviço
  evidencias/tdd/green-validation-limits.log | 19 +++++++
  server/routes/todos.js                     | 32 +++++------
  server/services/todoService.cjs            | 90 ++++++++++++++++++++++++++++++
  3 files changed, 122 insertions(+), 19 deletions(-)
-9248dab test(red): adicionar teste falhando para sanitizacao de titulo/categoria e validacao de limite
+52db9c6 [Teste] ciclo vermelho: sanitizar título e categoria e verificar limites
  evidencias/tdd/red-validation-limits.log | 116 +++++++++++++++++++++++++++++++
  tests/api/test_validation_limits.py      |  63 +++++++++++++++++
  2 files changed, 179 insertions(+)
-a41d6e8 refactor: centralizar validacao de dominio de tarefas em modulo dedicado
+e60fce3 [Refatoração] centralizar validação do domínio de tarefas
  evidencias/tdd/refactor-bug001.log | 34 ++++++++++++++++++++++++++++++++++
  server/domain/todoValidation.cjs   |  7 +++++++
  server/routes/todos.js             | 10 +++-------
  tests/unit/todoValidation.test.js  | 20 ++++++++++++++++++++
  vitest.config.mjs                  | 15 +++++++++++++++
  5 files changed, 79 insertions(+), 7 deletions(-)
-a65fd90 feat(green): validar priority permitida (low, medium, high) na criacao e edicao
+21efd12 [Correção] ciclo verde: validar prioridades permitidas na criação e edição
  evidencias/tdd/green-bug001.log | 19 +++++++++++++++++++
  server/routes/todos.js          | 12 ++++++++++++
  2 files changed, 31 insertions(+)
-d650384 test(red): adicionar teste falhando para rejeitar priority invalida (BUG-001)
+f54d059 [Teste] ciclo vermelho: rejeitar prioridade inválida (BUG-001)
  evidencias/tdd/red-bug001.log | 80 +++++++++++++++++++++++++++++++++++++++
  tests/api/conftest.py         | 87 +++++++++++++++++++++++++++++++++++++++++++
  tests/api/test_bug_001.py     | 29 +++++++++++++++
  3 files changed, 196 insertions(+)
-d5e8e91 chore: retain execution logs as test evidence
+2d128a0 [Preparação] registrar saídas de execução como evidência
  .gitignore | 4 ++++
  1 file changed, 4 insertions(+)
-9f7b8b3 chore: configure isolated test runtimes
+f4e7608 [Preparação] configurar ambientes isolados de teste
  package-lock.json          | 6748 +++++++++++++++++++++++++++++++++++---------
  package.json               |   23 +-
  scripts/run-api-tests.py   |   24 +
@@ -197,7 +200,7 @@ d5e8e91 chore: retain execution logs as test evidence
  server/index.js            |   21 +-
  tests/api/requirements.txt |    3 +
  7 files changed, 5498 insertions(+), 1345 deletions(-)
-74ad263 chore: import Todo List app and Entrega 1 artifacts
+ec99e80 [Preparação] importar aplicação Todo List e artefatos da Entrega 1
  .gitignore                                         |   19 +
  DEVELOPMENT.md                                     |  448 +++
  README.md                                          |   99 +
