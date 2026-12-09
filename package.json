@@ -1,5 +1,24 @@
 {
-  "name": "todo-app",
+  "name": "todo-app-qa",
   "private": true,
-  "workspaces": ["client", "server"]
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "test:setup": "node scripts/setup-tests.mjs",
+    "test:unit": "vitest run --config vitest.config.mjs",
+    "test:coverage": "vitest run --config vitest.config.mjs --coverage",
+    "test:mutation": "stryker run",
+    "test:api": "python3 scripts/run-api-tests.py",
+    "test:ui": "playwright test",
+    "build": "npm run build --workspace=client"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "vitest": "5.1.2"
+  }
 }
