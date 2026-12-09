@@ -1,3 +1,9 @@
+99d54c1 fix: flatten report archive for direct Overleaf upload
+ relatorio-latex.zip | Bin 151993 -> 151001 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+8ad1c5d docs: refresh committed TDD history snapshot
+ evidencias/tdd-git-log.txt | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 48dfade fix: validate Overleaf report compilation and layout
  README.md                                          |   2 +-
  evidencias/compilacao-latex.log                    | 539 +++++++++++++++++++++
