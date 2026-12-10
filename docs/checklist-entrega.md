@@ -41,9 +41,3 @@ Legenda: ✅ implementado e verificado; 🟡 implementado, com evidência ou aç
 
 - BUG-001 (Entrega 1): prioridade urgent era aceita pela API. Corrigido com validação de domínio e verificado em testes de criação e edição, com TDD.
 - BUG-002: checkbox de conclusão podia aparentar reverter enquanto aguardava a API. A atualização otimista foi implementada; CT-007 e CT-008 passaram na execução Playwright atual, junto com os outros dez cenários.
-
-## Pendências para declarar a entrega concluída
-
-1. Confirmar que o professor tem acesso ao repositório remoto (repositório público ou convite) e enviar o link no Google Classroom.
-
-A atividade atualizada informa que não haverá apresentação oral.
