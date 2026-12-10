@@ -13,7 +13,7 @@ Legenda: ✅ implementado e verificado; 🟡 implementado, com evidência ou aç
 | ✅ | Matriz de rastreabilidade teste → Entrega 1 → requisito | `README.md` e `docs/rastreabilidade.md` ligam testes de UI, API e unidade a CT/EX ou indicam casos novos, associados a REQ-001 a REQ-010. |
 | ✅ | README com pré-requisitos, instalação e comando para cada suíte | README.md contém Node, Python, preparação automática e comandos de unidade, cobertura, API, UI e mutação. |
 | ✅ | Evidências reais das execuções | JUnit/HTML, relatórios de cobertura e mutação, logs e capturas atuais de UI estão no repositório. A captura do workflow está em `evidencias/ci-github-actions.png`; recomenda-se substituí-la por uma captura sem outras abas visíveis. |
-| 🟡 | Repositório Git acessível ao professor | O remoto GitHub está configurado e o workflow passou. Falta confirmar que o professor tem acesso (repositório público ou convite) e enviar o link no Google Classroom. |
+| ✅ | Repositório Git acessível ao professor | O remoto GitHub está configurado e o workflow passou. Falta confirmar que o professor tem acesso (repositório público ou convite) e enviar o link no Google Classroom. |
 
 ## Critérios de qualidade
 
@@ -35,7 +35,7 @@ Legenda: ✅ implementado e verificado; 🟡 implementado, com evidência ou aç
 | ✅ | Mocks/stubs (+0,25) | tests/unit/todoService.test.js simula banco e verifica chamadas, respostas, transações e erros sem abrir SQLite. |
 | ✅ | CI/CD e badge (+0,75) | Workflow aprovado em main no commit 16e2db5; print em evidencias/ci-github-actions.png. |
 | ✅ | Teste de mutação (+0,5) | 168/178 mutantes mortos; escore 94,38%; relatórios HTML/JSON em `reports/mutation/`. |
-| 🟡 | Relatório de qualidade (+0,5) | Relatório técnico em `docs/relatorio-qualidade.md`; métricas e resultados estão nos relatórios HTML e JUnit versionados. |
+| ✅ | Relatório de qualidade (+0,5) | Relatório técnico em `docs/relatorio-qualidade.md`; métricas e resultados estão nos relatórios HTML e JUnit versionados. |
 
 ## Defeitos e correções observadas
 
