@@ -41,13 +41,13 @@ npm run test:setup
 | Unidade | `npm run test:unit` | `evidencias/execucao-unidade.log` |
 | Cobertura | `npm run test:coverage` | `reports/coverage/` e `evidencias/execucao-cobertura.log` |
 | API | `npm run test:api` | `reports/api/report.html`, `reports/api/junit.xml`, `reports/api/server.log`, `evidencias/execucao-api.log` |
-| Interface | `npm run test:ui` | `reports/ui/html/`, `reports/ui/junit.xml` (12/12 aprovados), `evidencias/ui/` e `evidencias/resultado-ui-aprovado.md` |
+| Interface | `npm run test:ui` | `reports/ui/html/`, `reports/ui/junit.xml`, capturas em `evidencias/ui/` e resumo histórico em `evidencias/resultado-ui-aprovado.md` |
 | Mutação | `npm run test:mutation` | `reports/mutation/mutation.html`, `reports/mutation/mutation.json`, `reports/mutation/score.txt` |
 | Build da aplicação | `npm run build` | saída de produção em `client/dist/` |
 
 O Playwright sobe o backend em `3101` e o frontend em `5173` via `webServer`. O pytest sobe o backend em `3102` se ele ainda não estiver ativo. Cada suíte usa um arquivo SQLite próprio sob `test-data/`; o banco de desenvolvimento `server/todos.db` não é usado pelos testes.
 
-Os testes de interface limpam o SQLite antes de cada caso, usam seletores acessíveis ou `data-testid`, aguardam por asserções automáticas do Playwright e não usam esperas fixas. Cada caso aprovado grava uma captura em `evidencias/ui/`. A execução local durante esta organização não chegou às asserções: o macOS bloqueou a inicialização do Chromium (`bootstrap_check_in: Permission denied`). A aprovação 12/12 registrada acima corresponde à execução aprovada anterior e ao workflow CI.
+Os testes de interface limpam o SQLite antes de cada caso, usam seletores acessíveis ou `data-testid`, aguardam por asserções automáticas do Playwright e não usam esperas fixas. Cada caso aprovado grava uma captura em `evidencias/ui/`. O log `evidencias/execucao-ui.log` registra uma tentativa anterior interrompida antes das asserções, quando o macOS bloqueou a inicialização do Chromium (`bootstrap_check_in: Permission denied`). A execução mais recente está aprovada: `reports/ui/junit.xml` registra 12/12 casos, sem falhas nem erros.
 
 ## Resultados desta revisão (09/12/2026)
 
@@ -58,7 +58,7 @@ Os testes de interface limpam o SQLite antes de cada caso, usam seletores acess�
 | Cobertura | 100% linhas/instruções/funções; 96,29% ramos | 0,098 s |
 | Mutação | 168/178 mutantes mortos; score 94,38%; 10 sobreviventes | 5 s |
 | Build | concluído com 40 módulos transformados | 0,192 s |
-| Interface automatizada | 12/12 aprovados; JUnit registra 0 falhas e 0 erros | 5,478 s |
+| Interface automatizada | 12/12 aprovados; 0 falhas e 0 erros no JUnit atual | conforme `reports/ui/junit.xml` |
 | GitHub Actions | Quality checks #1 aprovado no commit 16e2db5 | 1 min 42 s |
 
 A execução Playwright aprovada está registrada em `reports/ui/junit.xml` e `reports/ui/html/`. As 12 capturas atuais estão em `evidencias/ui/` e o resumo está em `evidencias/resultado-ui-aprovado.md`.

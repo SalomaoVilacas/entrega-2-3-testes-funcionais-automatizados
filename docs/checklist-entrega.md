@@ -8,7 +8,7 @@ Legenda: ✅ implementado e verificado; 🟡 implementado, com evidência ou aç
 
 | Estado | Pedido | Implementação e evidência |
 |---|---|---|
-| ✅ | Suíte de UI com pelo menos três fluxos críticos | 12 cenários Playwright em tests/ui/todo-flows.spec.ts, cobrindo CT-001, CT-003 e CT-005 a CT-015. JUnit atual: 12/12 aprovados, 0 falhas e 0 erros em reports/ui/junit.xml. HTML em reports/ui/html/ e capturas atuais em evidencias/ui/. |
+| ✅ | Suíte de UI com pelo menos três fluxos críticos | 12 cenários Playwright em tests/ui/todo-flows.spec.ts, cobrindo CT-001, CT-003 e CT-005 a CT-015. Execução aprovada atual: 12/12, sem falhas ou erros em reports/ui/junit.xml. evidencias/execucao-ui.log registra uma tentativa anterior interrompida. HTML em reports/ui/html/ e capturas atuais em evidencias/ui/. |
 | ✅ | API com pelo menos cinco operações, status, JSON e cenário de erro | 25/25 testes pytest/requests aprovados. GET, POST, PUT, DELETE e reordenação, com casos positivos, negativos e limites. Relatórios em reports/api/. |
 | ✅ | Matriz de rastreabilidade teste → Entrega 1 → requisito | README.md, docs/rastreabilidade.md e documentação de rastreabilidade ligam testes UI, API e unidade a CT/EX ou indicam casos novos, associados a REQ-001 a REQ-010. |
 | ✅ | README com pré-requisitos, instalação e comando para cada suíte | README.md contém Node, Python, preparação automática e comandos de unidade, cobertura, API, UI e mutação. |

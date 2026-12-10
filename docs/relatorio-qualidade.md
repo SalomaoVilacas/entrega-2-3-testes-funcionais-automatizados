@@ -9,7 +9,7 @@ Aluno: Salomão Augusto Vilaça Corrêa · 09/12/2026
 
 A automação cobre a aplicação Todo List da Entrega 1. Os testes de API e de UI usam arquivos SQLite isolados do banco de desenvolvimento e limpam o estado antes de cada caso. Os testes unitários exercitam funções de domínio e o serviço com um stub de banco, sem abrir arquivo SQLite.
 
-Ambiente registrado: macOS, Node.js 22, Vitest 5.1.2, pytest 8.4.2, requests 2.32.5 e Playwright 1.65.2. A execução Playwright mais recente, realizada pelo aluno, registra 12 casos aprovados no JUnit. O GitHub Actions também concluiu com sucesso em runner headless.
+Ambiente registrado: macOS, Node.js 22, Vitest 5.1.2, pytest 8.4.2, requests 2.32.5 e Playwright 1.65.2. A execução Playwright atual registra 12 casos aprovados. Uma tentativa anterior foi interrompida na inicialização do Chromium, antes das asserções; seu log está identificado como histórico. O GitHub Actions também concluiu com sucesso em runner headless.
 
 ## Resultados
 
@@ -20,14 +20,14 @@ Ambiente registrado: macOS, Node.js 22, Vitest 5.1.2, pytest 8.4.2, requests 2.3
 | Cobertura | 100% linhas, instruções e funções; 96,29% ramos | 0,098 s |
 | Mutation testing | 168/178 mortos; 10 sobreviventes; score 94,38%; nenhum timeout ou erro | 5 s |
 | Build | build Vite concluído; 40 módulos transformados | 0,192 s |
-| UI automatizada | 12/12 aprovados; 0 falhas e 0 erros no JUnit | 5,478 s |
+| UI automatizada | 12/12 aprovados, sem falhas ou erros; uma tentativa anterior foi bloqueada antes das asserções | 5,963 s na execução aprovada |
 | GitHub Actions | Quality checks #1, commit 16e2db5, aprovado | 1 min 42 s |
 
-A execução API está em reports/api/junit.xml e reports/api/report.html. Cobertura e mutação estão em reports/coverage/ e reports/mutation/. O resultado atual de UI está em reports/ui/junit.xml, reports/ui/html/, evidencias/ui/ e evidencias/resultado-ui-aprovado.md. O print do CI está em evidencias/ci-github-actions.png.
+A execução API está em reports/api/junit.xml e reports/api/report.html. Cobertura e mutação estão em reports/coverage/ e reports/mutation/. A execução aprovada atual está em `reports/ui/junit.xml` e `reports/ui/html/`, com capturas em `evidencias/ui/`. O log histórico `evidencias/execucao-ui.log` registra uma tentativa anterior interrompida; não é evidência de aprovação. O print do CI está em evidencias/ci-github-actions.png.
 
 ## Interface: distinção entre execuções
 
-A execução atual de UI registra 12 testes aprovados, sem falhas nem erros. As capturas correspondentes estão em `evidencias/ui/`.
+A execução atual passou 12/12 casos. O log `evidencias/execucao-ui.log` refere-se a uma tentativa anterior bloqueada antes das asserções; não representa o resultado atual.
 
 
 
@@ -64,6 +64,6 @@ O workflow .github/workflows/ci.yml executa em push e pull request, roda unidade
 
 ## Análise crítica e pendências
 
-Unidade e API passaram; a UI também passou com 12/12 casos; a CI repetiu as verificações em runner headless. Cobertura e mutação complementam os resultados, com escopo limitado aos módulos medidos e dez mutantes sobreviventes.
+Unidade, API e UI passaram. A tentativa antiga da UI foi bloqueada antes das asserções por permissão do macOS; a execução atual passou 12/12. Cobertura e mutação complementam os resultados, com escopo limitado aos módulos medidos e dez mutantes sobreviventes.
 
 Os relatórios HTML, dados e logs das execuções permanecem em `reports/` e `evidencias/`.

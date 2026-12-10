@@ -1,4 +1,4 @@
-Validação visual manual posterior à correção de conclusão
+Validação visual manual dos fluxos da aplicação
 Data: 09/12/2026
 Ambiente: Todo List em http://127.0.0.1:5173, frontend Vite e backend de teste com SQLite separado.
 
@@ -17,4 +17,4 @@ Esta inspeção foi feita no navegador após atualizar o checkbox de forma otimi
 - CT-014: terceira tarefa arrastada para a primeira posição; nova ordem preservada após recarga.
 - CT-015: título e prioridade atualizados; ID original preservado e alterações presentes após recarga.
 
-As tarefas criadas para a inspeção foram removidas ao final. A tentativa Playwright executada nesta mesma auditoria está documentada separadamente em evidencias/execucao-ui-auditoria.log e reports/ui/junit.xml; ela descobriu 12 testes, mas o macOS encerrou Chromium antes da primeira página e das asserções.
+As tarefas criadas para a inspeção foram removidas ao final. Os resultados automatizados estão registrados separadamente em `reports/ui/junit.xml`.
