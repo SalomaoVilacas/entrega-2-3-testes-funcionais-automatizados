@@ -1,6 +1,6 @@
-Resumo do Mutation Testing (Stryker)
+Resumo do teste de mutação (Stryker)
 Mutantes mortos: 168/178
-Score de mutantes mortos: 94.38%
+Escore de mutantes mortos: 94.38%
 Sobreviventes: 10
 Sem cobertura: 0
 Timeouts: 0

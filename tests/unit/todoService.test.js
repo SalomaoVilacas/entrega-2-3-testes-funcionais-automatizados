@@ -63,8 +63,8 @@ function makeDatabaseStub(initialTodos = []) {
   return { db, calls, todos };
 }
 
-describe('createTodoService with a SQLite stub', () => {
-  it('creates a normalized todo using simulated defaults and reads it back', () => {
+describe('createTodoService com stub SQLite', () => {
+  it('cria uma tarefa normalizada com valores padrão simulados e consulta o resultado', () => {
     const { db, calls } = makeDatabaseStub();
     const service = createTodoService(db);
 
@@ -81,7 +81,7 @@ describe('createTodoService with a SQLite stub', () => {
     expect(calls.map((call) => call.method)).toEqual(['get', 'run', 'get']);
   });
 
-  it('does not touch the database when validation rejects a payload', () => {
+  it('não acessa o banco quando a validação rejeita o conteúdo enviado', () => {
     const db = { prepare: vi.fn() };
     const service = createTodoService(db);
 
@@ -89,7 +89,7 @@ describe('createTodoService with a SQLite stub', () => {
     expect(db.prepare).not.toHaveBeenCalled();
   });
 
-  it('passes all search and filter values as SQL parameters', () => {
+  it('envia os valores de busca e filtro como parâmetros SQL', () => {
     const { db, calls } = makeDatabaseStub();
     createTodoService(db).list({ category: 'Faculdade', priority: 'high', search: 'Projeto' });
 
@@ -99,7 +99,7 @@ describe('createTodoService with a SQLite stub', () => {
     });
   });
 
-  it('updates existing fields and preserves omitted values', () => {
+  it('atualiza campos existentes e preserva os valores omitidos', () => {
     const original = {
       id: 4, title: 'Antes', category: 'Pessoal', priority: 'low', completed: 0,
       sort_order: 2, created_at: '2026-12-09 00:00:00',
@@ -112,7 +112,7 @@ describe('createTodoService with a SQLite stub', () => {
     });
   });
 
-  it('returns null for an update or deletion of a missing ID', () => {
+  it('retorna nulo ao atualizar ou excluir um ID inexistente', () => {
     const { db, calls } = makeDatabaseStub();
     const service = createTodoService(db);
 
@@ -121,7 +121,7 @@ describe('createTodoService with a SQLite stub', () => {
     expect(calls.filter((call) => call.method === 'run')).toHaveLength(0);
   });
 
-  it('deletes a present todo and reports success', () => {
+  it('exclui uma tarefa existente e informa sucesso', () => {
     const { db, todos } = makeDatabaseStub([{
       id: 2, title: 'Remover', category: '', priority: 'medium', completed: 0, sort_order: 1,
     }]);
@@ -130,7 +130,7 @@ describe('createTodoService with a SQLite stub', () => {
     expect(todos.has(2)).toBe(false);
   });
 
-  it('reorders IDs in a transaction and propagates database failures', () => {
+  it('reordena IDs em uma transação e propaga falhas do banco', () => {
     const { db, calls, todos } = makeDatabaseStub([
       { id: 1, title: 'A', category: '', priority: 'medium', completed: 0, sort_order: 1 },
       { id: 2, title: 'B', category: '', priority: 'medium', completed: 0, sort_order: 2 },

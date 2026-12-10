@@ -150,7 +150,7 @@ test('CT-013 retorna lista vazia quando os filtros combinados não coincidem', a
   await expect(page.getByText('No todos yet. Add one above!', { exact: true })).toBeVisible();
 });
 
-test('CT-014 reordena tarefas e preserva a ordem após reload', async ({ page }) => {
+test('CT-014 reordena tarefas e preserva a ordem após recarregar a página', async ({ page }) => {
   await page.goto('/');
   await addTask(page, { title: 'CT014 - Primeira' });
   await addTask(page, { title: 'CT014 - Segunda' });
@@ -166,7 +166,7 @@ test('CT-014 reordena tarefas e preserva a ordem após reload', async ({ page })
   ]);
 });
 
-test('CT-015 persiste edição de título e prioridade após reload', async ({ page }) => {
+test('CT-015 persiste edição de título e prioridade após recarregar a página', async ({ page }) => {
   await page.goto('/');
   const title = 'CT015 - Estado inicial';
   await addTask(page, { title, category: 'Pessoal', priority: 'medium' });

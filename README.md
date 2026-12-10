@@ -53,11 +53,11 @@ Os testes de interface limpam o SQLite antes de cada caso, usam seletores acess�
 
 | Suíte/verificação | Resultado observado | Tempo |
 |---|---|---:|
-| Unidade | 29/29 aprovados em 4 arquivos | 0,088 s |
-| API | 25/25 aprovados; GET, POST, PUT, DELETE e reordenação | 0,41 s |
-| Cobertura | 100% linhas/instruções/funções; 96,29% ramos | 0,098 s |
-| Mutação | 168/178 mutantes mortos; score 94,38%; 10 sobreviventes | 5 s |
-| Build | concluído com 40 módulos transformados | 0,192 s |
+| Unidade | 29/29 aprovados em 4 arquivos | 0,119 s |
+| API | 25/25 aprovados; GET, POST, PUT, DELETE e reordenação | 0,18 s |
+| Cobertura | 100% linhas/instruções/funções; 96,29% ramos | 0,173 s |
+| Mutação | 168/178 mutantes mortos; escore 94,38%; 10 sobreviventes | 6 s |
+| Build | concluído com 40 módulos transformados | 0,290 s |
 | Interface automatizada | 12/12 aprovados; 0 falhas e 0 erros no JUnit atual | conforme `reports/ui/junit.xml` |
 | GitHub Actions | Quality checks #1 aprovado no commit 16e2db5 | 1 min 42 s |
 
@@ -81,8 +81,8 @@ A captura do GitHub Actions está em `evidencias/ci-github-actions.png`.
 | `UI-008` | `tests/ui/todo-flows.spec.ts` | CT-011 pesquisa título por trecho e oculta os demais | CT-011 | REQ-007 |
 | `UI-009` | `tests/ui/todo-flows.spec.ts` | CT-012 aplica filtros simultâneos de categoria e prioridade | CT-012 | REQ-008 |
 | `UI-010` | `tests/ui/todo-flows.spec.ts` | CT-013 retorna lista vazia quando filtros não coincidem | CT-013 | REQ-008 |
-| `UI-011` | `tests/ui/todo-flows.spec.ts` | CT-014 reordena tarefas e preserva ordem após reload | CT-014 | REQ-009, REQ-010 |
-| `UI-012` | `tests/ui/todo-flows.spec.ts` | CT-015 persiste edição de título e prioridade após reload | CT-015 | REQ-002, REQ-006, REQ-010 |
+| `UI-011` | `tests/ui/todo-flows.spec.ts` | CT-014 reordena tarefas e preserva ordem após recarregar a página | CT-014 | REQ-009, REQ-010 |
+| `UI-012` | `tests/ui/todo-flows.spec.ts` | CT-015 persiste edição de título e prioridade após recarregar a página | CT-015 | REQ-002, REQ-006, REQ-010 |
 | `API-001` | `tests/api/test_todos_api.py` | test_api_001_get_lists_json_todos | Novo | REQ-010 |
 | `API-002` | `tests/api/test_todos_api.py` | test_ct002_post_uses_documented_defaults | CT-002 | REQ-001, REQ-006, REQ-010 |
 | `API-003` | `tests/api/test_todos_api.py` | test_ct003_rejects_empty_title | CT-003 | REQ-001 |
@@ -140,7 +140,7 @@ A captura do GitHub Actions está em `evidencias/ci-github-actions.png`.
 
 <!-- TRACEABILITY_END -->
 
-A matriz também está em docs/rastreabilidade.md e no apêndice do relatório LaTeX. O passo a passo de evidências está em docs/evidencias-relatorio.md.
+A matriz também está em `docs/rastreabilidade.md`. Os relatórios e as capturas de execução estão nos diretórios `reports/` e `evidencias/`.
 
 ## Defeitos e limitações
 
@@ -170,5 +170,5 @@ O relatório de qualidade, com resultados, defeitos, análise crítica e rastrea
 3. **Cobertura de código (+0,5):** V8 cobre os módulos de domínio e serviço. HTML e resumo ficam em `reports/coverage/`. Execute com `npm run test:coverage`; o limite configurado é 70% para linhas, funções, instruções e ramos.
 4. **Mocks/stubs (+0,25):** `tests/unit/todoService.test.js` usa um stub SQLite que valida chamadas, respostas, transações e erro simulado sem abrir um `.sqlite`.
 5. **Pipeline de CI/CD (+0,75):** .github/workflows/ci.yml executa verificações em push e pull request e publica artefatos. Quality checks #1 passou no commit 16e2db5; evidência em evidencias/ci-github-actions.png.
-6. **Mutation testing (+0,5):** Stryker Mutator atua nos cinco módulos listados em `stryker.config.json`; relatório HTML/JSON e score estão em `reports/mutation/`. Execute com `npm run test:mutation`.
+6. **Teste de mutação (+0,5):** Stryker Mutator atua nos cinco módulos listados em `stryker.config.json`; relatórios HTML/JSON e escore estão em `reports/mutation/`. Execute com `npm run test:mutation`.
 7. **Relatório de qualidade (+0,5):** `docs/relatorio-qualidade.md` consolida resultados, defeitos, análise e rastreabilidade; evidências executáveis estão em `reports/` e `evidencias/`.

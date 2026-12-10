@@ -5,14 +5,14 @@ const require = createRequire(import.meta.url);
 const { buildTodoListQuery } = require('../../server/domain/todoFiltering.cjs');
 
 describe('buildTodoListQuery', () => {
-  it('returns the stable default ordering without filters', () => {
+  it('retorna a ordenação padrão estável sem filtros', () => {
     const query = buildTodoListQuery();
     expect(query.params).toEqual([]);
     expect(query.sql).toContain('ORDER BY sort_order ASC, created_at DESC');
     expect(query.sql).not.toContain('category = ?');
   });
 
-  it('combines category, priority, and partial title search with parameters', () => {
+  it('combina categoria, prioridade e busca parcial por título usando parâmetros', () => {
     expect(buildTodoListQuery({
       category: 'Faculdade',
       priority: 'high',
@@ -23,7 +23,7 @@ describe('buildTodoListQuery', () => {
     });
   });
 
-  it('keeps SQL metacharacters in user input bound as values', () => {
+  it('mantém metacaracteres SQL da entrada do usuário como valores parametrizados', () => {
     const query = buildTodoListQuery({ search: "%' OR 1=1 --" });
     expect(query.sql).not.toContain("%' OR 1=1");
     expect(query.params).toEqual(["%%' OR 1=1 --%"]);

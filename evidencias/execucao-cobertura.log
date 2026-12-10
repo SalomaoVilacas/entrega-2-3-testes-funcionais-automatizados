@@ -9,8 +9,8 @@
 
  Test Files  4 passed (4)
       Tests  29 passed (29)
-   Start at  12:27:40
-   Duration  98ms (worker 47%, import 28%, tests 14%, transform 11%)
+   Start at  20:32:53
+   Duration  173ms (import 36%, worker 30%, transform 22%, tests 12%)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------

@@ -5,15 +5,15 @@ const require = createRequire(import.meta.url);
 const { validateOrderedIds } = require('../../server/domain/todoOrdering.cjs');
 
 describe('validateOrderedIds', () => {
-  it('accepts an ordered sequence of positive integer IDs', () => {
+  it('aceita uma sequência ordenada de IDs inteiros positivos', () => {
     expect(validateOrderedIds([7, 2, 9])).toEqual([7, 2, 9]);
   });
 
-  it('accepts an empty sequence', () => {
+  it('aceita uma sequência vazia', () => {
     expect(validateOrderedIds([])).toEqual([]);
   });
 
-  it('rejects a missing array, non-integer IDs, and duplicate IDs', () => {
+  it('rejeita array ausente, IDs não inteiros e IDs duplicados', () => {
     expect(() => validateOrderedIds(undefined)).toThrow('orderedIds array is required');
     expect(() => validateOrderedIds([1, '2'])).toThrow('positive integer ids');
     expect(() => validateOrderedIds([1, 0])).toThrow('positive integer ids');

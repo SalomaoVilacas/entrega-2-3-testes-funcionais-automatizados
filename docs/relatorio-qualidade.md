@@ -15,20 +15,19 @@ Ambiente registrado: macOS, Node.js 22, Vitest 5.1.2, pytest 8.4.2, requests 2.3
 
 | Verificação | Resultado | Duração observada |
 |---|---|---:|
-| Unidade | 29/29 aprovados em quatro arquivos | 0,088 s |
-| API | 25/25 aprovados; cinco operações REST e cenários negativos | 0,41 s |
-| Cobertura | 100% linhas, instruções e funções; 96,29% ramos | 0,098 s |
-| Mutation testing | 168/178 mortos; 10 sobreviventes; score 94,38%; nenhum timeout ou erro | 5 s |
-| Build | build Vite concluído; 40 módulos transformados | 0,192 s |
+| Unidade | 29/29 aprovados em quatro arquivos | 0,119 s |
+| API | 25/25 aprovados; cinco operações REST e cenários negativos | 0,18 s |
+| Cobertura | 100% linhas, instruções e funções; 96,29% ramos | 0,173 s |
+| Teste de mutação | 168/178 mortos; 10 sobreviventes; escore 94,38%; nenhum timeout ou erro | 6 s |
+| Build | build Vite concluído; 40 módulos transformados | 0,290 s |
 | UI automatizada | 12/12 aprovados, sem falhas ou erros; uma tentativa anterior foi bloqueada antes das asserções | 5,963 s na execução aprovada |
 | GitHub Actions | Quality checks #1, commit 16e2db5, aprovado | 1 min 42 s |
 
-A execução API está em reports/api/junit.xml e reports/api/report.html. Cobertura e mutação estão em reports/coverage/ e reports/mutation/. A execução aprovada atual está em `reports/ui/junit.xml` e `reports/ui/html/`, com capturas em `evidencias/ui/`. O log histórico `evidencias/execucao-ui.log` registra uma tentativa anterior interrompida; não é evidência de aprovação. O print do CI está em evidencias/ci-github-actions.png.
+A execução API está em reports/api/junit.xml e reports/api/report.html. Cobertura e mutação estão em reports/coverage/ e reports/mutation/. A execução aprovada atual está em `reports/ui/junit.xml` e `reports/ui/html/`, com capturas em `evidencias/ui/`. O log histórico `evidencias/execucao-ui.log` registra uma tentativa anterior interrompida; não é evidência de aprovação. A captura do GitHub Actions está em `evidencias/ci-github-actions.png`.
 
-## Interface: distinção entre execuções
+## Execução da interface
 
-A execução atual passou 12/12 casos. O log `evidencias/execucao-ui.log` refere-se a uma tentativa anterior bloqueada antes das asserções; não representa o resultado atual.
-
+A execução atual passou 12/12 casos. O log `evidencias/execucao-ui.log` registra uma tentativa anterior bloqueada antes das asserções e não representa o resultado atual.
 
 
 ## Defeitos
@@ -42,9 +41,9 @@ A validação também aparou espaços nas entradas, rejeitou título vazio em at
 
 ## Rastreabilidade e isolamento
 
-A matriz integral relaciona 12 testes UI, 25 testes API e 29 testes unitários aos CT-001 a CT-015, EX-001 a EX-003 e REQ-001 a REQ-010. Testes que ampliam a Entrega 1 estão marcados como novos. A matriz está no README.md, em docs/rastreabilidade.md e no apêndice do relatório LaTeX.
+A matriz integral relaciona 12 testes UI, 25 testes API e 29 testes unitários aos CT-001 a CT-015, EX-001 a EX-003 e REQ-001 a REQ-010. Testes que ampliam a Entrega 1 estão marcados como novos. A matriz está no `README.md` e em `docs/rastreabilidade.md`.
 
-Os casos de UI e API reiniciam seu banco SQLite antes de cada teste; nenhum usa server/todos.db. A suíte de UI usa locators por papel acessível, placeholder, texto e data-testid, faz asserções explícitas e não contém waitForTimeout. API cobre listagem, criação, atualização, exclusão e reordenação, com status HTTP, formato JSON, persistência, erros e limites.
+Os casos de UI e API reiniciam seu banco SQLite antes de cada teste; nenhum usa server/todos.db. A suíte de UI usa seletores por papel acessível, texto de placeholder, texto visível e `data-testid`, faz asserções explícitas e não contém esperas fixas. A API cobre listagem, criação, atualização, exclusão e reordenação, com status HTTP, formato JSON, persistência, erros e limites.
 
 ## Unidade, dublês e TDD
 
@@ -56,7 +55,7 @@ O histórico da branch main registra dois ciclos Red → Green → Refactor: a c
 
 Nos cinco módulos medidos, a cobertura V8 foi de 83/83 linhas, 87/87 instruções, 20/20 funções e 52/54 ramos. Linhas, instruções, funções e ramos excedem o limiar configurado de 70%.
 
-O Stryker gerou 178 mutantes, dos quais 168 foram mortos e dez sobreviveram, com score de 94,38%. Não houve mutantes sem cobertura, timeout ou erro. Os sobreviventes devem ser classificados: alguns podem ser equivalentes, enquanto outros sugerem asserções adicionais. A pontuação não mede cobertura funcional completa.
+O Stryker gerou 178 mutantes, dos quais 168 foram mortos e dez sobreviveram, com escore de 94,38%. Não houve mutantes sem cobertura, timeout ou erro. Os sobreviventes devem ser classificados: alguns podem ser equivalentes, enquanto outros sugerem asserções adicionais. A pontuação não mede cobertura funcional completa.
 
 ## CI/CD e estado do repositório
 
@@ -64,6 +63,6 @@ O workflow .github/workflows/ci.yml executa em push e pull request, roda unidade
 
 ## Análise crítica e pendências
 
-Unidade, API e UI passaram. A tentativa antiga da UI foi bloqueada antes das asserções por permissão do macOS; a execução atual passou 12/12. Cobertura e mutação complementam os resultados, com escopo limitado aos módulos medidos e dez mutantes sobreviventes.
+Unidade, API e UI passaram. A tentativa anterior de UI foi bloqueada antes das asserções por uma restrição de inicialização do Chromium no macOS; a execução atual passou 12/12. Cobertura e mutação complementam os resultados, com escopo limitado aos módulos medidos e dez mutantes sobreviventes.
 
 Os relatórios HTML, dados e logs das execuções permanecem em `reports/` e `evidencias/`.

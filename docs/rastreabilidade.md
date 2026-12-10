@@ -14,8 +14,8 @@ A matriz liga cada teste automatizado às referências manuais da Entrega 1 e ao
 | `UI-008` | `tests/ui/todo-flows.spec.ts` | CT-011 pesquisa título por trecho e oculta os demais | CT-011 | REQ-007 |
 | `UI-009` | `tests/ui/todo-flows.spec.ts` | CT-012 aplica filtros simultâneos de categoria e prioridade | CT-012 | REQ-008 |
 | `UI-010` | `tests/ui/todo-flows.spec.ts` | CT-013 retorna lista vazia quando filtros não coincidem | CT-013 | REQ-008 |
-| `UI-011` | `tests/ui/todo-flows.spec.ts` | CT-014 reordena tarefas e preserva ordem após reload | CT-014 | REQ-009, REQ-010 |
-| `UI-012` | `tests/ui/todo-flows.spec.ts` | CT-015 persiste edição de título e prioridade após reload | CT-015 | REQ-002, REQ-006, REQ-010 |
+| `UI-011` | `tests/ui/todo-flows.spec.ts` | CT-014 reordena tarefas e preserva ordem após recarregar a página | CT-014 | REQ-009, REQ-010 |
+| `UI-012` | `tests/ui/todo-flows.spec.ts` | CT-015 persiste edição de título e prioridade após recarregar a página | CT-015 | REQ-002, REQ-006, REQ-010 |
 | `API-001` | `tests/api/test_todos_api.py` | test_api_001_get_lists_json_todos | Novo | REQ-010 |
 | `API-002` | `tests/api/test_todos_api.py` | test_ct002_post_uses_documented_defaults | CT-002 | REQ-001, REQ-006, REQ-010 |
 | `API-003` | `tests/api/test_todos_api.py` | test_ct003_rejects_empty_title | CT-003 | REQ-001 |

@@ -1,4 +1,4 @@
-# Build output, local databases, and temporary test data
+# Saída de build, bancos locais e dados temporários de teste
 .idea/
 .venv/
 __pycache__/
@@ -10,11 +10,12 @@ server/todos.db*
 test-data/*.sqlite*
 .stryker-tmp/
 reports/ui/test-output/
+reports/coverage/* 3.*
 
-# Execution logs are evidence and are retained with the reports.
+# Logs de execução são evidências e permanecem junto aos relatórios.
 !evidencias/**/*.log
 !reports/**/*.log
 
-# Caches temporários do navegador de testes
+# Cache temporário do navegador de testes
 playwright-browsers/
 .cache/ms-playwright/

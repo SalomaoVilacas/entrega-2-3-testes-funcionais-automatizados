@@ -19,7 +19,12 @@ test.beforeEach(() => {
 test.afterEach(async ({ page }, testInfo) => {
   const outputDirectory = path.join(root, 'evidencias', 'ui');
   fs.mkdirSync(outputDirectory, { recursive: true });
-  const slug = testInfo.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = testInfo.title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
   await page.screenshot({
     path: path.join(outputDirectory, `${slug}.png`),
     fullPage: true,

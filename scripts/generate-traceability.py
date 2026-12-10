@@ -21,8 +21,8 @@ ui_tests = [
     ("UI-008", "CT-011 pesquisa título por trecho e oculta os demais", "CT-011", "REQ-007"),
     ("UI-009", "CT-012 aplica filtros simultâneos de categoria e prioridade", "CT-012", "REQ-008"),
     ("UI-010", "CT-013 retorna lista vazia quando filtros não coincidem", "CT-013", "REQ-008"),
-    ("UI-011", "CT-014 reordena tarefas e preserva ordem após reload", "CT-014", "REQ-009, REQ-010"),
-    ("UI-012", "CT-015 persiste edição de título e prioridade após reload", "CT-015", "REQ-002, REQ-006, REQ-010"),
+    ("UI-011", "CT-014 reordena tarefas e preserva ordem após recarregar a página", "CT-014", "REQ-009, REQ-010"),
+    ("UI-012", "CT-015 persiste edição de título e prioridade após recarregar a página", "CT-015", "REQ-002, REQ-006, REQ-010"),
 ]
 for test in ui_tests:
     add(test[0], ui_file, test[1], test[2], test[3])
@@ -101,42 +101,6 @@ def markdown_table():
         for identifier, file, name, manual, requirements in rows
     ]
     return "\n".join([header, *body])
-
-
-def tex_escape(value):
-    replacements = {
-        "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
-        "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
-        "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
-    }
-    return "".join(replacements.get(char, char) for char in value)
-
-
-def latex_table():
-    columns = r"\setlength{\tabcolsep}{3pt}" + "\n" + r"\begin{longtable}{p{1.1cm}p{2.65cm}p{5.1cm}p{2.35cm}p{2.0cm}}"
-    title = r"\caption{Matriz completa de rastreabilidade dos testes automatizados}\label{tab:rastreabilidade}\\"
-    head = r"\toprule ID & Arquivo & Teste automatizado & Entrega 1 & Requisito(s) \\ \midrule\endfirsthead"
-    repeat = r"\toprule ID & Arquivo & Teste automatizado & Entrega 1 & Requisito(s) \\ \midrule\endhead"
-    footer = r"\midrule\multicolumn{5}{r}{Continua na próxima página} \\ \endfoot\bottomrule\endlastfoot"
-    body = []
-    for identifier, file, name, manual, requirements in rows:
-        cells = [tex_escape(item) for item in (identifier, file, name, manual, requirements)]
-        file_cell = r"\path{" + file + "}"
-        name_cell = r"\path{" + name + "}" if name.startswith("test_") else cells[2]
-        body.append(r"\texttt{" + cells[0] + "} & " + file_cell + " & " + name_cell + " & " + cells[3] + " & " + cells[4] + r" \\")
-    return "\n".join([
-        r"\section*{Matriz de rastreabilidade}",
-        "A tabela relaciona cada teste de unidade, API e interface aos casos e requisitos da Entrega 1. Cenários identificados como novos ampliam a cobertura inicial.",
-        r"\scriptsize",
-        columns,
-        title,
-        head,
-        repeat,
-        footer,
-        *body,
-        r"\end{longtable}",
-        r"\normalsize",
-    ]) + "\n"
 
 
 table = markdown_table()

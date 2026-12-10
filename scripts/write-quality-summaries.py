@@ -36,9 +36,9 @@ if not requested or "mutation" in requested:
         killed = counts.get("Killed", 0)
         score = 100 * killed / len(mutants) if mutants else 0
         lines = [
-            "Resumo do Mutation Testing (Stryker)",
+            "Resumo do teste de mutação (Stryker)",
             f"Mutantes mortos: {killed}/{len(mutants)}",
-            f"Score de mutantes mortos: {score:.2f}%",
+            f"Escore de mutantes mortos: {score:.2f}%",
             f"Sobreviventes: {counts.get('Survived', 0)}",
             f"Sem cobertura: {counts.get('NoCoverage', 0)}",
             f"Timeouts: {counts.get('Timeout', 0)}",

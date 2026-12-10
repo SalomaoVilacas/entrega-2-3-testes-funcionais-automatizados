@@ -5,12 +5,12 @@ const { createTodoService } = require('../services/todoService.cjs');
 const router = express.Router();
 const todos = createTodoService(db);
 
-// GET /api/todos - list with optional filters
+// Lista tarefas com filtros opcionais.
 router.get('/', (req, res) => {
   res.json(todos.list(req.query));
 });
 
-// POST /api/todos - create
+// Cadastra uma tarefa.
 router.post('/', (req, res, next) => {
   try {
     res.status(201).json(todos.create(req.body));
@@ -19,7 +19,7 @@ router.post('/', (req, res, next) => {
   }
 });
 
-// PUT /api/todos/reorder - batch update sort order
+// Atualiza a ordem das tarefas em lote.
 router.put('/reorder', (req, res, next) => {
   try {
     res.json(todos.reorder(req.body?.orderedIds));
@@ -28,7 +28,7 @@ router.put('/reorder', (req, res, next) => {
   }
 });
 
-// PUT /api/todos/:id - update
+// Atualiza uma tarefa pelo identificador.
 router.put('/:id', (req, res, next) => {
   try {
     const updated = todos.update(req.params.id, req.body);
@@ -39,7 +39,7 @@ router.put('/:id', (req, res, next) => {
   }
 });
 
-// DELETE /api/todos/:id - delete
+// Exclui uma tarefa pelo identificador.
 router.delete('/:id', (req, res) => {
   const result = todos.remove(req.params.id);
   if (!result) return res.status(404).json({ error: 'Todo not found' });

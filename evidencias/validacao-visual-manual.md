@@ -2,7 +2,7 @@ Validação visual manual dos fluxos da aplicação
 Data: 09/12/2026
 Ambiente: Todo List em http://127.0.0.1:5173, frontend Vite e backend de teste com SQLite separado.
 
-Esta inspeção foi feita no navegador após atualizar o checkbox de forma otimista. Ela é um smoke test manual e não substitui o relatório Playwright.
+Esta inspeção foi feita no navegador após atualizar a caixa de seleção de forma otimista. É um teste de fumaça manual e não substitui o relatório Playwright.
 
 - CT-001: cadastrada tarefa com título, categoria Faculdade e prioridade High.
 - CT-003 / EX-001: título vazio e título composto só por espaços não criaram tarefa.
